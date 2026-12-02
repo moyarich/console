@@ -36,10 +36,10 @@ function MountCallbackExample() {
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button type="button" onClick={() => setMounted((current) => !current)}>
+        <button className="story-button" type="button" onClick={() => setMounted((current) => !current)}>
           {mounted ? "Unmount Console" : "Mount Console"}
         </button>
-        <button
+        <button className="story-button"
           type="button"
           onClick={() =>
             setMode((current) => (current === "console" ? "terminal" : "console"))
@@ -47,13 +47,13 @@ function MountCallbackExample() {
         >
           Switch mode
         </button>
-        <button
+        <button className="story-button"
           type="button"
           onClick={() => setAlternateCallback((value) => !value)}
         >
           Replace callback
         </button>
-        <button type="button" onClick={() => setPresentation((value) => !value)}>
+        <button className="story-button" type="button" onClick={() => setPresentation((value) => !value)}>
           Toggle presentation
         </button>
       </div>

@@ -41,17 +41,17 @@ function DataEventsExample() {
   return (
     <div style={{ display: "grid", gap: 8, maxWidth: 800 }}>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button
+        <button className="story-button"
           onClick={() =>
             setMode((value) => (value === "console" ? "terminal" : "console"))
           }
         >
           Switch mode
         </button>
-        <button onClick={() => setDecorated((value) => !value)}>
+        <button className="story-button" onClick={() => setDecorated((value) => !value)}>
           Toggle presentation
         </button>
-        <button
+        <button className="story-button"
           onClick={() =>
             setMessages((current) => [
               ...current,
@@ -66,14 +66,14 @@ function DataEventsExample() {
         >
           Add message
         </button>
-        <button
+        <button className="story-button"
           onClick={() =>
             setOutput((current) => [...current, "New terminal output"])
           }
         >
           Add terminal output
         </button>
-        <button
+        <button className="story-button"
           onClick={() => {
             setMessages([]);
             setOutput([]);

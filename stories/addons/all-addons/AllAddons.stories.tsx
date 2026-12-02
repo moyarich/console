@@ -135,8 +135,8 @@ function AllAddonsExample() {
           </div>
         ))}
       </section>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button
+      <div className="story-toolbar">
+        <button className="story-button"
           onClick={() =>
             setMessages((current) => [
               ...current,
@@ -151,21 +151,21 @@ function AllAddonsExample() {
         >
           Add event
         </button>
-        <button
+        <button className="story-button"
           onClick={() => {
             setup.navigation.controller.nextError();
           }}
         >
           Next error
         </button>
-        <button
+        <button className="story-button"
           onClick={() => {
             setup.navigation.controller.nextAnnotated();
           }}
         >
           Next bookmark
         </button>
-        <button
+        <button className="story-button"
           onClick={() => {
             setSavedSession(setup.session.service.save());
             setStatus("Session saved");
@@ -173,7 +173,7 @@ function AllAddonsExample() {
         >
           Save session
         </button>
-        <button
+        <button className="story-button"
           disabled={!savedSession}
           onClick={() => {
             if (!savedSession) return;

@@ -62,7 +62,7 @@ function FileExample() {
   );
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
-      <button
+      <button className="story-button"
         type="button"
         onClick={() =>
           events.emit("message", {

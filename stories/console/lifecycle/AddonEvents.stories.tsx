@@ -63,18 +63,20 @@ function AddonEventsExample() {
   ];
   return (
     <div>
-      <button onClick={() => setEnabled((value) => !value)}>
-        Toggle addon
-      </button>
-      <button onClick={() => setReplace((value) => !value)}>
-        Replace addon
-      </button>
-      <button onClick={() => setFailing((value) => !value)}>
-        Toggle failing addon
-      </button>
-      <button onClick={() => setDisposalFails((value) => !value)}>
-        Toggle disposal addon
-      </button>
+      <div className="story-toolbar" role="group" aria-label="Story controls">
+        <button className="story-button" onClick={() => setEnabled((value) => !value)}>
+          Toggle addon
+        </button>
+        <button className="story-button" onClick={() => setReplace((value) => !value)}>
+          Replace addon
+        </button>
+        <button className="story-button" onClick={() => setFailing((value) => !value)}>
+          Toggle failing addon
+        </button>
+        <button className="story-button" onClick={() => setDisposalFails((value) => !value)}>
+          Toggle disposal addon
+        </button>
+      </div>
       <Console
         messages={[]}
         addons={addons}

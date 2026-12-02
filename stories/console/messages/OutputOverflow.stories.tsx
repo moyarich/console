@@ -21,7 +21,7 @@ function OutputOverflowExample() {
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 600 }}>
       <label>
         Long lines{" "}
-        <select
+        <select className="story-select"
           value={outputOverflow}
           onChange={(event) =>
             setOutputOverflow(event.target.value as "wrap" | "scroll")
@@ -32,7 +32,7 @@ function OutputOverflowExample() {
         </select>
       </label>
       <label>
-        <input
+        <input className="story-input"
           type="checkbox"
           checked={terminal}
           onChange={(event) => setTerminal(event.target.checked)}

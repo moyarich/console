@@ -65,7 +65,7 @@ function LinkProviderExample({
     <div style={{ display: "grid", gap: 8 }}>
       <label>
         Output mode{" "}
-        <select
+        <select className="story-select"
           value={mode}
           onChange={(event) => {
             setMode(event.target.value as ConsoleMode);

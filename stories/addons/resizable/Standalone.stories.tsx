@@ -84,7 +84,7 @@ function ResizableConsoleExample() {
         }}
       >
         Resize direction
-        <select
+        <select className="story-select"
           value={direction}
           onChange={(event) =>
             setDirection(event.target.value as ConsoleResizeDirection)

@@ -16,19 +16,19 @@ function ReadyEventsExample() {
   return (
     <div>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button type="button" onClick={() => setTerminal((v) => !v)}>
+        <button className="story-button" type="button" onClick={() => setTerminal((v) => !v)}>
           Switch mode
         </button>
-        <button type="button" onClick={() => setEnabled((v) => !v)}>
+        <button className="story-button" type="button" onClick={() => setEnabled((v) => !v)}>
           Toggle addon
         </button>
-        <button type="button" onClick={() => setPresentation((v) => !v)}>
+        <button className="story-button" type="button" onClick={() => setPresentation((v) => !v)}>
           Toggle presentation
         </button>
-        <button type="button" onClick={() => setThrowOnReady((v) => !v)}>
+        <button className="story-button" type="button" onClick={() => setThrowOnReady((v) => !v)}>
           Toggle ready failure
         </button>
-        <button type="button" onClick={() => setThrowOnError((v) => !v)}>
+        <button className="story-button" type="button" onClick={() => setThrowOnError((v) => !v)}>
           Toggle error observer failure
         </button>
       </div>

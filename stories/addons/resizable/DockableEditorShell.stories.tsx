@@ -68,7 +68,7 @@ export default function App() {
   });
 
   return (
-    <button onClick={() => setCount((value) => value + 1)}>
+    <button className="story-button" onClick={() => setCount((value) => value + 1)}>
       Count: {count}
     </button>
   );
@@ -141,7 +141,7 @@ function EditorShell() {
   );
 
   const consolePane = minimized ? (
-    <button
+    <button className="story-button"
       key="console"
       type="button"
       onClick={() => setMinimized(false)}
@@ -331,7 +331,7 @@ function EditorShell() {
           src/App.tsx
         </strong>
 
-        <button
+        <button className="story-button"
           type="button"
           style={{
             background: "#21262d",
