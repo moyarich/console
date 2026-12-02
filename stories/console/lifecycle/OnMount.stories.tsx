@@ -35,26 +35,28 @@ function MountCallbackExample() {
 
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
-      <button type="button" onClick={() => setMounted((current) => !current)}>
-        {mounted ? "Unmount Console" : "Mount Console"}
-      </button>
-      <button
-        type="button"
-        onClick={() =>
-          setMode((current) => (current === "console" ? "terminal" : "console"))
-        }
-      >
-        Switch mode
-      </button>
-      <button
-        type="button"
-        onClick={() => setAlternateCallback((value) => !value)}
-      >
-        Replace callback
-      </button>
-      <button type="button" onClick={() => setPresentation((value) => !value)}>
-        Toggle presentation
-      </button>
+      <div className="story-toolbar" role="group" aria-label="Story controls">
+        <button type="button" onClick={() => setMounted((current) => !current)}>
+          {mounted ? "Unmount Console" : "Mount Console"}
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            setMode((current) => (current === "console" ? "terminal" : "console"))
+          }
+        >
+          Switch mode
+        </button>
+        <button
+          type="button"
+          onClick={() => setAlternateCallback((value) => !value)}
+        >
+          Replace callback
+        </button>
+        <button type="button" onClick={() => setPresentation((value) => !value)}>
+          Toggle presentation
+        </button>
+      </div>
       {mounted &&
         (mode === "terminal" ? (
           <Console
