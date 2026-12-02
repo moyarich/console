@@ -1,6 +1,7 @@
 /* Host styling for story controls; Console and addon UI own their styles. */
 @layer storybook-host {
   body {
+    color-scheme: light dark;
     font-family: ui-sans-serif, system-ui, sans-serif;
     color: light-dark(#172033, #f4f4f5);
     background-color: light-dark(#ffffff, #09090b);
@@ -29,13 +30,64 @@
   }
 
   :where(button):not(:where(.console-panel, .console-panel *)) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-color: light-dark(#d4d4d8, #3f3f46);
+    border-radius: 8px;
+    background-color: light-dark(#ffffff, #18181b);
+    color: light-dark(#18181b, #fafafa);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
     cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease,
+      color 120ms ease;
+  }
+
+  :where(button + button):not(:where(.console-panel, .console-panel *)) {
+    margin-inline-start: 6px;
   }
 
   :where(button:hover:not(:disabled)):not(
     :where(.console-panel, .console-panel *)
   ) {
-    background-color: light-dark(#f1f5f9, #27272a);
+    border-color: light-dark(#a1a1aa, #71717a);
+    background-color: light-dark(#f4f4f5, #27272a);
+  }
+
+  :where(button:active:not(:disabled)):not(
+    :where(.console-panel, .console-panel *)
+  ) {
+    background-color: light-dark(#e4e4e7, #3f3f46);
+    box-shadow: none;
+  }
+
+  :where(button[aria-pressed="true"]):not(
+    :where(.console-panel, .console-panel *)
+  ) {
+    border-color: light-dark(#4338ca, #a5b4fc);
+    background-color: light-dark(#eef2ff, #312e81);
+    color: light-dark(#3730a3, #e0e7ff);
+  }
+
+  :where(button[aria-pressed="true"]:hover:not(:disabled)):not(
+    :where(.console-panel, .console-panel *)
+  ) {
+    background-color: light-dark(#e0e7ff, #3730a3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(button):not(:where(.console-panel, .console-panel *)) {
+      transition: none;
+    }
   }
 
   :where(button, input, select, textarea):focus-visible:not(
