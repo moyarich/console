@@ -378,7 +378,7 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
 export const DockableEditorShell: Story = {
   render: (args) => (

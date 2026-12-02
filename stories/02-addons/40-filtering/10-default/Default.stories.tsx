@@ -58,7 +58,7 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
 function FilteringAddonStory(args: ConsoleMessageModeProps) {
   const filteringAddon = useMemo(() => createConsoleFilteringAddon(), []);

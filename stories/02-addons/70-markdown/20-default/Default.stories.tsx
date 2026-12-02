@@ -43,7 +43,7 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
 function MarkdownAddonStory(args: ConsoleMessageModeProps) {
   const markdownAddon = useMemo(() => createConsoleMarkdownAddon(), []);

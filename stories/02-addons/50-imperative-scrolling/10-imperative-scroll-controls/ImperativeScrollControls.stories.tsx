@@ -29,7 +29,7 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
 function ImperativeScrollControlsStory(args: ConsoleMessageModeProps) {
   const consoleRef = useRef<ConsoleHandle>(null);

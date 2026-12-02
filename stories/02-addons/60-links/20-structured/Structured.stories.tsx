@@ -98,8 +98,8 @@ const meta = {
     title: "Source-location links",
     subtitle: "One provider works with both output modes.",
   },
+  parameters: { controls: { exclude: ["messages"] } },
   argTypes: {
-    messages: { control: false },
     initialMode: { control: false },
   },
   decorators: [

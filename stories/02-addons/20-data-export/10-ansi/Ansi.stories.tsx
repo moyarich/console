@@ -34,7 +34,7 @@ const meta = {
 } satisfies Meta<ConsoleTerminalModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleTerminalModeProps>;
 
 function AnsiDataExportStory(args: ConsoleTerminalModeProps) {
   const addons = useMemo(

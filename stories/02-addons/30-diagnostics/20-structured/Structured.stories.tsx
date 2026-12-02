@@ -23,7 +23,7 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
 function StructuredDiagnosticsStory(args: ConsoleMessageModeProps) {
   const addons = useMemo(() => [createConsoleDiagnosticsAddon()], []);

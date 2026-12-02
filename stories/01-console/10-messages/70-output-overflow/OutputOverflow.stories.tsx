@@ -74,7 +74,7 @@ const meta = {
     );
   },
   args: { outputOverflow: "wrap", style: { width: "100%", height: 360 } },
-  argTypes: { messages: { control: false } },
+  parameters: { controls: { exclude: ["messages"] } },
 } satisfies Meta<OverflowArgs>;
 export default meta;
 type Story = StoryObj<typeof meta>;

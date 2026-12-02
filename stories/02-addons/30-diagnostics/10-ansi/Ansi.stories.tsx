@@ -28,7 +28,7 @@ const meta = {
 } satisfies Meta<ConsoleTerminalModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleTerminalModeProps>;
 
 function AnsiDiagnosticsStory(args: ConsoleTerminalModeProps) {
   const addons = useMemo(() => [createConsoleDiagnosticsAddon()], []);
