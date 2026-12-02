@@ -1,8 +1,9 @@
 import {
   Console,
-  useConsoleMessages,
   type ConsoleMessageModeProps,
 } from "@moyarich/console";
+import { useArgs } from "storybook/preview-api";
+import { useStoryConsole } from "../../../../.storybook/use-story-console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
@@ -14,11 +15,18 @@ function runExample(console: globalThis.Console) {
   console.info("Connected to the server");
 }
 
-function ConsoleMethodStory(args: ConsoleMessageModeProps) {
-  const { messages, console, clear } = useConsoleMessages({
-    source: `storybook-console-${method}`,
-    initialMessages: [],
-  });
+function ConsoleMethodStory({
+  args,
+  updateArgs,
+}: {
+  args: ConsoleMessageModeProps;
+  updateArgs: (args: Partial<ConsoleMessageModeProps>) => void;
+}) {
+  const { console, clear } = useStoryConsole(
+    args,
+    updateArgs,
+    `storybook-console-${method}`,
+  );
 
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 960, margin: "0 auto" }}>
@@ -32,20 +40,19 @@ function ConsoleMethodStory(args: ConsoleMessageModeProps) {
           Run console.{method}
         </button>
       </div>
-      <Console
-        {...args}
-        messages={messages}
-        onClear={clear}
-      />
+      <Console {...args} onClear={clear} />
     </div>
   );
 }
 
 const meta = {
   component: Console,
-  render: (args) => <ConsoleMethodStory {...args} />,
-  args: { title: `console.${method}` },
-  argTypes: { messages: { control: false }, onClear: { control: false } },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <ConsoleMethodStory args={args} updateArgs={updateArgs} />;
+  },
+  args: { title: `console.${method}`, messages: [] },
+  argTypes: { onClear: { control: false } },
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;

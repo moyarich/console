@@ -14,23 +14,7 @@ const messages: ConsoleMessageData[] = [
   },
 ];
 
-function AddonEventsExample(args: Pick<
-    ConsoleMessageModeProps,
-    "title"
-    | "subtitle"
-    | "style"
-    | "locale"
-    | "dir"
-    | "translations"
-    | "autoScroll"
-    | "outputOverflow"
-    | "emptyMessage"
-    | "className"
-    | "outputLabel"
-    | "announcementMode"
-    | "virtualize"
-    | "showClearButton"
-  >) {
+function AddonEventsExample(args: ConsoleMessageModeProps) {
   const [enabled, setEnabled] = useState(true);
   const [replace, setReplace] = useState(false);
   const [events, setEvents] = useState<string[]>([]);
@@ -153,7 +137,6 @@ function AddonEventsExample(args: Pick<
       </div>
       <Console
         {...args}
-        messages={messages}
         addons={addons}
         disabledAddonIds={disabledAddonIds}
         onAddonsReady={({ addonIds, mode }) =>
@@ -195,26 +178,9 @@ function AddonEventsExample(args: Pick<
 
 const meta = {
   component: Console,
-  render: (args) => (
-    <AddonEventsExample
-      title={args.title}
-      subtitle={args.subtitle}
-      style={args.style}
-      locale={args.locale}
-      dir={args.dir}
-      translations={args.translations}
-      autoScroll={args.autoScroll}
-      outputOverflow={args.outputOverflow}
-      emptyMessage={args.emptyMessage}
-      className={args.className}
-      outputLabel={args.outputLabel}
-      announcementMode={args.announcementMode}
-      virtualize={args.virtualize}
-      showClearButton={args.showClearButton}
-    />
-  ),
+  render: (args) => <AddonEventsExample {...args} />,
+  args: { messages },
   argTypes: {
-    messages: { control: false },
     disabledAddonIds: { control: false },
     output: { control: false },
     error: { control: false },

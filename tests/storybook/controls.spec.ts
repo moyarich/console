@@ -75,3 +75,20 @@ test("Console controls display documented defaults", async ({ page }) => {
     await expect(row.getByRole("cell").nth(2)).toHaveText(value);
   }
 });
+
+test("clear and restore synchronizes terminal messages with Controls", async ({ page }) => {
+  await page.goto("/?path=/story/console-terminal-clear-and-restore--clear-and-restore");
+  await page.getByRole("tab", { name: /^Controls/ }).click();
+  const frame = page.frameLocator("#storybook-preview-iframe");
+  await expect(frame.getByText("First line", { exact: false })).toBeVisible();
+  await page.getByRole("switch", { name: "Edit messages as JSON", exact: true }).click();
+  const editor = page.getByRole("row").filter({
+    has: page.getByText("messages", { exact: true }),
+  }).getByRole("textbox");
+  await editor.fill('["Edited through Controls"]');
+  await editor.blur();
+  await expect(frame.getByText("Edited through Controls", { exact: false })).toBeVisible();
+  await frame.getByRole("button", { name: "Restore output" }).click();
+  await expect(editor).toHaveValue(/First line/);
+  await expect(frame.getByText("First line", { exact: false })).toBeVisible();
+});

@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Console,
-  useConsoleMessages,
   type ConsoleMessageData,
   type ConsoleMessageModeProps,
 } from "@moyarich/console";
@@ -26,8 +26,14 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function StreamExample(args: ConsoleMessageModeProps) {
-  const { messages, events } = useConsoleMessages({ initialMessages });
+function StreamExample({
+  args,
+  updateArgs,
+}: {
+  args: ConsoleMessageModeProps;
+  updateArgs: (args: Partial<ConsoleMessageModeProps>) => void;
+}) {
+  const messages = args.messages ?? initialMessages;
   const [output, setOutput] = useState("");
   const addon = useMemo(() => {
     const stream = new WritableStream<string>({
@@ -59,17 +65,17 @@ function StreamExample(args: ConsoleMessageModeProps) {
       <button className="story-button"
         type="button"
         onClick={() =>
-          events.emit("message", {
+          updateArgs({ messages: [...messages, {
             id: `stream-${messages.length}`,
             method: "log",
             depth: 0,
             data: [`Stream event ${messages.length + 1}`],
-          })
+          }] })
         }
       >
         Write stream
       </button>
-      <Console {...args} messages={messages} addons={[addon]} />
+      <Console {...args} addons={[addon]} />
       <pre
         aria-label="WritableStream NDJSON output"
         style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
@@ -82,8 +88,11 @@ function StreamExample(args: ConsoleMessageModeProps) {
 
 const meta = {
   component: Console,
-  render: (args) => <StreamExample {...args} />,
-  argTypes: { messages: { control: false } },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <StreamExample args={args} updateArgs={updateArgs} />;
+  },
+  args: { messages: initialMessages },
 } satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;

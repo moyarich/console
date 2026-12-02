@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Console,
-  useConsoleMessages,
   type ConsoleMessageData,
   type ConsoleMessageModeProps,
 } from "@moyarich/console";
@@ -26,8 +26,14 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function FileExample(args: ConsoleMessageModeProps) {
-  const { messages, events } = useConsoleMessages({ initialMessages });
+function FileExample({
+  args,
+  updateArgs,
+}: {
+  args: ConsoleMessageModeProps;
+  updateArgs: (args: Partial<ConsoleMessageModeProps>) => void;
+}) {
+  const messages = args.messages ?? initialMessages;
   const [status, setStatus] = useState(
     "Records append to logs/persistence/events.ndjson in local Storybook.",
   );
@@ -66,25 +72,28 @@ function FileExample(args: ConsoleMessageModeProps) {
       <button className="story-button"
         type="button"
         onClick={() =>
-          events.emit("message", {
+          updateArgs({ messages: [...messages, {
             id: `file-${messages.length}`,
             method: "log",
             depth: 0,
             data: [`File event ${messages.length + 1}`],
-          })
+          }] })
         }
       >
         Write file log
       </button>
-      <Console {...args} messages={messages} addons={[addon]} />
+      <Console {...args} addons={[addon]} />
       <p role="status">{status}</p>
     </div>
   );
 }
 const meta = {
   component: Console,
-  render: (args) => <FileExample {...args} />,
-  argTypes: { messages: { control: false } },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <FileExample args={args} updateArgs={updateArgs} />;
+  },
+  args: { messages: initialMessages },
 } satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;

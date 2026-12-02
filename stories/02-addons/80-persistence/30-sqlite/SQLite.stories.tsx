@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import {
   Console,
-  useConsoleMessages,
   type ConsoleMessageData,
   type ConsoleMessageModeProps,
 } from "@moyarich/console";
@@ -25,11 +25,17 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function SQLiteExample(args: ConsoleMessageModeProps) {
+function SQLiteExample({
+  args,
+  updateArgs,
+}: {
+  args: ConsoleMessageModeProps;
+  updateArgs: (args: Partial<ConsoleMessageModeProps>) => void;
+}) {
   const database = useRef<Database | null>(null);
   const [ready, setReady] = useState(false);
   const [rows, setRows] = useState(0);
-  const { messages, events } = useConsoleMessages({ initialMessages });
+  const messages = args.messages ?? initialMessages;
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
@@ -106,18 +112,18 @@ function SQLiteExample(args: ConsoleMessageModeProps) {
     [],
   );
   const add = () =>
-    events.emit("message", {
+    updateArgs({ messages: [...messages, {
       id: `sqlite-${messages.length}`,
       method: "info",
       depth: 0,
       data: [`SQLite event ${messages.length + 1}`],
-    });
+    }] });
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
       <button className="story-button" type="button" disabled={!ready} onClick={add}>
         Write SQLite log
       </button>
-      {ready && <Console {...args} messages={messages} addons={[addon]} />}
+      {ready && <Console {...args} addons={[addon]} />}
       <p role="status">
         {error ??
           (ready
@@ -129,8 +135,11 @@ function SQLiteExample(args: ConsoleMessageModeProps) {
 }
 const meta = {
   component: Console,
-  render: (args) => <SQLiteExample {...args} />,
-  argTypes: { messages: { control: false } },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <SQLiteExample args={args} updateArgs={updateArgs} />;
+  },
+  args: { messages: initialMessages },
 } satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
