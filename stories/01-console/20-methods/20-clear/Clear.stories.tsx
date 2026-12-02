@@ -1,4 +1,8 @@
-import { Console, useConsoleMessages } from "@moyarich/console";
+import {
+  Console,
+  useConsoleMessages,
+  type ConsoleMessageModeProps,
+} from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
@@ -11,7 +15,7 @@ function runExample(console: globalThis.Console) {
   console.clear();
 }
 
-function ConsoleMethodStory() {
+function ConsoleMethodStory(args: ConsoleMessageModeProps) {
   const { messages, console, clear } = useConsoleMessages({
     source: `storybook-console-${method}`,
     initialMessages: [{ method: "log", data: ["Output to clear"], depth: 0 }],
@@ -37,7 +41,7 @@ function ConsoleMethodStory() {
         </button>
       </div>
       <Console
-        title={`console.${method}`}
+        {...args}
         messages={messages}
         onClear={clear}
       />
@@ -46,8 +50,11 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  component: ConsoleMethodStory,
-} satisfies Meta<typeof ConsoleMethodStory>;
+  component: Console,
+  render: (args) => <ConsoleMethodStory {...args} />,
+  args: { title: `console.${method}` },
+  argTypes: { messages: { control: false }, onClear: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
