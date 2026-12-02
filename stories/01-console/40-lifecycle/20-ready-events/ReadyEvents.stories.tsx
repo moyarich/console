@@ -1,27 +1,26 @@
 import { useMemo, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageModeProps, type ConsoleAddon } from "@moyarich/console";
+import { Console,
+  type ConsoleMessageModeProps,
+  type ConsoleTerminalModeProps, type ConsoleAddon } from "@moyarich/console";
 
-function ReadyEventsExample(args: Pick<
-    ConsoleMessageModeProps,
-    "title"
-    | "subtitle"
-    | "style"
-    | "locale"
-    | "dir"
-    | "translations"
-    | "autoScroll"
-    | "outputOverflow"
-    | "emptyMessage"
-    | "className"
-    | "outputLabel"
-    | "announcementMode"
-    | "virtualize"
-    | "showClearButton"
-  >) {
+type LifecycleArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+  messages: NonNullable<ConsoleMessageModeProps["messages"]>;
+  terminalMessages: NonNullable<ConsoleTerminalModeProps["messages"]>;
+};
+
+function ReadyEventsExample({
+  args,
+  updateArgs,
+}: {
+  args: LifecycleArgs;
+  updateArgs: (args: Partial<LifecycleArgs>) => void;
+}) {
+  const { messages, terminalMessages, ...presentationArgs } = args;
   const [terminal, setTerminal] = useState(false);
   const [enabled, setEnabled] = useState(true);
-  const [presentation, setPresentation] = useState(false);
+
   const [events, setEvents] = useState<string[]>([]);
   const [throwOnReady, setThrowOnReady] = useState(false);
   const [throwOnError, setThrowOnError] = useState(false);
@@ -38,7 +37,7 @@ function ReadyEventsExample(args: Pick<
         <button className="story-button" type="button" onClick={() => setEnabled((v) => !v)}>
           Toggle addon
         </button>
-        <button className="story-button" type="button" onClick={() => setPresentation((v) => !v)}>
+        <button className="story-button" type="button" onClick={() => updateArgs({ showHeader: args.showHeader === false })}>
           Toggle presentation
         </button>
         <button className="story-button" type="button" onClick={() => setThrowOnReady((v) => !v)}>
@@ -50,10 +49,9 @@ function ReadyEventsExample(args: Pick<
       </div>
       {terminal ? (
         <Console
-          {...args}
+          {...presentationArgs}
           mode="terminal"
-          messages={["hello"]}
-          showHeader={!presentation}
+          messages={terminalMessages}
           addons={[addon]}
           disabledAddonIds={enabled ? [] : ["healthy"]}
           onReady={({ mode, snapshot }) => {
@@ -73,9 +71,8 @@ function ReadyEventsExample(args: Pick<
         />
       ) : (
         <Console
-          {...args}
-          messages={[]}
-          showHeader={!presentation}
+          {...presentationArgs}
+          messages={messages}
           addons={[addon]}
           disabledAddonIds={enabled ? [] : ["healthy"]}
           onReady={({ mode, snapshot }) => {
@@ -100,32 +97,18 @@ function ReadyEventsExample(args: Pick<
 }
 const meta = {
   component: Console,
-  render: (args) => (
-    <ReadyEventsExample
-      title={args.title}
-      subtitle={args.subtitle}
-      style={args.style}
-      locale={args.locale}
-      dir={args.dir}
-      translations={args.translations}
-      autoScroll={args.autoScroll}
-      outputOverflow={args.outputOverflow}
-      emptyMessage={args.emptyMessage}
-      className={args.className}
-      outputLabel={args.outputLabel}
-      announcementMode={args.announcementMode}
-      virtualize={args.virtualize}
-      showClearButton={args.showClearButton}
-    />
-  ),
-  argTypes: {
-    messages: { control: false },
-    showHeader: { control: false },
-    disabledAddonIds: { control: false },
-    output: { control: false },
-    error: { control: false },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<LifecycleArgs>();
+    return <ReadyEventsExample args={args} updateArgs={updateArgs} />;
   },
-} satisfies Meta<ConsoleMessageModeProps>;
+  args: { messages: [], terminalMessages: ["hello"], showHeader: true },
+  argTypes: {
+    terminalMessages: { control: "object", table: { category: "Data" } },
+    disabledAddonIds: { control: false },
+    error: { control: false },
+    valueDisplay: { control: false },
+  },
+} satisfies Meta<LifecycleArgs>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const ReadyEvents: Story = {};

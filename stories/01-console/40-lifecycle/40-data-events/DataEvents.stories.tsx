@@ -1,7 +1,10 @@
 import { useCallback, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  Console, type ConsoleMessageModeProps,
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleTerminalModeProps,
   type ConsoleMessageData,
   type ConsoleStdoutEntry,
 } from "@moyarich/console";
@@ -13,28 +16,22 @@ const initialOutput: readonly (ConsoleStdoutEntry | string)[] = [
   "Initial terminal output",
 ];
 
-function DataEventsExample(args: Pick<
-    ConsoleMessageModeProps,
-    "title"
-    | "subtitle"
-    | "style"
-    | "locale"
-    | "dir"
-    | "translations"
-    | "autoScroll"
-    | "outputOverflow"
-    | "emptyMessage"
-    | "className"
-    | "outputLabel"
-    | "announcementMode"
-    | "virtualize"
-    | "showClearButton"
-  >) {
+type LifecycleArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+  messages: NonNullable<ConsoleMessageModeProps["messages"]>;
+  terminalMessages: NonNullable<ConsoleTerminalModeProps["messages"]>;
+};
+
+function DataEventsExample({
+  args,
+  updateArgs,
+}: {
+  args: LifecycleArgs;
+  updateArgs: (args: Partial<LifecycleArgs>) => void;
+}) {
+  const { messages, terminalMessages, ...presentationArgs } = args;
   const [mode, setMode] = useState<"console" | "terminal">("console");
-  const [messages, setMessages] = useState(initialMessages);
-  const [output, setOutput] = useState(initialOutput);
   const [events, setEvents] = useState<string[]>([]);
-  const [decorated, setDecorated] = useState(false);
+  const decorated = args.showHeader === false;
   const [modeTransitions, setModeTransitions] = useState<string[]>([]);
   const onModeChange = useCallback(
     (next: "console" | "terminal", previous: "console" | "terminal") => {
@@ -64,35 +61,34 @@ function DataEventsExample(args: Pick<
         >
           Switch mode
         </button>
-        <button className="story-button" onClick={() => setDecorated((value) => !value)}>
+        <button className="story-button" onClick={() => updateArgs({ showHeader: decorated })}>
           Toggle presentation
         </button>
         <button className="story-button"
           onClick={() =>
-            setMessages((current) => [
-              ...current,
+            updateArgs({ messages: [
+              ...messages,
               {
-                id: `message-${current.length}`,
+                id: `message-${messages.length}`,
                 method: "log",
                 depth: 0,
                 data: ["New message"],
               },
-            ])
+            ] })
           }
         >
           Add message
         </button>
         <button className="story-button"
           onClick={() =>
-            setOutput((current) => [...current, "New terminal output"])
+            updateArgs({ terminalMessages: [...terminalMessages, "New terminal output"] })
           }
         >
           Add terminal output
         </button>
         <button className="story-button"
           onClick={() => {
-            setMessages([]);
-            setOutput([]);
+            updateArgs({ messages: [], terminalMessages: [] });
           }}
         >
           Clear input
@@ -100,21 +96,19 @@ function DataEventsExample(args: Pick<
       </div>
       {mode === "console" ? (
         <Console
-          {...args}
+          {...presentationArgs}
           messages={messages}
           onMessagesChange={onMessagesChange}
           onModeChange={onModeChange}
-          showHeader={!decorated}
           error={decorated ? "Presentation error" : undefined}
         />
       ) : (
         <Console
-          {...args}
+          {...presentationArgs}
           mode="terminal"
-          messages={output}
+          messages={terminalMessages}
           onOutputChange={onOutputChange}
           onModeChange={onModeChange}
-          showHeader={!decorated}
         />
       )}
       <output aria-label="Mode transition events">
@@ -126,32 +120,18 @@ function DataEventsExample(args: Pick<
 }
 const meta = {
   component: Console,
-  render: (args) => (
-    <DataEventsExample
-      title={args.title}
-      subtitle={args.subtitle}
-      style={args.style}
-      locale={args.locale}
-      dir={args.dir}
-      translations={args.translations}
-      autoScroll={args.autoScroll}
-      outputOverflow={args.outputOverflow}
-      emptyMessage={args.emptyMessage}
-      className={args.className}
-      outputLabel={args.outputLabel}
-      announcementMode={args.announcementMode}
-      virtualize={args.virtualize}
-      showClearButton={args.showClearButton}
-    />
-  ),
-  argTypes: {
-    messages: { control: false },
-    showHeader: { control: false },
-    disabledAddonIds: { control: false },
-    output: { control: false },
-    error: { control: false },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<LifecycleArgs>();
+    return <DataEventsExample args={args} updateArgs={updateArgs} />;
   },
-} satisfies Meta<ConsoleMessageModeProps>;
+  args: { messages: initialMessages, terminalMessages: initialOutput, showHeader: true },
+  argTypes: {
+    terminalMessages: { control: "object", table: { category: "Data" } },
+    disabledAddonIds: { control: false },
+    error: { control: false },
+    valueDisplay: { control: false },
+  },
+} satisfies Meta<LifecycleArgs>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const DataEvents: Story = {};

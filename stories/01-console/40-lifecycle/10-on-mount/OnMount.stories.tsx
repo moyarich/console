@@ -1,7 +1,10 @@
 import { useCallback, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  Console, type ConsoleMessageModeProps,
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleTerminalModeProps,
   type ConsoleHandle,
   type ConsoleMode,
 } from "@moyarich/console";
@@ -15,28 +18,24 @@ const messages = [
   },
 ];
 
-function MountCallbackExample(args: Pick<
-    ConsoleMessageModeProps,
-    "title"
-    | "subtitle"
-    | "style"
-    | "locale"
-    | "dir"
-    | "translations"
-    | "autoScroll"
-    | "outputOverflow"
-    | "emptyMessage"
-    | "className"
-    | "outputLabel"
-    | "announcementMode"
-    | "virtualize"
-    | "showClearButton"
-  >) {
+type LifecycleArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+  messages: NonNullable<ConsoleMessageModeProps["messages"]>;
+  terminalMessages: NonNullable<ConsoleTerminalModeProps["messages"]>;
+};
+
+function MountCallbackExample({
+  args,
+  updateArgs,
+}: {
+  args: LifecycleArgs;
+  updateArgs: (args: Partial<LifecycleArgs>) => void;
+}) {
+  const { messages, terminalMessages, ...presentationArgs } = args;
   const [events, setEvents] = useState<string[]>([]);
   const [mounted, setMounted] = useState(true);
   const [mode, setMode] = useState<ConsoleMode>("console");
   const [alternateCallback, setAlternateCallback] = useState(false);
-  const [presentation, setPresentation] = useState(false);
+
   const onMount = useCallback((handle: ConsoleHandle) => {
     setEvents((current) => [...current, "mounted"]);
     handle.scrollToBottom();
@@ -69,24 +68,22 @@ function MountCallbackExample(args: Pick<
         >
           Replace callback
         </button>
-        <button className="story-button" type="button" onClick={() => setPresentation((value) => !value)}>
+        <button className="story-button" type="button" onClick={() => updateArgs({ showHeader: args.showHeader === false })}>
           Toggle presentation
         </button>
       </div>
       {mounted &&
         (mode === "terminal" ? (
           <Console
-            {...args}
+            {...presentationArgs}
             mode="terminal"
-            showHeader={!presentation}
             onMount={alternateCallback ? onMountReplacement : onMount}
-            messages={["Console mounted successfully"]}
+            messages={terminalMessages}
           />
         ) : (
           <Console
-            {...args}
+            {...presentationArgs}
             onMount={alternateCallback ? onMountReplacement : onMount}
-            showHeader={!presentation}
             messages={messages}
           />
         ))}
@@ -97,32 +94,18 @@ function MountCallbackExample(args: Pick<
 
 const meta = {
   component: Console,
-  render: (args) => (
-    <MountCallbackExample
-      title={args.title}
-      subtitle={args.subtitle}
-      style={args.style}
-      locale={args.locale}
-      dir={args.dir}
-      translations={args.translations}
-      autoScroll={args.autoScroll}
-      outputOverflow={args.outputOverflow}
-      emptyMessage={args.emptyMessage}
-      className={args.className}
-      outputLabel={args.outputLabel}
-      announcementMode={args.announcementMode}
-      virtualize={args.virtualize}
-      showClearButton={args.showClearButton}
-    />
-  ),
-  argTypes: {
-    messages: { control: false },
-    showHeader: { control: false },
-    disabledAddonIds: { control: false },
-    output: { control: false },
-    error: { control: false },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<LifecycleArgs>();
+    return <MountCallbackExample args={args} updateArgs={updateArgs} />;
   },
-} satisfies Meta<ConsoleMessageModeProps>;
+  args: { messages, terminalMessages: ["Console mounted successfully"], showHeader: true },
+  argTypes: {
+    terminalMessages: { control: "object", table: { category: "Data" } },
+    disabledAddonIds: { control: false },
+    error: { control: false },
+    valueDisplay: { control: false },
+  },
+} satisfies Meta<LifecycleArgs>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const OnMount: Story = {};
