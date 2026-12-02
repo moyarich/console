@@ -7,7 +7,7 @@ for (const story of [
   "pyodide-tqdm-browser-runtime",
 ]) {
   test(`${story} exposes working Console controls`, async ({ page }) => {
-    await page.goto(`/?path=/story/console-terminal--${story}`);
+    await page.goto(`/?path=/story/console-terminal-${story}--${story}`);
     await page.getByRole("tab", { name: /^Controls/ }).click();
     const title = page.locator("#control-title");
     await expect(title).toBeVisible();
@@ -24,7 +24,7 @@ for (const story of [
 
 for (const story of ["live-tqdm-redraw", "pyodide-tqdm-browser-runtime"]) {
   test(`${story} accepts editable initial messages`, async ({ page }) => {
-    await page.goto(`/?path=/story/console-terminal--${story}`);
+    await page.goto(`/?path=/story/console-terminal-${story}--${story}`);
     await page.getByRole("tab", { name: /^Controls/ }).click();
     await page
       .getByRole("switch", { name: "Edit messages as JSON", exact: true })
@@ -53,7 +53,7 @@ for (const story of ["live-tqdm-redraw", "pyodide-tqdm-browser-runtime"]) {
 }
 
 test("Console controls display documented defaults", async ({ page }) => {
-  await page.goto("/?path=/story/console-terminal--live-tqdm-redraw");
+  await page.goto("/?path=/story/console-terminal-live-tqdm-redraw--live-tqdm-redraw");
   await page
     .frameLocator("#storybook-preview-iframe")
     .getByRole("heading", { name: "Live tqdm-style redraw", exact: true })

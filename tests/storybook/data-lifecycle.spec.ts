@@ -4,7 +4,7 @@ test("data lifecycle emits committed source changes without presentation-only du
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--data-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-data-events--data-events&viewMode=story",
   );
   const events = page.getByLabel("Data lifecycle events");
   await expect(events).toHaveText("messages:1");

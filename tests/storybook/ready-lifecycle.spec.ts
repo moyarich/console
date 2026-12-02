@@ -4,7 +4,7 @@ test("ready reports each successful addon and mode generation", async ({
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-readylifecycle--ready-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-ready-events--ready-events&viewMode=story",
   );
   const events = page.getByLabel("Ready events");
   await expect(events).toHaveText("ready:console:console");
@@ -24,7 +24,7 @@ test("ready observer failures are routed once and error observer failures cannot
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-readylifecycle--ready-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-ready-events--ready-events&viewMode=story",
   );
   const events = page.getByLabel("Ready events");
   await expect(events).toHaveText("ready:console:console");

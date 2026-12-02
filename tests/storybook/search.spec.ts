@@ -4,7 +4,7 @@ test("search controls navigate matches with keyboard and report invalid patterns
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=addons-all-addons--all-addons&viewMode=story",
+    "/iframe.html?id=addons-all-addons-all-addons--all-addons&viewMode=story",
   );
   await expect(page.getByText(/Session restored/)).toBeVisible();
   const search = page.getByRole("region", {

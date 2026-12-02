@@ -5,7 +5,7 @@ const story = (id: string) => `/iframe.html?id=${id}&viewMode=story`;
 test("Console language switch keeps original log payload and updates translated chrome", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-console--locales"));
+  await page.goto(story("internationalization-console-locales--locales"));
   const locale = page.getByLabel("Locale");
   const consoleRoot = page.locator(".console-panel");
 
@@ -32,7 +32,7 @@ test("Console language switch keeps original log payload and updates translated 
 test("custom JSON translations are applied without changing messages", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-console--custom-json"));
+  await page.goto(story("internationalization-console-custom-json-locale--custom-json"));
   await expect(page.locator(".console-panel")).toHaveAttribute("lang", "de-DE");
   await expect(
     page.getByText("This log payload remains unchanged."),
@@ -45,7 +45,7 @@ test("custom JSON translations are applied without changing messages", async ({
 test("RTL direction and Arabic labels are applied to the console", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-console--rtl"));
+  await page.goto(story("internationalization-console-right-to-left--rtl"));
   const root = page.locator(".console-panel");
   await expect(root).toHaveAttribute("lang", "ar-EG");
   await expect(root).toHaveAttribute("dir", "rtl");
@@ -72,7 +72,7 @@ test("RTL direction and Arabic labels are applied to the console", async ({
 test("filtering addon switches independently and preserves output", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-addons-filtering--localized"));
+  await page.goto(story("internationalization-addons-filtering-localized--localized"));
   const locale = page.getByLabel("Locale");
   await expect(
     page.getByRole("search", { name: "Filtros de la consola" }),
@@ -95,7 +95,7 @@ test("filtering addon switches independently and preserves output", async ({
 test("search addon switches labels and keeps original messages", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-addons-search--localized"));
+  await page.goto(story("internationalization-addons-search-localized--localized"));
   const locale = page.getByLabel("Addon language");
   await expect(
     page.getByRole("region", { name: "Buscar en la consola" }),
@@ -116,7 +116,7 @@ test("search addon switches labels and keeps original messages", async ({
 });
 
 test("export addon updates action labels across locales", async ({ page }) => {
-  await page.goto(story("internationalization-addons-data-export--localized"));
+  await page.goto(story("internationalization-addons-data-export-localized--localized"));
   const locale = page.getByLabel("Addon language");
   await expect(
     page.getByText("Open actions to see localized export commands"),
@@ -131,7 +131,7 @@ test("export addon updates action labels across locales", async ({ page }) => {
 test("Console en, es and fr show their own translated action labels", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-console--locales"));
+  await page.goto(story("internationalization-console-locales--locales"));
   const locale = page.getByLabel("Locale");
   const cases = [
     { locale: "en", actions: "Console actions" },
@@ -155,7 +155,7 @@ test("Console en, es and fr show their own translated action labels", async ({
 test("filtering addon en, es, fr and pt translate options while preserving logs", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-addons-filtering--localized"));
+  await page.goto(story("internationalization-addons-filtering-localized--localized"));
   const locale = page.getByLabel("Locale");
   for (const entry of [
     { locale: "en-US", name: "Console filters" },
@@ -172,7 +172,7 @@ test("filtering addon en, es, fr and pt translate options while preserving logs"
 test("search addon en, es, fr and pt translate independently", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-addons-search--localized"));
+  await page.goto(story("internationalization-addons-search-localized--localized"));
   const locale = page.getByLabel("Addon language");
   for (const entry of [
     { locale: "en", name: "Console search" },
@@ -189,7 +189,7 @@ test("search addon en, es, fr and pt translate independently", async ({
 test("localized filtering controls retain filter state across language changes", async ({
   page,
 }) => {
-  await page.goto(story("internationalization-addons-filtering--localized"));
+  await page.goto(story("internationalization-addons-filtering-localized--localized"));
   const locale = page.getByLabel("Locale");
   const filter = page.getByRole("search", { name: "Filtros de la consola" });
   const input = filter.getByRole("searchbox");
@@ -227,7 +227,7 @@ for (const addon of [
   "xterm",
 ]) {
   test(`${addon} addon Storybook locale smoke check`, async ({ page }) => {
-    await page.goto(story(`internationalization-addons-${addon}--localized`));
+    await page.goto(story(`internationalization-addons-${addon}-localized--localized`));
     const select = page.getByLabel("Addon language");
     await expect(select).toBeVisible();
     await select.selectOption("en");

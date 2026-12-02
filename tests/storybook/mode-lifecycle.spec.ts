@@ -4,7 +4,7 @@ test("mode transition callback only fires for committed mode switches", async ({
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--data-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-data-events--data-events&viewMode=story",
   );
   const transitions = page.getByLabel("Mode transition events");
   await expect(transitions).toBeEmpty();

@@ -4,7 +4,7 @@ test("long structured and terminal output can wrap or scroll without truncation"
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-messages--output-overflow&viewMode=story",
+    "/iframe.html?id=console-messages-output-overflow--output-overflow&viewMode=story",
   );
   const surface = page.locator(".console-surface");
   const fits = () =>
