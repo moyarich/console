@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Console,
-  useConsoleMessages,
   type ConsoleMessageData,
   type ConsoleMessageModeProps,
 } from "@moyarich/console";
@@ -26,11 +26,17 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function MemoryExample(args: ConsoleMessageModeProps) {
+function MemoryExample({
+  args,
+  updateArgs,
+}: {
+  args: ConsoleMessageModeProps;
+  updateArgs: (args: Partial<ConsoleMessageModeProps>) => void;
+}) {
   const [records, setRecords] = useState<readonly ConsolePersistenceRecord[]>(
     [],
   );
-  const { messages, events } = useConsoleMessages({ initialMessages });
+  const messages = args.messages ?? initialMessages;
   const addon = useMemo(
     () =>
       createConsolePersistenceAddon({
@@ -48,19 +54,19 @@ function MemoryExample(args: ConsoleMessageModeProps) {
   );
 
   const add = () =>
-    events.emit("message", {
+    updateArgs({ messages: [...messages, {
       id: `event-${messages.length}`,
       method: "log",
       depth: 0,
       data: [`Persisted message ${messages.length + 1}`],
-    });
+    }] });
 
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
       <button className="story-button" type="button" onClick={add}>
         Log event
       </button>
-      <Console {...args} messages={messages} addons={[addon]} />
+      <Console {...args} addons={[addon]} />
       <button className="story-button" type="button" onClick={() => void addon.persistence.flush()}>
         Flush
       </button>
@@ -70,8 +76,11 @@ function MemoryExample(args: ConsoleMessageModeProps) {
 }
 const meta = {
   component: Console,
-  render: (args) => <MemoryExample {...args} />,
-  argTypes: { messages: { control: false } },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <MemoryExample args={args} updateArgs={updateArgs} />;
+  },
+  args: { messages: initialMessages },
 } satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
