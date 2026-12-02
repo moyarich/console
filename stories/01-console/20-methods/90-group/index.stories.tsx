@@ -2,16 +2,15 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "dir" as const;
-const description =
-  "Inspect nested object properties with an initial expansion depth.";
-const expected = "profile";
+const method = "group" as const;
+const description = "Start a group and indent its nested messages.";
+const expected = "Compiling modules";
 
 function runExample(console: globalThis.Console) {
-  console.dir(
-    { profile: { name: "Ada", preferences: { theme: "dark" } } },
-    { depth: 2 },
-  );
+  console.group("Build");
+  console.log("Compiling modules");
+  console.groupEnd();
+  console.info("Build complete");
 }
 
 function ConsoleMethodStory() {
@@ -42,20 +41,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Dir: Story = {
-  name: "console.dir",
+export const Group: Story = {
+  name: "console.group",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.dir",
+        name: "Run console.group",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

@@ -2,15 +2,12 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "group" as const;
-const description = "Start a group and indent its nested messages.";
-const expected = "Compiling modules";
+const method = "error" as const;
+const description = "Show an error with supporting details.";
+const expected = "Request failed";
 
 function runExample(console: globalThis.Console) {
-  console.group("Build");
-  console.log("Compiling modules");
-  console.groupEnd();
-  console.info("Build complete");
+  console.error("Request failed", { status: 503, retryable: true });
 }
 
 function ConsoleMethodStory() {
@@ -41,20 +38,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Group: Story = {
-  name: "console.group",
+export const Error: Story = {
+  name: "console.error",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.group",
+        name: "Run console.error",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

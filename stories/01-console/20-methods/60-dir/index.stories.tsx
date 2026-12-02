@@ -2,12 +2,16 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "error" as const;
-const description = "Show an error with supporting details.";
-const expected = "Request failed";
+const method = "dir" as const;
+const description =
+  "Inspect nested object properties with an initial expansion depth.";
+const expected = "profile";
 
 function runExample(console: globalThis.Console) {
-  console.error("Request failed", { status: 503, retryable: true });
+  console.dir(
+    { profile: { name: "Ada", preferences: { theme: "dark" } } },
+    { depth: 2 },
+  );
 }
 
 function ConsoleMethodStory() {
@@ -38,20 +42,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Error: Story = {
-  name: "console.error",
+export const Dir: Story = {
+  name: "console.dir",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.error",
+        name: "Run console.dir",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

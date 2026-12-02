@@ -2,7 +2,6 @@ import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
-  title: "Console/Terminal",
   component: Console,
   args: {
     mode: "terminal",
@@ -21,26 +20,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const MixedOutputStreams: Story = {
+export const ColorsAndTextStyles: Story = {
   args: {
-    title: "Build output",
+    title: "ANSI formatting",
     messages: [
-      { id: "start", stream: "stdout", data: "Starting production build…\n" },
-      {
-        id: "warning",
-        stream: "stderr",
-        data: "\u001b[33mWarning: bundle exceeds 500 kB\u001b[0m\n",
-      },
-      {
-        id: "done",
-        stream: "stdout",
-        data: "\u001b[32mBuild completed\u001b[0m\n",
-      },
-      {
-        id: "error",
-        stream: "stderr",
-        data: "\u001b[31mUpload failed: connection timed out\u001b[0m\n",
-      },
+      "\u001b[31mRed\u001b[0m  \u001b[32mGreen\u001b[0m  \u001b[33mYellow\u001b[0m  \u001b[34mBlue\u001b[0m\n",
+      "\u001b[1mBold\u001b[0m  \u001b[3mItalic\u001b[0m  \u001b[4mUnderline\u001b[0m  \u001b[9mStrikethrough\u001b[0m\n",
+      "\u001b[38;2;96;165;250mTrue-color foreground\u001b[0m\n",
+      "\u001b[30;43m Contrasting background \u001b[0m\n",
+      "Plain text after reset\n",
     ],
   },
 };

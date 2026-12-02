@@ -44,7 +44,6 @@ const tqdmChunks: ConsoleStdoutEntry[] = [
 ];
 
 const meta = {
-  title: "Console/Terminal",
   component: Console,
   args: {
     mode: "terminal",

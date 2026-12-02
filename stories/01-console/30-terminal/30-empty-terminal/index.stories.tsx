@@ -2,7 +2,6 @@ import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
-  title: "Console/Terminal",
   component: Console,
   args: {
     mode: "terminal",
@@ -21,17 +20,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const jsonLines = [
-  "Receiving structured output…\n",
-  '{"event":"build","success":true,"assets":["app.js","app.css"]}\n',
-  '[{"name":"API","healthy":true},{"name":"Worker","healthy":false}]\n',
-  "{this is not valid JSON}\n",
-];
-
-export const RawJsonOutput: Story = {
+export const EmptyTerminal: Story = {
   args: {
-    title: "Raw JSON text",
-    parseStructuredOutput: false,
-    messages: jsonLines,
+    title: "Waiting for a process",
+    emptyMessage: "Run a command to see stdout and stderr here.",
+    messages: [],
   },
 };

@@ -2,7 +2,6 @@ import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
-  title: "Console/Terminal",
   component: Console,
   args: {
     mode: "terminal",
@@ -21,15 +20,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ColorsAndTextStyles: Story = {
+const jsonLines = [
+  "Receiving structured output…\n",
+  '{"event":"build","success":true,"assets":["app.js","app.css"]}\n',
+  '[{"name":"API","healthy":true},{"name":"Worker","healthy":false}]\n',
+  "{this is not valid JSON}\n",
+];
+
+export const RawJsonOutput: Story = {
   args: {
-    title: "ANSI formatting",
-    messages: [
-      "\u001b[31mRed\u001b[0m  \u001b[32mGreen\u001b[0m  \u001b[33mYellow\u001b[0m  \u001b[34mBlue\u001b[0m\n",
-      "\u001b[1mBold\u001b[0m  \u001b[3mItalic\u001b[0m  \u001b[4mUnderline\u001b[0m  \u001b[9mStrikethrough\u001b[0m\n",
-      "\u001b[38;2;96;165;250mTrue-color foreground\u001b[0m\n",
-      "\u001b[30;43m Contrasting background \u001b[0m\n",
-      "Plain text after reset\n",
-    ],
+    title: "Raw JSON text",
+    parseStructuredOutput: false,
+    messages: jsonLines,
   },
 };
