@@ -13,7 +13,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "npm run build --workspaces --if-present",
     "build:package": "npm run build:core && npm run build --workspace @moyarich/console",
-    "build:playground": "npm run build --workspace @moyarich/console-playground",
+    "build:playground": "npm run build --workspace @moyarich/console-playground && npm run build-storybook -- --output-dir apps/playground/dist/storybook",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.tests.json --noEmit",
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
