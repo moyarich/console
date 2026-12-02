@@ -4,6 +4,7 @@ import {
   Console,
   useConsoleMessages,
   type ConsoleMessageData,
+  type ConsoleMessageModeProps,
 } from "@moyarich/console";
 import {
   createConsolePersistenceAddon,
@@ -25,7 +26,7 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function MemoryExample() {
+function MemoryExample(args: ConsoleMessageModeProps) {
   const [records, setRecords] = useState<readonly ConsolePersistenceRecord[]>(
     [],
   );
@@ -59,7 +60,7 @@ function MemoryExample() {
       <button className="story-button" type="button" onClick={add}>
         Log event
       </button>
-      <Console messages={messages} addons={[addon]} />
+      <Console {...args} messages={messages} addons={[addon]} />
       <button className="story-button" type="button" onClick={() => void addon.persistence.flush()}>
         Flush
       </button>
@@ -68,8 +69,10 @@ function MemoryExample() {
   );
 }
 const meta = {
-  component: MemoryExample,
-} satisfies Meta<typeof MemoryExample>;
+  component: Console,
+  render: (args) => <MemoryExample {...args} />,
+  argTypes: { messages: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Memory: Story = {};
