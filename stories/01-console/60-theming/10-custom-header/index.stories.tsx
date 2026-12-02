@@ -1,9 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
-const meta = { title: "Console/Theming", component: Console } satisfies Meta<
-  typeof Console
->;
+const meta = { component: Console } satisfies Meta<typeof Console>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const CustomHeader: Story = {

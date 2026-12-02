@@ -2,9 +2,10 @@ import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vite";
 import type { StorybookConfig } from "@storybook/react-vite";
 import { persistenceLogsPlugin } from "./persistence-logs.ts";
+import { getOrderedStories } from "./story-order.ts";
 
 const config: StorybookConfig = {
-  stories: ["../stories/**/*.stories.@(ts|tsx)"],
+  stories: async () => getOrderedStories(),
   framework: "@storybook/react-vite",
   addons: ["@storybook/addon-vitest"],
   typescript: {
