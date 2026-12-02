@@ -6,7 +6,9 @@ const preview: Preview = {
     layout: "padded",
     controls: { expanded: true },
     options: {
-      storySort: { order: ["Console", "Addons", "Internationalization"] },
+      storySort: (a, b) =>
+        a.importPath.localeCompare(b.importPath, "en", { numeric: true }) ||
+        a.id.localeCompare(b.id, "en", { numeric: true }),
     },
   },
 };
