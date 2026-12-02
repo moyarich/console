@@ -8,6 +8,11 @@ const entry = fileURLToPath(new URL("./src/index.tsx", import.meta.url));
 
 export default defineConfig({
   plugins: [injectCssIntoJs()],
+  resolve: {
+    // Use Node-safe entity decoding instead of the browser DOM implementation.
+    conditions: ["module", "node", "development|production"],
+    mainFields: ["module", "main"],
+  },
   build: {
     target: "es2022",
     minify: false,
