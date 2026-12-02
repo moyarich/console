@@ -3,22 +3,12 @@
   "compilerOptions": {
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": [
-      "vite/client"
-    ],
+    "types": ["vite/client"],
     "paths": {
-      "@moyarich/console": [
-        "../../packages/console/src/index.ts"
-      ],
-      "@moyarich/console/styles.css": [
-        "../../packages/console/src/styles.css"
-      ],
-      "@moyarich/console-core": [
-        "../../packages/console-core/src/index.ts"
-      ],
-      "@src/*": [
-        "./src/*"
-      ],
+      "@moyarich/console": ["../../packages/console/src/index.ts"],
+      "@moyarich/console/styles.css": ["../../packages/console/src/styles.css"],
+      "@moyarich/console-core": ["../../packages/console-core/src/index.ts"],
+      "@src/*": ["./src/*"],
       "@moyarich/console-addon-animation": [
         "../../packages/addons/animation/src/index.tsx"
       ],
@@ -77,9 +67,7 @@
         "../../packages/addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css"
       ]
     },
-    "customConditions": [
-      "development"
-    ]
+    "customConditions": ["development"]
   },
   "include": [
     "src",
