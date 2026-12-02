@@ -19,7 +19,7 @@ function workspaceSource(path: string) {
 }
 
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || "/",
+  base: process.env.VITE_BASE_PATH || process.env.PAGES_BASE_PATH || "/",
   server: {
     port: Number(process.env.DEV_PORT ?? 5173),
     strictPort: process.env.STORYBOOK_UNIFIED_DEV === "1",
