@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleMessageData,
+} from "@moyarich/console";
 import { createConsoleFilteringAddon } from "@moyarich/console-addon-filtering";
 
 const messages: ConsoleMessageData[] = [
@@ -51,32 +55,32 @@ const messages: ConsoleMessageData[] = [
 const meta = {
   component: Console,
   parameters: { layout: "centered" },
-} satisfies Meta<typeof Console>;
+} satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function FilteringAddonStory() {
+function FilteringAddonStory(args: ConsoleMessageModeProps) {
   const filteringAddon = useMemo(() => createConsoleFilteringAddon(), []);
   const addons = useMemo(() => [filteringAddon], [filteringAddon]);
 
   return (
     <div style={{ width: 760, maxWidth: "90vw" }}>
       <Console
-        messages={messages}
+        {...args}
         addons={addons}
         filter={({ message }) => message.id !== "host-hidden"}
-        title="Filtered console"
-        subtitle="Method, text, and source filters compose with the host predicate."
-        style={{
-          width: "100%",
-          height: 320,
-        }}
       />
     </div>
   );
 }
 
 export const Default: Story = {
-  render: () => <FilteringAddonStory />,
+  render: (args) => <FilteringAddonStory {...args} />,
+  args: {
+    messages,
+    title: "Filtered console",
+    subtitle: "Method, text, and source filters compose with the host predicate.",
+    style: { width: "100%", height: 320, },
+  },
 };

@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleMessageData,
+} from "@moyarich/console";
 import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown";
 
 const GITHUB_STEP_SUMMARY = [
@@ -36,31 +40,31 @@ const messages: ConsoleMessageData[] = [
 const meta = {
   component: Console,
   parameters: { layout: "centered" },
-} satisfies Meta<typeof Console>;
+} satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function MarkdownAddonStory() {
+function MarkdownAddonStory(args: ConsoleMessageModeProps) {
   const markdownAddon = useMemo(() => createConsoleMarkdownAddon(), []);
   const addons = useMemo(() => [markdownAddon], [markdownAddon]);
 
   return (
     <div style={{ width: 760, maxWidth: "90vw" }}>
       <Console
-        messages={messages}
+        {...args}
         addons={addons}
-        title="Automatic Markdown"
-        subtitle="A GitHub-style summary renders as Markdown; the following URL stays plain."
-        style={{
-          width: "100%",
-          height: 420,
-        }}
       />
     </div>
   );
 }
 
 export const GitHubStepSummary: Story = {
-  render: () => <MarkdownAddonStory />,
+  render: (args) => <MarkdownAddonStory {...args} />,
+  args: {
+    messages,
+    title: "Automatic Markdown",
+    subtitle: "A GitHub-style summary renders as Markdown; the following URL stays plain.",
+    style: { width: "100%", height: 420, },
+  },
 };

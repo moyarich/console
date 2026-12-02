@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleMessageData,
+} from "@moyarich/console";
 import { createConsoleDiagnosticsAddon } from "@moyarich/console-addon-diagnostics";
 
 const messages: ConsoleMessageData[] = [
@@ -16,25 +20,28 @@ const messages: ConsoleMessageData[] = [
 const meta = {
   component: Console,
   parameters: { layout: "centered" },
-} satisfies Meta<typeof Console>;
+} satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function StructuredDiagnosticsStory() {
+function StructuredDiagnosticsStory(args: ConsoleMessageModeProps) {
   const addons = useMemo(() => [createConsoleDiagnosticsAddon()], []);
 
   return (
     <Console
-      messages={messages}
+      {...args}
       addons={addons}
-      title="Structured diagnostics"
-      subtitle="Inspect retained and visible logical message data."
-      style={{ width: 760, maxWidth: "90vw", height: 280 }}
     />
   );
 }
 
 export const Structured: Story = {
-  render: () => <StructuredDiagnosticsStory />,
+  render: (args) => <StructuredDiagnosticsStory {...args} />,
+  args: {
+    messages,
+    title: "Structured diagnostics",
+    subtitle: "Inspect retained and visible logical message data.",
+    style: { width: 760, maxWidth: "90vw", height: 280 },
+  },
 };
