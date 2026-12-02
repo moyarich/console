@@ -48,7 +48,6 @@ function RegionalFormatting() {
   );
 }
 const meta = {
-  title: "Internationalization/Console",
   component: RegionalFormatting,
 } satisfies Meta<typeof RegionalFormatting>;
 export default meta;

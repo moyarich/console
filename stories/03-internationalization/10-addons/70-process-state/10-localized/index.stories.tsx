@@ -38,7 +38,6 @@ function LocalizedProcessState() {
   );
 }
 const meta = {
-  title: "Internationalization/Addons/Process State",
   component: LocalizedProcessState,
 } satisfies Meta<typeof LocalizedProcessState>;
 export default meta;

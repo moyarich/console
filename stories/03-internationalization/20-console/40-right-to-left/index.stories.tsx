@@ -27,7 +27,6 @@ function RightToLeft() {
   );
 }
 const meta = {
-  title: "Internationalization/Console",
   component: RightToLeft,
 } satisfies Meta<typeof RightToLeft>;
 export default meta;

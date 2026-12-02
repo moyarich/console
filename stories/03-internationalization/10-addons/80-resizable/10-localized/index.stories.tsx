@@ -1,16 +1,22 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
-import { createConsoleSearchAddon } from "@moyarich/console-addon-search";
+import { createResizableConsoleAddon } from "@moyarich/console-addon-resizable";
 
-function LocalizedSearch() {
+function LocalizedAddon() {
   const [locale, setLocale] = useState("es-MX");
-  const addon = useMemo(() => createConsoleSearchAddon({ locale }), [locale]);
+  const addon = useMemo(
+    () => createResizableConsoleAddon({ locale }),
+    [locale],
+  );
   return (
-    <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
+    <div style={{ display: "grid", gap: 12, width: 780, maxWidth: "94vw" }}>
       <label>
         Addon language{" "}
-        <select className="story-select" value={locale} onChange={(e) => setLocale(e.target.value)}>
+        <select className="story-select"
+          value={locale}
+          onChange={(event) => setLocale(event.target.value)}
+        >
           <option value="en">English</option>
           <option value="es-MX">Español</option>
           <option value="fr-CA">Français</option>
@@ -20,24 +26,23 @@ function LocalizedSearch() {
       </label>
       <Console
         locale={locale}
-        addons={[addon]}
         messages={[
           {
-            id: "search-1",
-            method: "log",
+            id: "message-1",
+            method: "info",
             depth: 0,
-            data: ["Searchable message"],
+            data: ["Message content is preserved"],
           },
         ]}
-        style={{ height: 330, width: "100%" }}
+        addons={[addon]}
+        style={{ width: "100%", height: 330 }}
       />
     </div>
   );
 }
 const meta = {
-  title: "Internationalization/Addons/Search",
-  component: LocalizedSearch,
-} satisfies Meta<typeof LocalizedSearch>;
+  component: LocalizedAddon,
+} satisfies Meta<typeof LocalizedAddon>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

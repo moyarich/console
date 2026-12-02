@@ -55,7 +55,6 @@ function LocalesExample() {
 }
 
 const meta = {
-  title: "Internationalization/Console",
   component: LocalesExample,
 } satisfies Meta<typeof LocalesExample>;
 export default meta;
