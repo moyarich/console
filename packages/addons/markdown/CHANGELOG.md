@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Fix importing the Markdown addon in Node.js and server-rendered applications without a browser DOM.
+- Fix `ReferenceError: document is not defined` when importing the addon in Node.js or server-rendered React applications. Markdown parsing now uses a DOM-independent HTML entity decoder while retaining browser-compatible dependencies.
 
 ## 0.2.0
 
