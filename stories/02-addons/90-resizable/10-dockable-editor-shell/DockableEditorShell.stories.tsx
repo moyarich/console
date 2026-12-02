@@ -91,7 +91,7 @@ function isHorizontalDock(dock: DockPosition) {
   return dock === "left" || dock === "right";
 }
 
-function EditorShell() {
+function EditorShell(args: ConsoleMessageModeProps) {
   const workspaceRef = useRef<HTMLDivElement>(null);
   const [workspaceSize, setWorkspaceSize] = useState({
     width: 1100,
@@ -171,18 +171,18 @@ function EditorShell() {
   ) : (
     <Console
       key="console"
+      {...args}
       messages={messages}
       addons={[resizableAddon]}
       onClear={() => setMessages([])}
-      autoScroll={false}
-      title="Console"
-      subtitle={`Docked to ${effectiveDock}`}
+      subtitle={args.subtitle ?? `Docked to ${effectiveDock}`}
       style={{
         width: "100%",
         height: "100%",
         minWidth: 0,
         minHeight: 0,
         borderRadius: 0,
+        ...args.style,
       }}
       panelActions={[
         ...DOCK_OPTIONS.map(({ position, label, icon: Icon }) => ({
@@ -371,6 +371,7 @@ function EditorShell() {
 
 const meta = {
   component: Console,
+  argTypes: { messages: { control: false }, onClear: { control: false } },
   parameters: {
     layout: "fullscreen",
   },
@@ -380,7 +381,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const DockableEditorShell: Story = {
-  render: () => (
+  render: (args) => (
     <div
       style={{
         width: "100%",
@@ -391,10 +392,11 @@ export const DockableEditorShell: Story = {
         overflow: "hidden",
       }}
     >
-      <EditorShell />
+      <EditorShell {...args} />
     </div>
   ),
   args: {
-    messages: [],
+    autoScroll: false,
+    title: "Console",
   },
 };

@@ -1,7 +1,11 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageData,
+  type ConsoleMessageModeProps,
+} from "@moyarich/console";
 import { createConsoleAnimationAddon } from "@moyarich/console-addon-animation";
 import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations";
 import { createConsoleFeedAddon } from "@moyarich/console-addon-console-feed";
@@ -50,7 +54,7 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function AllAddonsExample() {
+function AllAddonsExample(args: ConsoleMessageModeProps) {
   const [messages, setMessages] = useState(initialMessages);
   const [persisted, setPersisted] = useState(0);
   const [savedSession, setSavedSession] = useState<string>();
@@ -190,11 +194,10 @@ function AllAddonsExample() {
         {status} · Persisted records: {persisted}
       </output>
       <Console
-        title="Combined addons"
+        {...args}
         messages={messages}
         addons={setup.addons}
         onClear={() => setMessages([])}
-        style={{ width: "100%", height: 520 }}
       />
       <h2>Console-feed renderer</h2>
       <Console
@@ -208,8 +211,14 @@ function AllAddonsExample() {
 }
 
 const meta = {
-  component: AllAddonsExample,
-} satisfies Meta<typeof AllAddonsExample>;
+  component: Console,
+  render: (args) => <AllAddonsExample {...args} />,
+  args: {
+    title: "Combined addons",
+    style: { width: "100%", height: 520 },
+  },
+  argTypes: { messages: { control: false }, onClear: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const AllAddons: Story = {
