@@ -1,9 +1,12 @@
 import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function ClearableOutputStory(args: ConsoleTerminalModeProps) {
   const [messages, setMessages] = useState(args.messages ?? []);
+  useEffect(() => {
+    setMessages(args.messages ?? []);
+  }, [args.messages]);
 
   return (
     <div style={{ display: "grid", gap: 12 }}>
@@ -36,6 +39,7 @@ type Story = StoryObj<typeof meta>;
 
 export const ClearAndRestore: Story = {
   render: (args) => <ClearableOutputStory {...args} />,
+  argTypes: { onClear: { control: false } },
   args: {
     title: "Clear and restore",
     subtitle: "Use the header actions menu to clear the output",
