@@ -2,12 +2,15 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "log" as const;
-const description = "Log strings, numbers, booleans, and inspectable objects.";
-const expected = "Hello from console.log";
+const method = "count" as const;
+const description =
+  "Named counters increment independently. Run again to continue counting.";
+const expected = "requests:";
 
 function runExample(console: globalThis.Console) {
-  console.log("Hello from console.log", 42, true, { ready: true });
+  console.count("requests");
+  console.count("requests");
+  console.count("cache hits");
 }
 
 function ConsoleMethodStory() {
@@ -38,20 +41,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Log: Story = {
-  name: "console.log",
+export const Count: Story = {
+  name: "console.count",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.log",
+        name: "Run console.count",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

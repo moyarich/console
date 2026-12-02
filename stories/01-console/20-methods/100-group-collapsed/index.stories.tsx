@@ -2,19 +2,15 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "groupEnd" as const;
+const method = "groupCollapsed" as const;
 const description =
-  "End the current group so subsequent messages return to the parent depth.";
-const expected = "Back at root";
+  "Emit a groupCollapsed entry and nested output using the proxy's group depth.";
+const expected = "Request details";
 
 function runExample(console: globalThis.Console) {
-  console.group("Outer");
-  console.group("Inner");
-  console.log("Inside inner group");
+  console.groupCollapsed("Request details");
+  console.log({ path: "/api/profile", status: 200 });
   console.groupEnd();
-  console.log("Back in outer group");
-  console.groupEnd();
-  console.log("Back at root");
 }
 
 function ConsoleMethodStory() {
@@ -45,20 +41,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const GroupEnd: Story = {
-  name: "console.groupEnd",
+export const GroupCollapsed: Story = {
+  name: "console.groupCollapsed",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.groupEnd",
+        name: "Run console.groupCollapsed",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

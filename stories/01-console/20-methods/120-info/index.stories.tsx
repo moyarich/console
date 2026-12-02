@@ -2,14 +2,12 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "time" as const;
-const description =
-  "Start a timer without emitting a message, then use timeEnd to display its duration.";
-const expected = "load:";
+const method = "info" as const;
+const description = "Report an informational event.";
+const expected = "Connected to the server";
 
 function runExample(console: globalThis.Console) {
-  console.time("load");
-  console.timeEnd("load");
+  console.info("Connected to the server");
 }
 
 function ConsoleMethodStory() {
@@ -40,20 +38,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Time: Story = {
-  name: "console.time",
+export const Info: Story = {
+  name: "console.info",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.time",
+        name: "Run console.info",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

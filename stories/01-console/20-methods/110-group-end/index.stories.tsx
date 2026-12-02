@@ -2,12 +2,19 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "warn" as const;
-const description = "Highlight a recoverable warning.";
-const expected = "Retrying request";
+const method = "groupEnd" as const;
+const description =
+  "End the current group so subsequent messages return to the parent depth.";
+const expected = "Back at root";
 
 function runExample(console: globalThis.Console) {
-  console.warn("Retrying request", { attempt: 2 });
+  console.group("Outer");
+  console.group("Inner");
+  console.log("Inside inner group");
+  console.groupEnd();
+  console.log("Back in outer group");
+  console.groupEnd();
+  console.log("Back at root");
 }
 
 function ConsoleMethodStory() {
@@ -38,20 +45,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Warn: Story = {
-  name: "console.warn",
+export const GroupEnd: Story = {
+  name: "console.groupEnd",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.warn",
+        name: "Run console.groupEnd",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

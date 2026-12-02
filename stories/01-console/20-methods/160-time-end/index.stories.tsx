@@ -2,15 +2,15 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "groupCollapsed" as const;
+const method = "timeEnd" as const;
 const description =
-  "Emit a groupCollapsed entry and nested output using the proxy's group depth.";
-const expected = "Request details";
+  "Finish a timer and show its duration. Ending it again produces a missing-timer warning.";
+const expected = "Timer load does not exist";
 
 function runExample(console: globalThis.Console) {
-  console.groupCollapsed("Request details");
-  console.log({ path: "/api/profile", status: 200 });
-  console.groupEnd();
+  console.time("load");
+  console.timeEnd("load");
+  console.timeEnd("load");
 }
 
 function ConsoleMethodStory() {
@@ -41,20 +41,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const GroupCollapsed: Story = {
-  name: "console.groupCollapsed",
+export const TimeEnd: Story = {
+  name: "console.timeEnd",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.groupCollapsed",
+        name: "Run console.timeEnd",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

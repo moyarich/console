@@ -2,15 +2,12 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "timeEnd" as const;
-const description =
-  "Finish a timer and show its duration. Ending it again produces a missing-timer warning.";
-const expected = "Timer load does not exist";
+const method = "log" as const;
+const description = "Log strings, numbers, booleans, and inspectable objects.";
+const expected = "Hello from console.log";
 
 function runExample(console: globalThis.Console) {
-  console.time("load");
-  console.timeEnd("load");
-  console.timeEnd("load");
+  console.log("Hello from console.log", 42, true, { ready: true });
 }
 
 function ConsoleMethodStory() {
@@ -41,20 +38,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const TimeEnd: Story = {
-  name: "console.timeEnd",
+export const Log: Story = {
+  name: "console.log",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.timeEnd",
+        name: "Run console.log",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

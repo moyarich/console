@@ -2,17 +2,14 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "countReset" as const;
+const method = "time" as const;
 const description =
-  "Reset a named counter; its next count starts at one again.";
-const expected = "requests: 1";
+  "Start a timer without emitting a message, then use timeEnd to display its duration.";
+const expected = "load:";
 
 function runExample(console: globalThis.Console) {
-  console.countReset("requests");
-  console.count("requests");
-  console.count("requests");
-  console.countReset("requests");
-  console.count("requests");
+  console.time("load");
+  console.timeEnd("load");
 }
 
 function ConsoleMethodStory() {
@@ -43,20 +40,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const CountReset: Story = {
-  name: "console.countReset",
+export const Time: Story = {
+  name: "console.time",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.countReset",
+        name: "Run console.time",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

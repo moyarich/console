@@ -2,12 +2,12 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "info" as const;
-const description = "Report an informational event.";
-const expected = "Connected to the server";
+const method = "trace" as const;
+const description = "Display a message and the captured JavaScript call stack.";
+const expected = "Trace from the story";
 
 function runExample(console: globalThis.Console) {
-  console.info("Connected to the server");
+  console.trace("Trace from the story");
 }
 
 function ConsoleMethodStory() {
@@ -38,20 +38,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Info: Story = {
-  name: "console.info",
+export const Trace: Story = {
+  name: "console.trace",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.info",
+        name: "Run console.trace",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);

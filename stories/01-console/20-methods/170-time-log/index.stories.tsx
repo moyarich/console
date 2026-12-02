@@ -2,15 +2,15 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "timeStamp" as const;
+const method = "timeLog" as const;
 const description =
-  "timeStamp is accepted as a no-op by the proxy; it does not emit a console row.";
-const expected = "After timestamp";
+  "Log elapsed time and extra data while keeping the timer active.";
+const expected = "Checkpoint reached";
 
 function runExample(console: globalThis.Console) {
-  console.log("Before timestamp");
-  console.timeStamp("timeline marker");
-  console.log("After timestamp");
+  console.time("load");
+  console.timeLog("load", "Checkpoint reached");
+  console.timeEnd("load");
 }
 
 function ConsoleMethodStory() {
@@ -41,23 +41,21 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const TimeStamp: Story = {
-  name: "console.timeStamp",
+export const TimeLog: Story = {
+  name: "console.timeLog",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.timeStamp",
+        name: "Run console.timeLog",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);
-    await expect(canvasElement).not.toHaveTextContent("timeline marker");
   },
 };

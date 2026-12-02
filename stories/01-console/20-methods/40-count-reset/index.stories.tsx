@@ -2,12 +2,17 @@ import { Console, useConsoleMessages } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-const method = "trace" as const;
-const description = "Display a message and the captured JavaScript call stack.";
-const expected = "Trace from the story";
+const method = "countReset" as const;
+const description =
+  "Reset a named counter; its next count starts at one again.";
+const expected = "requests: 1";
 
 function runExample(console: globalThis.Console) {
-  console.trace("Trace from the story");
+  console.countReset("requests");
+  console.count("requests");
+  console.count("requests");
+  console.countReset("requests");
+  console.count("requests");
 }
 
 function ConsoleMethodStory() {
@@ -38,20 +43,19 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Trace: Story = {
-  name: "console.trace",
+export const CountReset: Story = {
+  name: "console.countReset",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Run console.trace",
+        name: "Run console.countReset",
       }),
     );
     await expect(canvasElement).toHaveTextContent(expected);
