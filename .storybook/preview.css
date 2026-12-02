@@ -52,8 +52,17 @@
       color 120ms ease;
   }
 
-  :where(button + button):not(:where(.console-panel, .console-panel *)) {
-    margin-inline-start: 6px;
+  .story-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-block-end: 12px;
+  }
+
+  .story-toolbar > :where(button, input, select) {
+    flex: 0 0 auto;
+    margin: 0;
   }
 
   :where(button:hover:not(:disabled)):not(
