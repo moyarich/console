@@ -2,7 +2,6 @@ import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
-  title: "Console/Messages",
   component: Console,
   args: {
     onClear: () => undefined,
@@ -19,19 +18,19 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Table: Story = {
+export const LongScrollableOutput: Story = {
   args: {
-    messages: [
-      {
-        method: "table",
-        data: [
-          [
-            { name: "margin", value: "10px" },
-            { name: "padding", value: "8px" },
-          ],
-        ],
-        depth: 0,
-      },
-    ],
+    title: "Batch processing",
+    autoScroll: false,
+    style: { height: 260, minHeight: 160, maxHeight: 600 },
+    messages: Array.from({ length: 100 }, (_, index) => ({
+      id: `batch-${index}`,
+      method: index % 10 === 0 ? "warn" : "log",
+      depth: 0,
+      data: [
+        `Record ${index + 1}`,
+        { status: index % 10 === 0 ? "retry" : "complete" },
+      ],
+    })),
   },
 };

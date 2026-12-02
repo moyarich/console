@@ -42,7 +42,6 @@ function ConsoleMethodStory() {
 }
 
 const meta = {
-  title: "Console/Methods",
   component: ConsoleMethodStory,
 } satisfies Meta<typeof ConsoleMethodStory>;
 

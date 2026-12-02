@@ -58,7 +58,6 @@ function OutputOverflowExample() {
   );
 }
 const meta = {
-  title: "Console/Messages",
   component: OutputOverflowExample,
 } satisfies Meta<typeof OutputOverflowExample>;
 export default meta;

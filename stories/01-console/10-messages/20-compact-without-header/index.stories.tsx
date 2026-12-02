@@ -2,7 +2,6 @@ import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
-  title: "Console/Messages",
   component: Console,
   args: {
     onClear: () => undefined,
@@ -19,15 +18,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const NestedGroups: Story = {
+export const CompactWithoutHeader: Story = {
   args: {
     messages: [
-      { method: "group", data: ["Deployment"], depth: 0 },
-      { method: "log", data: ["Validating configuration"], depth: 1 },
-      { method: "groupCollapsed", data: ["Build details"], depth: 1 },
-      { method: "log", data: ["Compiled 24 modules"], depth: 2 },
-      { method: "warn", data: ["Source maps disabled"], depth: 2 },
-      { method: "info", data: ["Deployment ready"], depth: 1 },
+      { method: "log", data: ["hello", 42, true], depth: 0 },
+      { method: "info", data: ["Informational message"], depth: 0 },
+      { method: "warn", data: ["Warning message"], depth: 0 },
+      { method: "error", data: ["Error message"], depth: 0 },
+      {
+        method: "log",
+        data: [{ package: "@moyarich/console", ready: true }],
+        depth: 0,
+      },
     ],
+    showHeader: false,
+    style: { height: 180 },
   },
 };

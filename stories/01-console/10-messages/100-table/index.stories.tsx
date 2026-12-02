@@ -2,7 +2,6 @@ import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
-  title: "Console/Messages",
   component: Console,
   args: {
     onClear: () => undefined,
@@ -19,16 +18,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const CommonMessages: Story = {
+export const Table: Story = {
   args: {
     messages: [
-      { method: "log", data: ["hello", 42, true], depth: 0 },
-      { method: "info", data: ["Informational message"], depth: 0 },
-      { method: "warn", data: ["Warning message"], depth: 0 },
-      { method: "error", data: ["Error message"], depth: 0 },
       {
-        method: "log",
-        data: [{ package: "@moyarich/console", ready: true }],
+        method: "table",
+        data: [
+          [
+            { name: "margin", value: "10px" },
+            { name: "padding", value: "8px" },
+          ],
+        ],
         depth: 0,
       },
     ],
