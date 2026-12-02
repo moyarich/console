@@ -10,7 +10,7 @@ function LocalizedAddon() {
     <div style={{ display: "grid", gap: 12, width: 780, maxWidth: "94vw" }}>
       <label>
         Addon language{" "}
-        <select
+        <select className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >
