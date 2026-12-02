@@ -4,7 +4,7 @@ test("addon lifecycle notifies only changed synchronous generations", async ({
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--addon-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-addon-events--addon-events&viewMode=story",
   );
   const output = page.getByLabel("Addon lifecycle events");
   await expect(output).toHaveText("console:example");
@@ -27,7 +27,7 @@ test("addon activation errors do not report ready and healthy addons remain acti
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--addon-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-addon-events--addon-events&viewMode=story",
   );
   const output = page.getByLabel("Addon lifecycle events");
   await expect(output).toHaveText("console:example");
@@ -52,7 +52,7 @@ test("addon disposal errors are isolated and reported without ready notification
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--addon-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-addon-events--addon-events&viewMode=story",
   );
   const output = page.getByLabel("Addon lifecycle events");
   await page.getByRole("button", { name: "Toggle disposal addon" }).click();
@@ -67,7 +67,7 @@ test("scoped lifecycle observer receives activation and disposal errors exactly 
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--addon-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-addon-events--addon-events&viewMode=story",
   );
   const scoped = page.getByLabel("Scoped addon errors");
   await expect(scoped).toBeEmpty();
@@ -91,7 +91,7 @@ test("addon-owned service subscriptions are cleaned up on disable and identity r
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=console-lifecycle--addon-events&viewMode=story",
+    "/iframe.html?id=console-lifecycle-addon-events--addon-events&viewMode=story",
   );
   const subscriptions = page.getByLabel("Addon subscriptions");
   await expect(subscriptions).toHaveText("first:subscribe");

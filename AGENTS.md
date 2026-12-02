@@ -207,6 +207,9 @@ If the runtime registry already supports the addon but Vite reports `failed to r
 
 ## Storybook stories
 
-- Keep exactly one story export per `.stories.tsx` file.
+- Place each story in its own numbered directory as `index.stories.tsx` (for example, `stories/01-console/40-lifecycle/30-addon-events/index.stories.tsx`).
+- Use numeric prefixes for ordering and kebab-case names for sidebar labels. Use gaps between prefixes to make insertion easy.
+- Omit the explicit metadata `title`: Storybook derives the hierarchy from directories through `.storybook/story-order.ts`.
+- Keep exactly one story export per `index.stories.tsx` file.
 - Keep each story self-contained: define its sample data, addon setup, and demo components in that file.
 - Avoid shared story fixtures or imports of demo implementations from other examples. Import production components and package APIs directly.

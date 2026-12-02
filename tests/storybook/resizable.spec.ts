@@ -6,7 +6,7 @@ test("docked console resizes with keyboard, stays in its workspace, and restores
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(
-    "/iframe.html?id=addons-resizable--dockable-editor-shell&viewMode=story",
+    "/iframe.html?id=addons-resizable-dockable-editor-shell--dockable-editor-shell&viewMode=story",
   );
   const frame = page.locator(".console-resizable-frame");
   const vertical = page.locator('[data-console-resize-axis="vertical"]');
@@ -68,7 +68,7 @@ test("console adapts when its docked workspace becomes narrow", async ({
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=addons-resizable--dockable-editor-shell&viewMode=story",
+    "/iframe.html?id=addons-resizable-dockable-editor-shell--dockable-editor-shell&viewMode=story",
   );
   await page
     .getByRole("button", { name: "Console actions", exact: true })
@@ -94,7 +94,7 @@ test("combined addon controls fit a narrow container on a wide screen", async ({
   page,
 }) => {
   await page.goto(
-    "/iframe.html?id=addons-all-addons--all-addons&viewMode=story",
+    "/iframe.html?id=addons-all-addons-all-addons--all-addons&viewMode=story",
   );
   await expect(page.getByText(/Session restored/)).toBeVisible();
   await page.locator("#storybook-root > div").evaluate((element) => {
