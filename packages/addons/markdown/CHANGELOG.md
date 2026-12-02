@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Fixed
+
+- Fix importing the Markdown addon in Node.js and server-rendered applications without a browser DOM.
+
 ## 0.2.0
 
 ### Added
