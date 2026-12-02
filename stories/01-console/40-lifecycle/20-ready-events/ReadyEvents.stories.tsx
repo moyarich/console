@@ -105,7 +105,6 @@ const meta = {
   argTypes: {
     terminalMessages: { control: "object", table: { category: "Data" } },
     disabledAddonIds: { control: false },
-    error: { control: false },
     valueDisplay: { control: false },
   },
 } satisfies Meta<LifecycleArgs>;
