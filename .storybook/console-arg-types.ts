@@ -1,38 +1,56 @@
 import type { ArgTypes } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
 
-/** Explicit controls for the serializable Console props, including union members
- * that react-docgen-typescript cannot reliably infer from ConsoleProps. */
+function documentedDefault(summary: string) {
+  return { defaultValue: { summary } };
+}
+
+/** Explicit fallbacks for props that docgen cannot infer from ConsoleProps. */
 export const consoleArgTypes = {
-  title: { control: "text" },
-  subtitle: { control: "text" },
-  emptyMessage: { control: "text" },
-  outputLabel: { control: "text" },
-  className: { control: "text" },
-  locale: { control: "text", table: { defaultValue: { summary: '"en"' } } },
+  title: { control: "text", table: { category: "Presentation", ...documentedDefault('"Console"') } },
+  subtitle: { control: "text", table: { category: "Presentation" } },
+  emptyMessage: { control: "text", table: { category: "Presentation" } },
+  outputLabel: { control: "text", table: { category: "Accessibility" } },
+  className: { control: "text", table: { category: "Presentation", ...documentedDefault('""') } },
+  locale: { control: "text", table: { category: "Localization", ...documentedDefault('"en"') } },
   dir: {
     control: "select",
     options: ["auto", "ltr", "rtl"],
-    table: { defaultValue: { summary: '"auto"' } },
+    table: { category: "Localization", ...documentedDefault('"auto"') },
   },
-  autoScroll: { control: "boolean", table: { defaultValue: { summary: "true" } } },
-  showHeader: { control: "boolean", table: { defaultValue: { summary: "true" } } },
-  showClearButton: { control: "boolean" },
-  virtualize: { control: "boolean" },
+  autoScroll: { control: "boolean", table: { category: "Behavior", ...documentedDefault("true") } },
+  showHeader: { control: "boolean", table: { category: "Presentation", ...documentedDefault("true") } },
+  showClearButton: { control: "boolean", table: { category: "Presentation", ...documentedDefault("true") } },
+  virtualize: { control: "boolean", table: { category: "Behavior", ...documentedDefault("false") } },
   outputOverflow: {
     control: "select",
     options: ["wrap", "scroll"],
-    table: { defaultValue: { summary: '"wrap"' } },
+    table: { category: "Behavior", ...documentedDefault('"wrap"') },
   },
   announcementMode: {
     control: "select",
     options: ["off", "polite", "assertive"],
+    table: { category: "Accessibility", ...documentedDefault('"off"') },
   },
-  messages: { control: "object" },
-  style: { control: "object" },
-  translations: { control: "object" },
-  disabledAddonIds: { control: "object" },
-  mode: { control: false },
+  messages: { control: "object", table: { category: "Data" } },
+  style: { control: "object", table: { category: "Presentation" } },
+  translations: { control: "object", table: { category: "Localization" } },
+  disabledAddonIds: { control: "object", table: { category: "Addons" } },
+  mode: { control: false, table: documentedDefault('"console"') },
+  parseStructuredOutput: {
+    control: "boolean",
+    if: { arg: "mode", eq: "terminal" },
+    table: { category: "Data", ...documentedDefault("false") },
+  },
+  valueDisplay: {
+    control: "select",
+    options: ["structured", "string"],
+    if: { arg: "mode", neq: "terminal" },
+    table: { category: "Data", ...documentedDefault('"structured"') },
+  },
+  error: { control: "text", if: { arg: "mode", neq: "terminal" }, table: { category: "Data" } },
+  output: { control: false },
+  detectLinks: { control: false },
   addons: { control: false },
   actions: { control: false },
   panelActions: { control: false },
@@ -47,9 +65,18 @@ export const consoleArgTypes = {
   structuredOutputParsers: { control: false },
   filter: { control: false },
   ref: { control: false },
+  onClear: { control: false },
+  onMount: { control: false },
+  onModeChange: { control: false },
+  onAddonsReady: { control: false },
+  onAddonError: { control: false },
+  onReady: { control: false },
+  onError: { control: false },
+  onMessagesChange: { control: false },
+  onOutputChange: { control: false },
 } satisfies ArgTypes;
 
-/** Only augment stories that render Console through their component metadata. */
+/** Preserve story-specific overrides and docgen descriptions. */
 export function enhanceConsoleArgTypes(context: {
   component?: unknown;
   argTypes: ArgTypes;
