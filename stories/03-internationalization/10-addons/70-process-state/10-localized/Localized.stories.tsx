@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console } from "@moyarich/console";
+import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state";
 
-function LocalizedProcessState() {
-  const [locale, setLocale] = useState("pt-BR");
+function LocalizedProcessState({ args, setLocale }: { args: ConsoleTerminalModeProps; setLocale: (locale: string) => void }) {
+  const locale = args.locale ?? "pt-BR";
   const addon = useMemo(
     () =>
       createConsoleProcessStateAddon({
@@ -28,18 +29,25 @@ function LocalizedProcessState() {
         </select>
       </label>
       <Console
-        locale={locale}
-        mode="terminal"
-        messages={["Starting process..."]}
+        {...args}
         addons={[addon]}
-        style={{ width: "100%", height: 300 }}
       />
     </div>
   );
 }
 const meta = {
-  component: LocalizedProcessState,
-} satisfies Meta<typeof LocalizedProcessState>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleTerminalModeProps>();
+    return <LocalizedProcessState args={args} setLocale={(locale) => updateArgs({ locale })} />;
+  },
+  args: {
+    mode: "terminal",
+    locale: "pt-BR",
+    messages: ["Starting process..."],
+    style: { width: "100%", height: 300 },
+  },
+} satisfies Meta<ConsoleTerminalModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

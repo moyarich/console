@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console } from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 
-function LocalizedExport() {
-  const [locale, setLocale] = useState("es-MX");
+function LocalizedExport({ args, setLocale }: { args: ConsoleMessageModeProps; setLocale: (locale: string) => void }) {
+  const locale = args.locale ?? "es-MX";
   const addon = useMemo(
     () => createConsoleDataExportAddon({ locale }),
     [locale],
@@ -22,24 +23,31 @@ function LocalizedExport() {
         </select>
       </label>
       <Console
-        locale={locale}
+        {...args}
         addons={[addon]}
-        messages={[
-          {
-            id: "export-1",
-            method: "info",
-            depth: 0,
-            data: ["Open actions to see localized export commands"],
-          },
-        ]}
-        style={{ height: 330, width: "100%" }}
       />
     </div>
   );
 }
 const meta = {
-  component: LocalizedExport,
-} satisfies Meta<typeof LocalizedExport>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <LocalizedExport args={args} setLocale={(locale) => updateArgs({ locale })} />;
+  },
+  args: {
+    locale: "es-MX",
+    messages: [
+      {
+        id: "export-1",
+        method: "info",
+        depth: 0,
+        data: ["Open actions to see localized export commands"],
+      },
+    ],
+    style: { height: 330, width: "100%" },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

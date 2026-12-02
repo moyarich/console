@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console } from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection";
 
-function LocalizedSelection() {
-  const [locale, setLocale] = useState("fr-CA");
+function LocalizedSelection({ args, setLocale }: { args: ConsoleMessageModeProps; setLocale: (locale: string) => void }) {
+  const locale = args.locale ?? "fr-CA";
   const addon = useMemo(
     () => createConsoleSelectionAddon({ locale }),
     [locale],
@@ -22,24 +23,31 @@ function LocalizedSelection() {
         </select>
       </label>
       <Console
-        locale={locale}
+        {...args}
         addons={[addon]}
-        messages={[
-          {
-            id: "selection-1",
-            method: "log",
-            depth: 0,
-            data: ["Right-click the message to toggle selection"],
-          },
-        ]}
-        style={{ height: 330, width: "100%" }}
       />
     </div>
   );
 }
 const meta = {
-  component: LocalizedSelection,
-} satisfies Meta<typeof LocalizedSelection>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <LocalizedSelection args={args} setLocale={(locale) => updateArgs({ locale })} />;
+  },
+  args: {
+    locale: "fr-CA",
+    messages: [
+      {
+        id: "selection-1",
+        method: "log",
+        depth: 0,
+        data: ["Right-click the message to toggle selection"],
+      },
+    ],
+    style: { height: 330, width: "100%" },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};
