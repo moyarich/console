@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Fix importing the xterm addon in Node.js ESM consumers by resolving xterm.js CommonJS interoperability.
+- Fix `Named export 'Terminal' not found` when importing the addon from a Node.js ES module. Bundle the xterm.js terminal implementation so both ESM imports and CommonJS consumers can load the addon without relying on named exports from xterm.js's CommonJS entry point.
 
 ## 0.2.0
 
