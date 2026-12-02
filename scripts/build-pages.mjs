@@ -11,8 +11,10 @@ const output = resolve(root, "dist/pages");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 
 for (const [script, env] of [
-  ["build:playground", { VITE_BASE_PATH: base }],
-  ["build-storybook", { STORYBOOK_BASE_PATH: `${base}storybook/` }],
+  [
+    "build:playground",
+    { VITE_BASE_PATH: base, STORYBOOK_BASE_PATH: `${base}storybook/` },
+  ],
 ]) {
   const result = spawnSync(npm, ["run", script], {
     cwd: root,
@@ -26,9 +28,6 @@ for (const [script, env] of [
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 cpSync(resolve(root, "apps/playground/dist"), output, { recursive: true });
-cpSync(resolve(root, "storybook-static"), resolve(output, "storybook"), {
-  recursive: true,
-});
 writeFileSync(resolve(output, ".nojekyll"), "");
 console.log(
   `Pages artifact: ${output}\nPlayground: ${base}\nStorybook: ${base}storybook/`,

@@ -17,9 +17,7 @@ const config: StorybookConfig = {
   },
   viteFinal: (config) =>
     mergeConfig(config, {
-      ...(process.env.STORYBOOK_BASE_PATH
-        ? { base: process.env.STORYBOOK_BASE_PATH }
-        : {}),
+      base: process.env.STORYBOOK_BASE_PATH || "./",
       ...(process.env.STORYBOOK_UNIFIED_DEV
         ? {
             server: {
@@ -209,7 +207,7 @@ const config: StorybookConfig = {
             find: "@moyarich/console-addon-resizable/styles.css",
             replacement: fileURLToPath(
               new URL(
-                "../packages/addons/resizable/src/styles.css",
+                "../packages/addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css",
                 import.meta.url,
               ),
             ),
