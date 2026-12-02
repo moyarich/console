@@ -70,7 +70,7 @@ function LiveTqdmRedrawStory(args: ConsoleTerminalModeProps) {
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <div>
-        <button type="button" onClick={() => setRun((current) => current + 1)}>
+        <button className="story-button" type="button" onClick={() => setRun((current) => current + 1)}>
           Replay stream
         </button>
       </div>

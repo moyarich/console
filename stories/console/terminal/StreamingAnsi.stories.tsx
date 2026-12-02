@@ -64,22 +64,22 @@ function StreamingAnsiStory(args: ConsoleTerminalModeProps) {
 
   return (
     <div style={{ display: "grid", gap: 12 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <button
+      <div className="story-toolbar">
+        <button className="story-button"
           type="button"
           disabled={running || complete}
           onClick={() => setRunning(true)}
         >
           {messages.length ? "Resume stream" : "Start stream"}
         </button>
-        <button
+        <button className="story-button"
           type="button"
           disabled={!running}
           onClick={() => setRunning(false)}
         >
           Stop stream
         </button>
-        <button type="button" onClick={reset}>
+        <button className="story-button" type="button" onClick={reset}>
           Reset stream
         </button>
         <span role="status">

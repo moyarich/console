@@ -13,7 +13,7 @@ function LocalizedExport() {
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
       <label>
         Addon language{" "}
-        <select value={locale} onChange={(e) => setLocale(e.target.value)}>
+        <select className="story-select" value={locale} onChange={(e) => setLocale(e.target.value)}>
           <option value="en">English</option>
           <option value="es-MX">Español</option>
           <option value="fr-CA">Français</option>
