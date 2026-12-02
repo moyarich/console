@@ -109,6 +109,6 @@ Run `npm run dev` to start the playground and Storybook together:
 - Playground: <http://localhost:5173/>
 - Storybook: <http://localhost:5173/storybook/>
 
-Both support hot reload and link to each other. Ctrl+C stops both servers. Storybook runs internally on port 6007; set `DEV_PORT` or `STORYBOOK_DEV_PORT` to change the ports.
+Both support hot reload and link to each other. Ctrl+C stops both servers. The playground starts at port 5173 and Storybook starts internally at port 6007. Set `DEV_PORT` or `STORYBOOK_DEV_PORT` to change the starting ports. If a port is occupied, the launcher picks the next available one. Use the playground URL printed in the terminal and append `/storybook/` to open Storybook.
 
 Use `npm run dev:playground` or `npm run storybook` to start an individual server. Run `npx playwright test -c playwright.dev.config.ts` to check navigation and live connections through the unified server.

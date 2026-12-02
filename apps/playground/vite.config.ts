@@ -22,7 +22,7 @@ export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
   server: {
     port: Number(process.env.DEV_PORT ?? 5173),
-    strictPort: true,
+    strictPort: process.env.STORYBOOK_UNIFIED_DEV === "1",
     proxy: {
       // Storybook's manager channel and bootstrap modules use root-absolute URLs.
       "/storybook-server-channel": {
@@ -117,7 +117,9 @@ export default defineConfig({
       },
       {
         find: /^@moyarich\/console-addon-imperative-scrolling$/,
-        replacement: workspaceSource("addons/imperative-scrolling/src/index.ts"),
+        replacement: workspaceSource(
+          "addons/imperative-scrolling/src/index.ts",
+        ),
       },
       {
         find: /^@moyarich\/console-addon-links$/,

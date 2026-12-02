@@ -37,21 +37,53 @@ process.on("exit", () => {
   for (const child of children) killTree(child, "SIGKILL");
 });
 
-// An old server must not satisfy the readiness check for this launch.
+async function selectPort(name, preferred, hosts, excludedPort) {
+  const startPort = Number(preferred);
+  if (!Number.isInteger(startPort) || startPort < 1 || startPort > 65535) {
+    throw new Error(`Invalid ${name} port: ${preferred}`);
+  }
+
+  for (let port = startPort; port <= 65535; port += 1) {
+    if (port === excludedPort) continue;
+    try {
+      for (const host of hosts) {
+        await new Promise((resolve, reject) => {
+          const server = createServer();
+          server.once("error", reject);
+          server.listen(port, host, () => server.close(resolve));
+        });
+      }
+      if (port !== startPort) {
+        console.log(`${name} port ${startPort} is taken, using ${port}.`);
+      }
+      return port;
+    } catch (error) {
+      if (error.code !== "EADDRINUSE") throw error;
+    }
+  }
+
+  throw new Error(`No available ${name} port at or above ${startPort}.`);
+}
+
+let ports;
 try {
-  await new Promise((resolve, reject) => {
-    const server = createServer();
-    server.on("error", reject);
-    server.listen(
-      Number(process.env.STORYBOOK_DEV_PORT ?? 6007),
-      "127.0.0.1",
-      () => server.close(resolve),
-    );
-  });
-} catch (error) {
-  console.error(
-    `Cannot start Storybook on port ${process.env.STORYBOOK_DEV_PORT ?? 6007}: ${error.message}`,
+  const playground = await selectPort(
+    "Playground",
+    process.env.DEV_PORT ?? 5173,
+    ["localhost", "127.0.0.1", "0.0.0.0"],
   );
+  const storybook = await selectPort(
+    "Storybook",
+    process.env.STORYBOOK_DEV_PORT ?? 6007,
+    ["127.0.0.1"],
+    playground,
+  );
+  ports = {
+    DEV_PORT: String(playground),
+    STORYBOOK_DEV_PORT: String(storybook),
+  };
+} catch (error) {
+  console.error(`Cannot select dev server ports: ${error.message}`);
   process.exit(1);
 }
 
@@ -61,7 +93,7 @@ for (const [entry, args, cwd, env] of [
     [
       "dev",
       "--port",
-      process.env.STORYBOOK_DEV_PORT ?? "6007",
+      ports.STORYBOOK_DEV_PORT,
       "--host",
       "127.0.0.1",
       "--exact-port",
@@ -71,7 +103,12 @@ for (const [entry, args, cwd, env] of [
     root,
     { STORYBOOK_BASE_PATH: "/storybook/", STORYBOOK_UNIFIED_DEV: "1" },
   ],
-  ["vite/bin/vite.js", [], resolve(root, "apps/playground"), {}],
+  [
+    "vite/bin/vite.js",
+    [],
+    resolve(root, "apps/playground"),
+    { STORYBOOK_UNIFIED_DEV: "1" },
+  ],
 ]) {
   if (entry.startsWith("vite/")) {
     const deadline = Date.now() + 120_000;
@@ -81,7 +118,7 @@ for (const [entry, args, cwd, env] of [
         // Avoid Node's bundled Undici: its socket QoS call can crash on macOS.
         const healthy = await new Promise((resolve, reject) => {
           const request = get(
-            `http://127.0.0.1:${process.env.STORYBOOK_DEV_PORT ?? 6007}/index.json`,
+            `http://127.0.0.1:${ports.STORYBOOK_DEV_PORT}/index.json`,
             { agent: false },
             (response) => {
               response.resume();
@@ -114,7 +151,7 @@ for (const [entry, args, cwd, env] of [
     [resolve(root, "node_modules", entry), ...args],
     {
       cwd,
-      env: { ...process.env, ...env },
+      env: { ...process.env, ...ports, ...env },
       stdio: "inherit",
       detached: process.platform !== "win32",
     },
