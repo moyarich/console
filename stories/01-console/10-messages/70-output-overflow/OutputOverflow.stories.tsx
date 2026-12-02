@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console, type ConsoleMessageData, type ConsoleMessageModeProps } from "@moyarich/console";
 
 const longLine = `Build output: ${"packages/console/src/components/Console.tsx ".repeat(12)}`;
 const messages: ConsoleMessageData[] = [
@@ -12,10 +13,16 @@ const messages: ConsoleMessageData[] = [
   },
 ];
 
-function OutputOverflowExample() {
-  const [outputOverflow, setOutputOverflow] = useState<"wrap" | "scroll">(
-    "wrap",
-  );
+type OverflowArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers">;
+
+function OutputOverflowExample({
+  args,
+  setOutputOverflow,
+}: {
+  args: OverflowArgs;
+  setOutputOverflow: (value: "wrap" | "scroll") => void;
+}) {
+  const outputOverflow = args.outputOverflow ?? "wrap";
   const [terminal, setTerminal] = useState(false);
   return (
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 600 }}>
@@ -42,24 +49,33 @@ function OutputOverflowExample() {
       <p>Both modes preserve the complete output, including object previews.</p>
       {terminal ? (
         <Console
+          {...args}
           mode="terminal"
           messages={[longLine]}
-          outputOverflow={outputOverflow}
-          style={{ width: "100%", height: 360 }}
         />
       ) : (
         <Console
+          {...args}
           messages={messages}
-          outputOverflow={outputOverflow}
-          style={{ width: "100%", height: 360 }}
         />
       )}
     </div>
   );
 }
 const meta = {
-  component: OutputOverflowExample,
-} satisfies Meta<typeof OutputOverflowExample>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<OverflowArgs>();
+    return (
+      <OutputOverflowExample
+        args={args}
+        setOutputOverflow={(outputOverflow) => updateArgs({ outputOverflow })}
+      />
+    );
+  },
+  args: { outputOverflow: "wrap", style: { width: "100%", height: 360 } },
+  parameters: { controls: { exclude: ["messages"] } },
+} satisfies Meta<OverflowArgs>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const OutputOverflow: Story = {};

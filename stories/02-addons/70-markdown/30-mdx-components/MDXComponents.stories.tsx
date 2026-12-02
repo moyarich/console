@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MDXProvider } from "@mdx-js/react";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageData,
+  type ConsoleMessageModeProps,
+} from "@moyarich/console";
 import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown";
 import "@moyarich/console/styles.css";
 
@@ -57,27 +61,24 @@ function messages(...values: string[]): ConsoleMessageData[] {
   }));
 }
 
-function MarkdownStory({
-  values,
-  narrow = false,
-}: {
+type MarkdownArgs = ConsoleMessageModeProps & {
   values: string[];
   narrow?: boolean;
-}) {
+};
+
+function MarkdownStory({ values, narrow = false, ...args }: MarkdownArgs) {
   return (
     <div style={{ width: "100%", maxWidth: narrow ? 400 : 900 }}>
       <Console
-        title="Markdown addon"
-        subtitle="GFM inside structured console messages"
+        {...args}
         messages={messages(...values)}
         addons={addons}
-        style={{ height: 540, width: "100%", minWidth: 0 }}
       />
     </div>
   );
 }
 
-function WithMDXComponents() {
+function WithMDXComponents(args: MarkdownArgs) {
   return (
     <MDXProvider
       components={{
@@ -87,14 +88,26 @@ function WithMDXComponents() {
         ),
       }}
     >
-      <MarkdownStory values={[samples.overview, samples.code]} />
+      <MarkdownStory {...args} />
     </MDXProvider>
   );
 }
 
 const meta = {
-  component: WithMDXComponents,
-} satisfies Meta<typeof WithMDXComponents>;
+  component: Console,
+  render: (args) => <WithMDXComponents {...args} />,
+  args: {
+    title: "Markdown addon",
+    subtitle: "GFM inside structured console messages",
+    style: { height: 540, width: "100%", minWidth: 0 },
+    values: [samples.overview, samples.code],
+  },
+  argTypes: {
+    values: { control: "object" },
+    narrow: { control: "boolean" },
+    messages: { control: false },
+  },
+} satisfies Meta<MarkdownArgs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

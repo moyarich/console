@@ -4,6 +4,7 @@ import {
   Console,
   useConsoleMessages,
   type ConsoleMessageData,
+  type ConsoleMessageModeProps,
 } from "@moyarich/console";
 import {
   createConsolePersistenceAddon,
@@ -25,7 +26,7 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function FileExample() {
+function FileExample(args: ConsoleMessageModeProps) {
   const { messages, events } = useConsoleMessages({ initialMessages });
   const [status, setStatus] = useState(
     "Records append to logs/persistence/events.ndjson in local Storybook.",
@@ -75,14 +76,16 @@ function FileExample() {
       >
         Write file log
       </button>
-      <Console messages={messages} addons={[addon]} />
+      <Console {...args} messages={messages} addons={[addon]} />
       <p role="status">{status}</p>
     </div>
   );
 }
 const meta = {
-  component: FileExample,
-} satisfies Meta<typeof FileExample>;
+  component: Console,
+  render: (args) => <FileExample {...args} />,
+  argTypes: { messages: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const File: Story = {};

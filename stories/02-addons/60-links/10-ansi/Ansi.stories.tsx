@@ -4,6 +4,7 @@ import {
   Console,
   type ConsoleLinkProvider,
   type ConsoleMessageData,
+  type ConsoleMessageModeProps,
   type ConsoleMode,
   type ConsoleStdoutEntry,
 } from "@moyarich/console";
@@ -37,9 +38,11 @@ const terminalMessages: ConsoleStdoutEntry[] = [
   },
 ];
 
-function LinkProviderExample({
-  initialMode = "console",
-}: { initialMode?: ConsoleMode } = {}) {
+type LinkArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+  initialMode?: ConsoleMode;
+};
+
+function LinkProviderExample({ initialMode = "console", ...args }: LinkArgs) {
   const [mode, setMode] = useState<ConsoleMode>(initialMode);
   const [lastOpened, setLastOpened] = useState("");
   const sourceProvider: ConsoleLinkProvider = {
@@ -77,10 +80,9 @@ function LinkProviderExample({
         </select>
       </label>
       <Console
+        {...args}
         {...input}
         linkProviders={[sourceProvider]}
-        title="Source-location links"
-        subtitle="One provider works with both output modes."
       />
       <div data-console-link-provider-result role="status">
         Last source action:{" "}
@@ -91,6 +93,15 @@ function LinkProviderExample({
 }
 
 const meta = {
+  component: Console,
+  args: {
+    title: "Source-location links",
+    subtitle: "One provider works with both output modes.",
+  },
+  parameters: { controls: { exclude: ["messages"] } },
+  argTypes: {
+    initialMode: { control: false },
+  },
   decorators: [
     (Story) => (
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
@@ -98,13 +109,13 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta;
+} satisfies Meta<LinkArgs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AnsiSourceLocation: Story = {
-  render: () => <LinkProviderExample initialMode="terminal" />,
+  render: (args) => <LinkProviderExample {...args} initialMode="terminal" />,
   play: async ({ canvasElement }) => {
     const ansiConsole = canvasElement.querySelector(
       '[data-console-mode="terminal"]',

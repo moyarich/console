@@ -26,10 +26,16 @@ const streamingAnsiChunks: ConsoleStdoutEntry[] = [
 ];
 
 function StreamingAnsiStory(args: ConsoleTerminalModeProps) {
-  const [messages, setMessages] = useState<ConsoleStdoutEntry[]>([]);
+  const [messages, setMessages] = useState<readonly (ConsoleStdoutEntry | string)[]>(args.messages ?? []);
   const [running, setRunning] = useState(false);
   const nextChunk = useRef(0);
   const complete = nextChunk.current === streamingAnsiChunks.length;
+
+  useEffect(() => {
+    setRunning(false);
+    nextChunk.current = 0;
+    setMessages(args.messages ?? []);
+  }, [args.messages]);
 
   useEffect(() => {
     if (!running) return;
@@ -118,6 +124,7 @@ type Story = StoryObj<typeof meta>;
 
 export const StreamingAnsi: Story = {
   render: (args) => <StreamingAnsiStory {...args} />,
+  argTypes: { onClear: { control: false } },
   args: {
     title: "Streaming ANSI build output",
     subtitle:

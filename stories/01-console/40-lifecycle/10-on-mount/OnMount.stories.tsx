@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  Console,
+  Console, type ConsoleMessageModeProps,
   type ConsoleHandle,
   type ConsoleMode,
 } from "@moyarich/console";
@@ -15,7 +15,23 @@ const messages = [
   },
 ];
 
-function MountCallbackExample() {
+function MountCallbackExample(args: Pick<
+    ConsoleMessageModeProps,
+    "title"
+    | "subtitle"
+    | "style"
+    | "locale"
+    | "dir"
+    | "translations"
+    | "autoScroll"
+    | "outputOverflow"
+    | "emptyMessage"
+    | "className"
+    | "outputLabel"
+    | "announcementMode"
+    | "virtualize"
+    | "showClearButton"
+  >) {
   const [events, setEvents] = useState<string[]>([]);
   const [mounted, setMounted] = useState(true);
   const [mode, setMode] = useState<ConsoleMode>("console");
@@ -60,6 +76,7 @@ function MountCallbackExample() {
       {mounted &&
         (mode === "terminal" ? (
           <Console
+            {...args}
             mode="terminal"
             showHeader={!presentation}
             onMount={alternateCallback ? onMountReplacement : onMount}
@@ -67,6 +84,7 @@ function MountCallbackExample() {
           />
         ) : (
           <Console
+            {...args}
             onMount={alternateCallback ? onMountReplacement : onMount}
             showHeader={!presentation}
             messages={messages}
@@ -78,8 +96,33 @@ function MountCallbackExample() {
 }
 
 const meta = {
-  component: MountCallbackExample,
-} satisfies Meta<typeof MountCallbackExample>;
+  component: Console,
+  render: (args) => (
+    <MountCallbackExample
+      title={args.title}
+      subtitle={args.subtitle}
+      style={args.style}
+      locale={args.locale}
+      dir={args.dir}
+      translations={args.translations}
+      autoScroll={args.autoScroll}
+      outputOverflow={args.outputOverflow}
+      emptyMessage={args.emptyMessage}
+      className={args.className}
+      outputLabel={args.outputLabel}
+      announcementMode={args.announcementMode}
+      virtualize={args.virtualize}
+      showClearButton={args.showClearButton}
+    />
+  ),
+  argTypes: {
+    messages: { control: false },
+    showHeader: { control: false },
+    disabledAddonIds: { control: false },
+    output: { control: false },
+    error: { control: false },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const OnMount: Story = {};

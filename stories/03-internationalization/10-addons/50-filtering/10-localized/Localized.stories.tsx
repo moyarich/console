@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps, type ConsoleMessageData } from "@moyarich/console";
 import {
   createConsoleFilteringAddon,
   createConsoleFilteringController,
@@ -23,8 +24,8 @@ const entries: ConsoleMessageData[] = [
   },
 ];
 
-function LocalizedFiltering() {
-  const [locale, setLocale] = useState("es-MX");
+function LocalizedFiltering({ args, setLocale }: { args: ConsoleMessageModeProps; setLocale: (locale: string) => void }) {
+  const locale = args.locale ?? "es-MX";
   const controller = useMemo(() => createConsoleFilteringController(), []);
   const addon = useMemo(
     () => createConsoleFilteringAddon({ controller, controls: { locale } }),
@@ -46,18 +47,25 @@ function LocalizedFiltering() {
         </select>
       </label>
       <Console
-        locale={locale}
-        messages={entries}
+        {...args}
         addons={[addon]}
-        style={{ height: 340, width: "100%" }}
       />
     </div>
   );
 }
 
 const meta = {
-  component: LocalizedFiltering,
-} satisfies Meta<typeof LocalizedFiltering>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <LocalizedFiltering args={args} setLocale={(locale) => updateArgs({ locale })} />;
+  },
+  args: {
+    locale: "es-MX",
+    messages: entries,
+    style: { height: 340, width: "100%" },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console } from "@moyarich/console";
+import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm";
 
-function LocalizedAddon() {
-  const [locale, setLocale] = useState("es-MX");
+function LocalizedAddon({ args, setLocale }: { args: ConsoleTerminalModeProps; setLocale: (locale: string) => void }) {
+  const locale = args.locale ?? "es-MX";
   const addon = useMemo(() => createConsoleXtermAddon({ locale }), [locale]);
   return (
     <div style={{ display: "grid", gap: 12, width: 780, maxWidth: "94vw" }}>
@@ -22,18 +23,25 @@ function LocalizedAddon() {
         </select>
       </label>
       <Console
-        locale={locale}
-        mode="terminal"
-        messages={["Terminal ready\\n"]}
+        {...args}
         addons={[addon]}
-        style={{ width: "100%", height: 330 }}
       />
     </div>
   );
 }
 const meta = {
-  component: LocalizedAddon,
-} satisfies Meta<typeof LocalizedAddon>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleTerminalModeProps>();
+    return <LocalizedAddon args={args} setLocale={(locale) => updateArgs({ locale })} />;
+  },
+  args: {
+    mode: "terminal",
+    locale: "es-MX",
+    messages: ["Terminal ready\\n"],
+    style: { width: "100%", height: 330 },
+  },
+} satisfies Meta<ConsoleTerminalModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

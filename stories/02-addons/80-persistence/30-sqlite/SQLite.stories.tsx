@@ -6,6 +6,7 @@ import {
   Console,
   useConsoleMessages,
   type ConsoleMessageData,
+  type ConsoleMessageModeProps,
 } from "@moyarich/console";
 import { createConsolePersistenceAddon } from "@moyarich/console-addon-persistence";
 
@@ -24,7 +25,7 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function SQLiteExample() {
+function SQLiteExample(args: ConsoleMessageModeProps) {
   const database = useRef<Database | null>(null);
   const [ready, setReady] = useState(false);
   const [rows, setRows] = useState(0);
@@ -116,7 +117,7 @@ function SQLiteExample() {
       <button className="story-button" type="button" disabled={!ready} onClick={add}>
         Write SQLite log
       </button>
-      {ready && <Console messages={messages} addons={[addon]} />}
+      {ready && <Console {...args} messages={messages} addons={[addon]} />}
       <p role="status">
         {error ??
           (ready
@@ -127,8 +128,10 @@ function SQLiteExample() {
   );
 }
 const meta = {
-  component: SQLiteExample,
-} satisfies Meta<typeof SQLiteExample>;
+  component: Console,
+  render: (args) => <SQLiteExample {...args} />,
+  argTypes: { messages: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const SQLite: Story = {};

@@ -4,6 +4,7 @@ import {
   Console,
   useConsoleMessages,
   type ConsoleMessageData,
+  type ConsoleMessageModeProps,
 } from "@moyarich/console";
 import {
   createConsolePersistenceAddon,
@@ -25,7 +26,7 @@ const initialMessages: ConsoleMessageData[] = [
   },
 ];
 
-function StreamExample() {
+function StreamExample(args: ConsoleMessageModeProps) {
   const { messages, events } = useConsoleMessages({ initialMessages });
   const [output, setOutput] = useState("");
   const addon = useMemo(() => {
@@ -68,7 +69,7 @@ function StreamExample() {
       >
         Write stream
       </button>
-      <Console messages={messages} addons={[addon]} />
+      <Console {...args} messages={messages} addons={[addon]} />
       <pre
         aria-label="WritableStream NDJSON output"
         style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
@@ -80,8 +81,10 @@ function StreamExample() {
 }
 
 const meta = {
-  component: StreamExample,
-} satisfies Meta<typeof StreamExample>;
+  component: Console,
+  render: (args) => <StreamExample {...args} />,
+  argTypes: { messages: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Stream: Story = {};

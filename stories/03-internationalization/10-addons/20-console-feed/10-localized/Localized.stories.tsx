@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console } from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import { createConsoleFeedAddon } from "@moyarich/console-addon-console-feed";
 
-function LocalizedAddon() {
-  const [locale, setLocale] = useState("es-MX");
+function LocalizedAddon({ args, setLocale }: { args: ConsoleMessageModeProps; setLocale: (locale: string) => void }) {
+  const locale = args.locale ?? "es-MX";
   const addon = useMemo(() => createConsoleFeedAddon({ locale }), [locale]);
   return (
     <div style={{ display: "grid", gap: 12, width: 780, maxWidth: "94vw" }}>
@@ -22,24 +23,31 @@ function LocalizedAddon() {
         </select>
       </label>
       <Console
-        locale={locale}
-        messages={[
-          {
-            id: "message-1",
-            method: "info",
-            depth: 0,
-            data: ["Message content is preserved"],
-          },
-        ]}
+        {...args}
         addons={[addon]}
-        style={{ width: "100%", height: 330 }}
       />
     </div>
   );
 }
 const meta = {
-  component: LocalizedAddon,
-} satisfies Meta<typeof LocalizedAddon>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <LocalizedAddon args={args} setLocale={(locale) => updateArgs({ locale })} />;
+  },
+  args: {
+    locale: "es-MX",
+    messages: [
+      {
+        id: "message-1",
+        method: "info",
+        depth: 0,
+        data: ["Message content is preserved"],
+      },
+    ],
+    style: { width: "100%", height: 330 },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

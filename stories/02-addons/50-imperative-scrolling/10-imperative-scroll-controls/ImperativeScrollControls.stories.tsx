@@ -29,9 +29,9 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
-function ImperativeScrollControlsStory() {
+function ImperativeScrollControlsStory(args: ConsoleMessageModeProps) {
   const consoleRef = useRef<ConsoleHandle>(null);
   const [position, setPosition] = useState("Ready");
   const addons = useMemo(() => [createImperativeScrollingAddon()], []);
@@ -91,18 +91,21 @@ function ImperativeScrollControlsStory() {
       </div>
 
       <Console
+        {...args}
         ref={consoleRef}
-        messages={messages}
         addons={addons}
-        autoScroll
-        title="Imperative scroll controls"
-        subtitle="Core ConsoleHandle and workspace addon share one viewport implementation."
-        style={{ width: "100%", height: 320 }}
       />
     </div>
   );
 }
 
 export const ImperativeScrollControls: Story = {
-  render: () => <ImperativeScrollControlsStory />,
+  render: (args) => <ImperativeScrollControlsStory {...args} />,
+  args: {
+    messages,
+    title: "Imperative scroll controls",
+    subtitle: "Core ConsoleHandle and workspace addon share one viewport implementation.",
+    style: { width: "100%", height: 320 },
+    autoScroll: true,
+  },
 };

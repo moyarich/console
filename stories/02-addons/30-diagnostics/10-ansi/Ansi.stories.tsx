@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleProcessOutputProcessor } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleTerminalModeProps,
+  type ConsoleProcessOutputProcessor,
+} from "@moyarich/console";
 import { createConsoleDiagnosticsAddon } from "@moyarich/console-addon-diagnostics";
 
 const messages = ["Progress 10%\r", "Progress 60%\r", "Progress 100%\n"];
@@ -21,27 +25,30 @@ const processors: ConsoleProcessOutputProcessor[] = [
 const meta = {
   component: Console,
   parameters: { layout: "centered" },
-} satisfies Meta<typeof Console>;
+} satisfies Meta<ConsoleTerminalModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleTerminalModeProps>;
 
-function AnsiDiagnosticsStory() {
+function AnsiDiagnosticsStory(args: ConsoleTerminalModeProps) {
   const addons = useMemo(() => [createConsoleDiagnosticsAddon()], []);
 
   return (
     <Console
-      mode="terminal"
-      messages={messages}
+      {...args}
       processors={processors}
       addons={addons}
-      title="ANSI diagnostics"
-      subtitle="Inspect raw, normalized, and processor-resolved output separately."
-      style={{ width: 760, maxWidth: "90vw", height: 280 }}
     />
   );
 }
 
 export const Ansi: Story = {
-  render: () => <AnsiDiagnosticsStory />,
+  render: (args) => <AnsiDiagnosticsStory {...args} />,
+  args: {
+    mode: "terminal",
+    messages,
+    title: "ANSI diagnostics",
+    subtitle: "Inspect raw, normalized, and processor-resolved output separately.",
+    style: { width: 760, maxWidth: "90vw", height: 280 },
+  },
 };

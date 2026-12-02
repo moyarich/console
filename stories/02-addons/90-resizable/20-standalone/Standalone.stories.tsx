@@ -56,7 +56,7 @@ const resizeTheme = {
     "0 2px 8px rgb(16 24 40 / 0.14)",
 } as CSSProperties;
 
-function ResizableConsoleExample() {
+function ResizableConsoleExample(args: ConsoleMessageModeProps) {
   const [direction, setDirection] = useState<ConsoleResizeDirection>("both");
 
   const resizableAddon = useMemo(
@@ -99,11 +99,8 @@ function ResizableConsoleExample() {
       </label>
 
       <Console
-        messages={messages}
+        {...args}
         addons={[resizableAddon]}
-        autoScroll={false}
-        title="Resizable console"
-        subtitle="Resize handles inherit the playground color scheme."
       />
     </div>
   );
@@ -117,15 +114,18 @@ const meta = {
 } satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
 export const Standalone: Story = {
-  render: () => (
+  render: (args) => (
     <div style={{ padding: 24 }}>
-      <ResizableConsoleExample />
+      <ResizableConsoleExample {...args} />
     </div>
   ),
   args: {
-    messages: [],
+    messages,
+    autoScroll: false,
+    title: "Resizable console",
+    subtitle: "Resize handles inherit the playground color scheme.",
   },
 };

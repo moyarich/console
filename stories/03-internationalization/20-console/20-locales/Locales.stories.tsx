@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Console,
   type ConsoleMessageData,
-  type ConsoleTranslations,
+  type ConsoleMessageModeProps,
 } from "@moyarich/console";
 
 const messages: ConsoleMessageData[] = [
@@ -11,13 +11,15 @@ const messages: ConsoleMessageData[] = [
   { method: "warn", depth: 0, data: ["Connection retry scheduled"] },
 ];
 
-function LocalesExample() {
-  const [locale, setLocale] = useState("es-MX");
-  const [custom, setCustom] = useState(false);
-  const [visible, setVisible] = useState(messages);
-  const translations: ConsoleTranslations | undefined = custom
-    ? { actions: "My custom actions", clear: "Remove output" }
-    : undefined;
+function LocalesExample({
+  args,
+  updateArgs,
+}: {
+  args: ConsoleMessageModeProps;
+  updateArgs: (args: Partial<ConsoleMessageModeProps>) => void;
+}) {
+  const locale = args.locale ?? "es-MX";
+  const custom = args.translations !== undefined;
 
   return (
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 850 }}>
@@ -25,7 +27,7 @@ function LocalesExample() {
         Locale{" "}
         <select className="story-select"
           value={locale}
-          onChange={(event) => setLocale(event.target.value)}
+          onChange={(event) => updateArgs({ locale: event.target.value })}
         >
           <option value="en">English</option>
           <option value="es-MX">Español (México)</option>
@@ -39,24 +41,32 @@ function LocalesExample() {
         <input className="story-input"
           type="checkbox"
           checked={custom}
-          onChange={(event) => setCustom(event.target.checked)}
+          onChange={(event) => updateArgs({
+            translations: event.target.checked
+              ? { actions: "My custom actions", clear: "Remove output" }
+              : undefined,
+          })}
         />
         Override action labels
       </label>
-      <Console
-        locale={locale}
-        translations={translations}
-        messages={visible}
-        onClear={() => setVisible([])}
-        style={{ width: "100%", minHeight: 300 }}
-      />
+      <Console {...args} onClear={() => updateArgs({ messages: [] })} />
     </div>
   );
 }
 
 const meta = {
-  component: LocalesExample,
-} satisfies Meta<typeof LocalesExample>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return <LocalesExample args={args} updateArgs={updateArgs} />;
+  },
+  args: {
+    locale: "es-MX",
+    messages,
+    style: { width: "100%", minHeight: 300 },
+  },
+  argTypes: { onClear: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Locales: Story = {};

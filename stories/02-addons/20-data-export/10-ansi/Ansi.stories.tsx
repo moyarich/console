@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleProcessOutputProcessor } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleTerminalModeProps,
+  type ConsoleProcessOutputProcessor,
+} from "@moyarich/console";
 import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 
 const escape = String.fromCharCode(27);
@@ -27,12 +31,12 @@ const processors: ConsoleProcessOutputProcessor[] = [
 const meta = {
   component: Console,
   parameters: { layout: "centered" },
-} satisfies Meta<typeof Console>;
+} satisfies Meta<ConsoleTerminalModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleTerminalModeProps>;
 
-function AnsiDataExportStory() {
+function AnsiDataExportStory(args: ConsoleTerminalModeProps) {
   const addons = useMemo(
     () => [createConsoleDataExportAddon({ fileName: "process-output" })],
     [],
@@ -40,17 +44,20 @@ function AnsiDataExportStory() {
 
   return (
     <Console
-      mode="terminal"
-      messages={messages}
+      {...args}
       processors={processors}
       addons={addons}
-      title="ANSI output export"
-      subtitle="Export the resolved logical process view."
-      style={{ width: 760, maxWidth: "90vw", height: 280 }}
     />
   );
 }
 
 export const Ansi: Story = {
-  render: () => <AnsiDataExportStory />,
+  render: (args) => <AnsiDataExportStory {...args} />,
+  args: {
+    mode: "terminal",
+    messages,
+    title: "ANSI output export",
+    subtitle: "Export the resolved logical process view.",
+    style: { width: 760, maxWidth: "90vw", height: 280 },
+  },
 };

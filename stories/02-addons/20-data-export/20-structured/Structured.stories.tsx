@@ -1,6 +1,10 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleMessageData,
+} from "@moyarich/console";
 import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 
 const messages: ConsoleMessageData[] = [
@@ -23,12 +27,12 @@ const messages: ConsoleMessageData[] = [
 const meta = {
   component: Console,
   parameters: { layout: "centered" },
-} satisfies Meta<typeof Console>;
+} satisfies Meta<ConsoleMessageModeProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<ConsoleMessageModeProps>;
 
-function StructuredDataExportStory() {
+function StructuredDataExportStory(args: ConsoleMessageModeProps) {
   const addons = useMemo(
     () => [createConsoleDataExportAddon({ fileName: "structured-console" })],
     [],
@@ -36,15 +40,18 @@ function StructuredDataExportStory() {
 
   return (
     <Console
-      messages={messages}
+      {...args}
       addons={addons}
-      title="Structured output export"
-      subtitle="Export underlying ConsoleMessageData."
-      style={{ width: 760, maxWidth: "90vw", height: 280 }}
     />
   );
 }
 
 export const Structured: Story = {
-  render: () => <StructuredDataExportStory />,
+  render: (args) => <StructuredDataExportStory {...args} />,
+  args: {
+    messages,
+    title: "Structured output export",
+    subtitle: "Export underlying ConsoleMessageData.",
+    style: { width: 760, maxWidth: "90vw", height: 280 },
+  },
 };

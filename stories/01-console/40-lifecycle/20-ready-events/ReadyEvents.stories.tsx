@@ -1,8 +1,24 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleAddon } from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps, type ConsoleAddon } from "@moyarich/console";
 
-function ReadyEventsExample() {
+function ReadyEventsExample(args: Pick<
+    ConsoleMessageModeProps,
+    "title"
+    | "subtitle"
+    | "style"
+    | "locale"
+    | "dir"
+    | "translations"
+    | "autoScroll"
+    | "outputOverflow"
+    | "emptyMessage"
+    | "className"
+    | "outputLabel"
+    | "announcementMode"
+    | "virtualize"
+    | "showClearButton"
+  >) {
   const [terminal, setTerminal] = useState(false);
   const [enabled, setEnabled] = useState(true);
   const [presentation, setPresentation] = useState(false);
@@ -34,6 +50,7 @@ function ReadyEventsExample() {
       </div>
       {terminal ? (
         <Console
+          {...args}
           mode="terminal"
           messages={["hello"]}
           showHeader={!presentation}
@@ -56,6 +73,7 @@ function ReadyEventsExample() {
         />
       ) : (
         <Console
+          {...args}
           messages={[]}
           showHeader={!presentation}
           addons={[addon]}
@@ -81,8 +99,33 @@ function ReadyEventsExample() {
   );
 }
 const meta = {
-  component: ReadyEventsExample,
-} satisfies Meta<typeof ReadyEventsExample>;
+  component: Console,
+  render: (args) => (
+    <ReadyEventsExample
+      title={args.title}
+      subtitle={args.subtitle}
+      style={args.style}
+      locale={args.locale}
+      dir={args.dir}
+      translations={args.translations}
+      autoScroll={args.autoScroll}
+      outputOverflow={args.outputOverflow}
+      emptyMessage={args.emptyMessage}
+      className={args.className}
+      outputLabel={args.outputLabel}
+      announcementMode={args.announcementMode}
+      virtualize={args.virtualize}
+      showClearButton={args.showClearButton}
+    />
+  ),
+  argTypes: {
+    messages: { control: false },
+    showHeader: { control: false },
+    disabledAddonIds: { control: false },
+    output: { control: false },
+    error: { control: false },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const ReadyEvents: Story = {};

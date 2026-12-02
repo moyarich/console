@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
-import { Console } from "@moyarich/console";
+import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state";
 import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm";
 
@@ -11,7 +11,7 @@ const messages = [
   "\u001b[33mWaiting for the next task\u001b[0m\r\n",
 ];
 
-function TerminalAddonsExample() {
+function TerminalAddonsExample(args: ConsoleTerminalModeProps) {
   const addons = useMemo(
     () => [
       createConsoleXtermAddon(),
@@ -40,19 +40,23 @@ function TerminalAddonsExample() {
         </ul>
       </section>
       <Console
-        title="Terminal"
-        mode="terminal"
-        messages={messages}
+        {...args}
         addons={addons}
-        style={{ width: "100%", height: 320 }}
       />
     </div>
   );
 }
 
 const meta = {
-  component: TerminalAddonsExample,
-} satisfies Meta<typeof TerminalAddonsExample>;
+  component: Console,
+  render: (args) => <TerminalAddonsExample {...args} />,
+  args: {
+    mode: "terminal",
+    title: "Terminal",
+    messages,
+    style: { width: "100%", height: 320 },
+  },
+} satisfies Meta<ConsoleTerminalModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Terminal: Story = {
