@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
-import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations";
+import { createImperativeScrollingAddon } from "@moyarich/console-addon-imperative-scrolling";
 
 function LocalizedAddon() {
   const [locale, setLocale] = useState("es-MX");
   const addon = useMemo(
-    () => createConsoleAnnotationsAddon({ locale }),
+    () => createImperativeScrollingAddon({ locale }),
     [locale],
   );
   return (
@@ -41,7 +41,6 @@ function LocalizedAddon() {
   );
 }
 const meta = {
-  title: "Internationalization/Addons/Annotations",
   component: LocalizedAddon,
 } satisfies Meta<typeof LocalizedAddon>;
 export default meta;

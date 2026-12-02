@@ -19,7 +19,7 @@ import {
   createResizableConsoleAddon,
   type ConsoleResizeDirection,
 } from "@moyarich/console-addon-resizable";
-import { MonacoEditor } from "../../../apps/playground/src/components/MonacoEditor";
+import { MonacoEditor } from "../../../../apps/playground/src/components/MonacoEditor";
 
 type DockPosition = "top" | "right" | "bottom" | "left";
 
@@ -370,7 +370,6 @@ function EditorShell() {
 }
 
 const meta = {
-  title: "Addons/Resizable",
   component: Console,
   parameters: {
     layout: "fullscreen",

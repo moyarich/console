@@ -68,7 +68,6 @@ function MemoryExample() {
   );
 }
 const meta = {
-  title: "Addons/Persistence/Memory",
   component: MemoryExample,
 } satisfies Meta<typeof MemoryExample>;
 export default meta;

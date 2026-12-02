@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
-import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection";
+import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 
-function LocalizedSelection() {
-  const [locale, setLocale] = useState("fr-CA");
+function LocalizedExport() {
+  const [locale, setLocale] = useState("es-MX");
   const addon = useMemo(
-    () => createConsoleSelectionAddon({ locale }),
+    () => createConsoleDataExportAddon({ locale }),
     [locale],
   );
   return (
@@ -26,10 +26,10 @@ function LocalizedSelection() {
         addons={[addon]}
         messages={[
           {
-            id: "selection-1",
-            method: "log",
+            id: "export-1",
+            method: "info",
             depth: 0,
-            data: ["Right-click the message to toggle selection"],
+            data: ["Open actions to see localized export commands"],
           },
         ]}
         style={{ height: 330, width: "100%" }}
@@ -38,9 +38,8 @@ function LocalizedSelection() {
   );
 }
 const meta = {
-  title: "Internationalization/Addons/Selection",
-  component: LocalizedSelection,
-} satisfies Meta<typeof LocalizedSelection>;
+  component: LocalizedExport,
+} satisfies Meta<typeof LocalizedExport>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Localized: Story = {};

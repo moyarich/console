@@ -56,7 +56,6 @@ function LocalizedFiltering() {
 }
 
 const meta = {
-  title: "Internationalization/Addons/Filtering",
   component: LocalizedFiltering,
 } satisfies Meta<typeof LocalizedFiltering>;
 export default meta;

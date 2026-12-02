@@ -1,14 +1,11 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
-import { createImperativeScrollingAddon } from "@moyarich/console-addon-imperative-scrolling";
+import { createConsoleFeedAddon } from "@moyarich/console-addon-console-feed";
 
 function LocalizedAddon() {
   const [locale, setLocale] = useState("es-MX");
-  const addon = useMemo(
-    () => createImperativeScrollingAddon({ locale }),
-    [locale],
-  );
+  const addon = useMemo(() => createConsoleFeedAddon({ locale }), [locale]);
   return (
     <div style={{ display: "grid", gap: 12, width: 780, maxWidth: "94vw" }}>
       <label>
@@ -41,7 +38,6 @@ function LocalizedAddon() {
   );
 }
 const meta = {
-  title: "Internationalization/Addons/Imperative Scrolling",
   component: LocalizedAddon,
 } satisfies Meta<typeof LocalizedAddon>;
 export default meta;

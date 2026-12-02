@@ -1,11 +1,14 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console } from "@moyarich/console";
-import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm";
+import { createConsoleDiagnosticsAddon } from "@moyarich/console-addon-diagnostics";
 
 function LocalizedAddon() {
   const [locale, setLocale] = useState("es-MX");
-  const addon = useMemo(() => createConsoleXtermAddon({ locale }), [locale]);
+  const addon = useMemo(
+    () => createConsoleDiagnosticsAddon({ locale }),
+    [locale],
+  );
   return (
     <div style={{ display: "grid", gap: 12, width: 780, maxWidth: "94vw" }}>
       <label>
@@ -23,8 +26,14 @@ function LocalizedAddon() {
       </label>
       <Console
         locale={locale}
-        mode="terminal"
-        messages={["Terminal ready\\n"]}
+        messages={[
+          {
+            id: "message-1",
+            method: "info",
+            depth: 0,
+            data: ["Message content is preserved"],
+          },
+        ]}
         addons={[addon]}
         style={{ width: "100%", height: 330 }}
       />
@@ -32,7 +41,6 @@ function LocalizedAddon() {
   );
 }
 const meta = {
-  title: "Internationalization/Addons/Xterm",
   component: LocalizedAddon,
 } satisfies Meta<typeof LocalizedAddon>;
 export default meta;

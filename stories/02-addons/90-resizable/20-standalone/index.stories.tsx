@@ -110,7 +110,6 @@ function ResizableConsoleExample() {
 }
 
 const meta = {
-  title: "Addons/Resizable",
   component: Console,
   parameters: {
     layout: "fullscreen",
