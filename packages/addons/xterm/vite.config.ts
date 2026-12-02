@@ -21,7 +21,6 @@ export default defineConfig({
         "@moyarich/console",
         "react",
         "react/jsx-runtime",
-        "@xterm/xterm",
       ],
     },
   },
