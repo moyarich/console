@@ -208,7 +208,6 @@ function AllAddonsExample() {
 }
 
 const meta = {
-  title: "Addons/All addons",
   component: AllAddonsExample,
 } satisfies Meta<typeof AllAddonsExample>;
 export default meta;

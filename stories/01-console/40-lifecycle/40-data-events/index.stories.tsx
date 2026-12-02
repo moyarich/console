@@ -107,7 +107,6 @@ function DataEventsExample() {
   );
 }
 const meta = {
-  title: "Console/Lifecycle",
   component: DataEventsExample,
 } satisfies Meta<typeof DataEventsExample>;
 export default meta;

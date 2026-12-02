@@ -25,7 +25,6 @@ const processors: ConsoleProcessOutputProcessor[] = [
 ];
 
 const meta = {
-  title: "Addons/Data Export",
   component: Console,
   parameters: { layout: "centered" },
 } satisfies Meta<typeof Console>;

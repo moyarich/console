@@ -34,7 +34,6 @@ const valueRenderers: ConsoleValueRenderer[] = [
 ];
 
 const meta = {
-  title: "Console/Renderers/Value renderer",
   component: Console,
   args: {
     onClear: () => undefined,

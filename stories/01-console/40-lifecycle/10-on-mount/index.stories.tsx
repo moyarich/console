@@ -78,7 +78,6 @@ function MountCallbackExample() {
 }
 
 const meta = {
-  title: "Console/Lifecycle",
   component: MountCallbackExample,
 } satisfies Meta<typeof MountCallbackExample>;
 export default meta;

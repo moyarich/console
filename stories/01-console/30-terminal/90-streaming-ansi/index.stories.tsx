@@ -98,7 +98,6 @@ function StreamingAnsiStory(args: ConsoleTerminalModeProps) {
 }
 
 const meta = {
-  title: "Console/Terminal",
   component: Console,
   args: {
     mode: "terminal",

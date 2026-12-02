@@ -51,7 +51,6 @@ function TerminalAddonsExample() {
 }
 
 const meta = {
-  title: "Addons/All addons",
   component: TerminalAddonsExample,
 } satisfies Meta<typeof TerminalAddonsExample>;
 export default meta;

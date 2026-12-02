@@ -18,7 +18,6 @@ const messageRenderers: ConsoleMessageRenderer[] = [
 ];
 
 const meta = {
-  title: "Console/Renderers/Message renderer",
   component: Console,
   args: {
     onClear: () => undefined,

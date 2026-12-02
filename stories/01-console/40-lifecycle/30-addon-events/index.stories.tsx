@@ -177,7 +177,6 @@ function AddonEventsExample() {
 }
 
 const meta = {
-  title: "Console/Lifecycle",
   component: AddonEventsExample,
 } satisfies Meta<typeof AddonEventsExample>;
 export default meta;

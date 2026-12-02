@@ -81,7 +81,6 @@ function ReadyEventsExample() {
   );
 }
 const meta = {
-  title: "Console/ReadyLifecycle",
   component: ReadyEventsExample,
 } satisfies Meta<typeof ReadyEventsExample>;
 export default meta;
