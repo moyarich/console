@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageData,
+  type ConsoleMessageModeProps,
+} from "@moyarich/console";
 import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown";
 import "@moyarich/console/styles.css";
 
@@ -68,32 +72,38 @@ function messages(...values: string[]): ConsoleMessageData[] {
   }));
 }
 
-function MarkdownStory({
-  values,
-  narrow = false,
-}: {
+type MarkdownArgs = ConsoleMessageModeProps & {
   values: string[];
   narrow?: boolean;
-}) {
+};
+
+function MarkdownStory({ values, narrow = false, ...args }: MarkdownArgs) {
   return (
     <div style={{ width: "100%", maxWidth: narrow ? 400 : 900 }}>
       <Console
-        title="Markdown addon"
-        subtitle="GFM inside structured console messages"
+        {...args}
         messages={messages(...values)}
         addons={addons}
-        style={{ height: 540, width: "100%", minWidth: 0 }}
       />
     </div>
   );
 }
 
 const meta = {
-  component: MarkdownStory,
+  component: Console,
+  render: (args) => <MarkdownStory {...args} />,
   args: {
+    title: "Markdown addon",
+    subtitle: "GFM inside structured console messages",
+    style: { height: 540, width: "100%", minWidth: 0 },
     values: [samples.plain, samples.overview, samples.code, samples.tables],
   },
-} satisfies Meta<typeof MarkdownStory>;
+  argTypes: {
+    values: { control: "object" },
+    narrow: { control: "boolean" },
+    messages: { control: false },
+  },
+} satisfies Meta<MarkdownArgs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
