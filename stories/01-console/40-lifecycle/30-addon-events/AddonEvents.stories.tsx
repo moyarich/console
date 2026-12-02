@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  Console,
+  Console, type ConsoleMessageModeProps,
   type ConsoleAddon,
   type ConsoleMessageData,
 } from "@moyarich/console";
@@ -14,7 +14,23 @@ const messages: ConsoleMessageData[] = [
   },
 ];
 
-function AddonEventsExample() {
+function AddonEventsExample(args: Pick<
+    ConsoleMessageModeProps,
+    "title"
+    | "subtitle"
+    | "style"
+    | "locale"
+    | "dir"
+    | "translations"
+    | "autoScroll"
+    | "outputOverflow"
+    | "emptyMessage"
+    | "className"
+    | "outputLabel"
+    | "announcementMode"
+    | "virtualize"
+    | "showClearButton"
+  >) {
   const [enabled, setEnabled] = useState(true);
   const [replace, setReplace] = useState(false);
   const [events, setEvents] = useState<string[]>([]);
@@ -136,6 +152,7 @@ function AddonEventsExample() {
         {disposalFails ? "Enabled" : "Disabled"}
       </div>
       <Console
+        {...args}
         messages={messages}
         addons={addons}
         disabledAddonIds={disabledAddonIds}
@@ -177,8 +194,32 @@ function AddonEventsExample() {
 }
 
 const meta = {
-  component: AddonEventsExample,
-} satisfies Meta<typeof AddonEventsExample>;
+  component: Console,
+  render: (args) => (
+    <AddonEventsExample
+      title={args.title}
+      subtitle={args.subtitle}
+      style={args.style}
+      locale={args.locale}
+      dir={args.dir}
+      translations={args.translations}
+      autoScroll={args.autoScroll}
+      outputOverflow={args.outputOverflow}
+      emptyMessage={args.emptyMessage}
+      className={args.className}
+      outputLabel={args.outputLabel}
+      announcementMode={args.announcementMode}
+      virtualize={args.virtualize}
+      showClearButton={args.showClearButton}
+    />
+  ),
+  argTypes: {
+    messages: { control: false },
+    disabledAddonIds: { control: false },
+    output: { control: false },
+    error: { control: false },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const AddonEvents: Story = {};

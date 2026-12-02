@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  Console,
+  Console, type ConsoleMessageModeProps,
   type ConsoleMessageData,
   type ConsoleStdoutEntry,
 } from "@moyarich/console";
@@ -13,7 +13,23 @@ const initialOutput: readonly (ConsoleStdoutEntry | string)[] = [
   "Initial terminal output",
 ];
 
-function DataEventsExample() {
+function DataEventsExample(args: Pick<
+    ConsoleMessageModeProps,
+    "title"
+    | "subtitle"
+    | "style"
+    | "locale"
+    | "dir"
+    | "translations"
+    | "autoScroll"
+    | "outputOverflow"
+    | "emptyMessage"
+    | "className"
+    | "outputLabel"
+    | "announcementMode"
+    | "virtualize"
+    | "showClearButton"
+  >) {
   const [mode, setMode] = useState<"console" | "terminal">("console");
   const [messages, setMessages] = useState(initialMessages);
   const [output, setOutput] = useState(initialOutput);
@@ -84,6 +100,7 @@ function DataEventsExample() {
       </div>
       {mode === "console" ? (
         <Console
+          {...args}
           messages={messages}
           onMessagesChange={onMessagesChange}
           onModeChange={onModeChange}
@@ -92,6 +109,7 @@ function DataEventsExample() {
         />
       ) : (
         <Console
+          {...args}
           mode="terminal"
           messages={output}
           onOutputChange={onOutputChange}
@@ -107,8 +125,33 @@ function DataEventsExample() {
   );
 }
 const meta = {
-  component: DataEventsExample,
-} satisfies Meta<typeof DataEventsExample>;
+  component: Console,
+  render: (args) => (
+    <DataEventsExample
+      title={args.title}
+      subtitle={args.subtitle}
+      style={args.style}
+      locale={args.locale}
+      dir={args.dir}
+      translations={args.translations}
+      autoScroll={args.autoScroll}
+      outputOverflow={args.outputOverflow}
+      emptyMessage={args.emptyMessage}
+      className={args.className}
+      outputLabel={args.outputLabel}
+      announcementMode={args.announcementMode}
+      virtualize={args.virtualize}
+      showClearButton={args.showClearButton}
+    />
+  ),
+  argTypes: {
+    messages: { control: false },
+    showHeader: { control: false },
+    disabledAddonIds: { control: false },
+    output: { control: false },
+    error: { control: false },
+  },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const DataEvents: Story = {};
