@@ -1,6 +1,18 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleAddon } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleAddon,
+  type ConsoleMessageData,
+} from "@moyarich/console";
+
+const messages: ConsoleMessageData[] = [
+  {
+    method: "info",
+    depth: 0,
+    data: ["Toggle or replace an addon to observe its lifecycle."],
+  },
+];
 
 function AddonEventsExample() {
   const [enabled, setEnabled] = useState(true);
@@ -56,31 +68,77 @@ function AddonEventsExample() {
     }),
     [],
   );
-  const addons = [
-    replace ? replacement : first,
-    ...(failing ? [failingAddon] : []),
-    ...(disposalFails ? [disposalAddon] : []),
-  ];
+  const addons = useMemo(
+    () => [
+      replace ? replacement : first,
+      ...(failing ? [failingAddon] : []),
+      ...(disposalFails ? [disposalAddon] : []),
+    ],
+    [
+      replace,
+      replacement,
+      first,
+      failing,
+      failingAddon,
+      disposalFails,
+      disposalAddon,
+    ],
+  );
+  const disabledAddonIds = useMemo(
+    () => (enabled ? [] : ["example"]),
+    [enabled],
+  );
   return (
-    <div>
+    <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
+      <p>
+        Activate, disable, or replace addons and inspect the lifecycle
+        notifications. Enable the failing addon to report an activation error.
+        Enable and then disable the disposal addon to report a cleanup error.
+      </p>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button className="story-button" onClick={() => setEnabled((value) => !value)}>
+        <button
+          className="story-button"
+          type="button"
+          aria-pressed={enabled}
+          onClick={() => setEnabled((value) => !value)}
+        >
           Toggle addon
         </button>
-        <button className="story-button" onClick={() => setReplace((value) => !value)}>
+        <button
+          className="story-button"
+          type="button"
+          aria-pressed={replace}
+          onClick={() => setReplace((value) => !value)}
+        >
           Replace addon
         </button>
-        <button className="story-button" onClick={() => setFailing((value) => !value)}>
+        <button
+          className="story-button"
+          type="button"
+          aria-pressed={failing}
+          onClick={() => setFailing((value) => !value)}
+        >
           Toggle failing addon
         </button>
-        <button className="story-button" onClick={() => setDisposalFails((value) => !value)}>
+        <button
+          className="story-button"
+          type="button"
+          aria-pressed={disposalFails}
+          onClick={() => setDisposalFails((value) => !value)}
+        >
           Toggle disposal addon
         </button>
       </div>
+      <div>
+        Example addon:{" "}
+        {enabled ? (replace ? "Replacement" : "Original") : "Disabled"} ·
+        Failing addon: {failing ? "Enabled" : "Disabled"} · Disposal addon:{" "}
+        {disposalFails ? "Enabled" : "Disabled"}
+      </div>
       <Console
-        messages={[]}
+        messages={messages}
         addons={addons}
-        disabledAddonIds={enabled ? [] : ["example"]}
+        disabledAddonIds={disabledAddonIds}
         onAddonsReady={({ addonIds, mode }) =>
           setEvents((current) => [
             ...current,
@@ -100,13 +158,20 @@ function AddonEventsExample() {
           ])
         }
       />
-      <output aria-label="Addon lifecycle events">{events.join(" | ")}</output>
-      <output aria-label="Scoped addon errors">
-        {scopedErrors.join(" | ")}
-      </output>
-      <output aria-label="Addon subscriptions">
-        {subscriptions.join(" | ")}
-      </output>
+      <section style={{ overflowWrap: "anywhere" }}>
+        <h3>Addon lifecycle events</h3>
+        <output aria-label="Addon lifecycle events">
+          {events.join(" | ")}
+        </output>
+        <h3>Scoped addon errors</h3>
+        <output aria-label="Scoped addon errors">
+          {scopedErrors.join(" | ")}
+        </output>
+        <h3>Addon subscriptions</h3>
+        <output aria-label="Addon subscriptions">
+          {subscriptions.join(" | ")}
+        </output>
+      </section>
     </div>
   );
 }
