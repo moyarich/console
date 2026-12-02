@@ -40,46 +40,48 @@ function DataEventsExample() {
   );
   return (
     <div style={{ display: "grid", gap: 8, maxWidth: 800 }}>
-      <button
-        onClick={() =>
-          setMode((value) => (value === "console" ? "terminal" : "console"))
-        }
-      >
-        Switch mode
-      </button>
-      <button onClick={() => setDecorated((value) => !value)}>
-        Toggle presentation
-      </button>
-      <button
-        onClick={() =>
-          setMessages((current) => [
-            ...current,
-            {
-              id: `message-${current.length}`,
-              method: "log",
-              depth: 0,
-              data: ["New message"],
-            },
-          ])
-        }
-      >
-        Add message
-      </button>
-      <button
-        onClick={() =>
-          setOutput((current) => [...current, "New terminal output"])
-        }
-      >
-        Add terminal output
-      </button>
-      <button
-        onClick={() => {
-          setMessages([]);
-          setOutput([]);
-        }}
-      >
-        Clear input
-      </button>
+      <div className="story-toolbar" role="group" aria-label="Story controls">
+        <button
+          onClick={() =>
+            setMode((value) => (value === "console" ? "terminal" : "console"))
+          }
+        >
+          Switch mode
+        </button>
+        <button onClick={() => setDecorated((value) => !value)}>
+          Toggle presentation
+        </button>
+        <button
+          onClick={() =>
+            setMessages((current) => [
+              ...current,
+              {
+                id: `message-${current.length}`,
+                method: "log",
+                depth: 0,
+                data: ["New message"],
+              },
+            ])
+          }
+        >
+          Add message
+        </button>
+        <button
+          onClick={() =>
+            setOutput((current) => [...current, "New terminal output"])
+          }
+        >
+          Add terminal output
+        </button>
+        <button
+          onClick={() => {
+            setMessages([]);
+            setOutput([]);
+          }}
+        >
+          Clear input
+        </button>
+      </div>
       {mode === "console" ? (
         <Console
           messages={messages}
