@@ -8,7 +8,64 @@
       "@moyarich/console": ["../../packages/console/src/index.ts"],
       "@moyarich/console/styles.css": ["../../packages/console/src/styles.css"],
       "@moyarich/console-core": ["../../packages/console-core/src/index.ts"],
-      "@src/*": ["./src/*"]
+      "@src/*": ["./src/*"],
+      "@moyarich/console-addon-animation": [
+        "../../packages/addons/animation/src/index.tsx"
+      ],
+      "@moyarich/console-addon-annotations": [
+        "../../packages/addons/annotations/src/index.tsx"
+      ],
+      "@moyarich/console-addon-console-feed": [
+        "../../packages/addons/console-feed/src/index.tsx"
+      ],
+      "@moyarich/console-addon-data-export": [
+        "../../packages/addons/data-export/src/index.ts"
+      ],
+      "@moyarich/console-addon-diagnostics": [
+        "../../packages/addons/diagnostics/src/index.ts"
+      ],
+      "@moyarich/console-addon-filtering": [
+        "../../packages/addons/filtering/src/index.tsx"
+      ],
+      "@moyarich/console-addon-imperative-scrolling": [
+        "../../packages/addons/imperative-scrolling/src/index.ts"
+      ],
+      "@moyarich/console-addon-links": [
+        "../../packages/addons/links/src/index.ts"
+      ],
+      "@moyarich/console-addon-markdown": [
+        "../../packages/addons/markdown/src/index.tsx"
+      ],
+      "@moyarich/console-addon-metadata": [
+        "../../packages/addons/metadata/src/index.tsx"
+      ],
+      "@moyarich/console-addon-navigation": [
+        "../../packages/addons/navigation/src/index.ts"
+      ],
+      "@moyarich/console-addon-persistence": [
+        "../../packages/addons/persistence/src/index.ts"
+      ],
+      "@moyarich/console-addon-process-state": [
+        "../../packages/addons/process-state/src/index.ts"
+      ],
+      "@moyarich/console-addon-resizable": [
+        "../../packages/addons/resizable/src/index.tsx"
+      ],
+      "@moyarich/console-addon-search": [
+        "../../packages/addons/search/src/index.ts"
+      ],
+      "@moyarich/console-addon-selection": [
+        "../../packages/addons/selection/src/index.tsx"
+      ],
+      "@moyarich/console-addon-session": [
+        "../../packages/addons/session/src/index.ts"
+      ],
+      "@moyarich/console-addon-xterm": [
+        "../../packages/addons/xterm/src/index.tsx"
+      ],
+      "@moyarich/console-addon-resizable/styles.css": [
+        "../../packages/addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css"
+      ]
     },
     "customConditions": ["development"]
   },

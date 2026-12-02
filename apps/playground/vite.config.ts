@@ -86,6 +86,84 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./src", import.meta.url)),
       },
       {
+        find: "@moyarich/console-addon-resizable/styles.css",
+        replacement: workspaceSource(
+          "addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css",
+        ),
+      },
+      {
+        find: /^@moyarich\/console-addon-animation$/,
+        replacement: workspaceSource("addons/animation/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-annotations$/,
+        replacement: workspaceSource("addons/annotations/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-console-feed$/,
+        replacement: workspaceSource("addons/console-feed/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-data-export$/,
+        replacement: workspaceSource("addons/data-export/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-diagnostics$/,
+        replacement: workspaceSource("addons/diagnostics/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-filtering$/,
+        replacement: workspaceSource("addons/filtering/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-imperative-scrolling$/,
+        replacement: workspaceSource("addons/imperative-scrolling/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-links$/,
+        replacement: workspaceSource("addons/links/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-markdown$/,
+        replacement: workspaceSource("addons/markdown/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-metadata$/,
+        replacement: workspaceSource("addons/metadata/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-navigation$/,
+        replacement: workspaceSource("addons/navigation/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-persistence$/,
+        replacement: workspaceSource("addons/persistence/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-process-state$/,
+        replacement: workspaceSource("addons/process-state/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-resizable$/,
+        replacement: workspaceSource("addons/resizable/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-search$/,
+        replacement: workspaceSource("addons/search/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-selection$/,
+        replacement: workspaceSource("addons/selection/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-session$/,
+        replacement: workspaceSource("addons/session/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-xterm$/,
+        replacement: workspaceSource("addons/xterm/src/index.tsx"),
+      },
+      {
         find: "@moyarich/console-core",
         replacement: workspaceSource("console-core/src/index.ts"),
       },
