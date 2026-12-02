@@ -1,8 +1,8 @@
-name: Release Draft
+name: 'Release: Create or Update GitHub Drafts (no PR)'
 
 run-name: >-
-  Release draft · ${{ github.event_name == 'workflow_dispatch' && inputs.package
-  || 'changed' }}
+  Release draft · ${{ github.event_name == 'workflow_dispatch' && inputs.package ||
+  'changed' }}
 
 on:
   workflow_dispatch:
@@ -21,6 +21,11 @@ on:
           - checkout:current
           - checkout:upstream;branch:main
           - registry:npm:latest
+      include-root-package:
+        description: Also draft releases for the root package (such as a VS Code extension)
+        type: boolean
+        required: true
+        default: false
       package:
         description: Select a publishable workspace package
         required: true
@@ -28,26 +33,7 @@ on:
         default: all
         options:
           - all
-          - packages/addons/animation
-          - packages/addons/annotations
-          - packages/addons/console-feed
-          - packages/addons/data-export
-          - packages/addons/diagnostics
-          - packages/addons/filtering
-          - packages/addons/imperative-scrolling
-          - packages/addons/links
-          - packages/addons/markdown
-          - packages/addons/metadata
-          - packages/addons/navigation
-          - packages/addons/persistence
-          - packages/addons/process-state
-          - packages/addons/resizable
-          - packages/addons/search
-          - packages/addons/selection
-          - packages/addons/session
-          - packages/addons/xterm
-          - packages/console
-          - packages/console-core
+          - packages/example
       version-mode:
         description: Version mode
         required: true
@@ -102,8 +88,7 @@ jobs:
 
   discover-packages:
     needs: dispatch-input-summary
-    if: ${{ always() && (needs.dispatch-input-summary.result == 'success' ||
-      needs.dispatch-input-summary.result == 'skipped') }}
+    if: ${{ always() && (needs.dispatch-input-summary.result == 'success' || needs.dispatch-input-summary.result == 'skipped') }}
     name: Discover publishable packages
     permissions:
       contents: read
@@ -112,7 +97,7 @@ jobs:
     with:
       packages-directory: packages
       use-workspaces: true
-      include-root-package: false
+      include-root-package: ${{ inputs.include-root-package }}
       require-publish-config: false
       workspace-tools-source: ${{ inputs.workspace-tools-source || 'auto' }}
 
@@ -125,21 +110,16 @@ jobs:
     with:
       packages-json: ${{ needs.discover-packages.outputs.packages }}
       ignored-paths-json: '[".github/workflows/release-draft.yml"]'
-      package:
-        ${{ github.event_name == 'workflow_dispatch' && inputs.package || 'all'
-        }}
-      changed-packages-only: ${{ github.event_name == 'workflow_dispatch' &&
-        inputs.changed-packages-only || false }}
+      package: ${{ github.event_name == 'workflow_dispatch' && inputs.package ||
+        'all' }}
+      changed-packages-only: ${{ github.event_name == 'workflow_dispatch' && inputs.changed-packages-only || false }}
       event-name: ${{ github.event_name }}
       before-sha: ${{ github.event.before || '' }}
       after-sha: ${{ github.sha }}
       target-branch: ${{ github.ref_name }}
-      version-mode: ${{ github.event_name == 'workflow_dispatch' &&
-        inputs.version-mode || '' }}
-      version-bump: ${{ github.event_name == 'workflow_dispatch' &&
-        inputs.version-bump || '' }}
-      exact-version: ${{ github.event_name == 'workflow_dispatch' &&
-        inputs.exact-version || '' }}
+      version-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.version-mode || '' }}
+      version-bump: ${{ github.event_name == 'workflow_dispatch' && inputs.version-bump || '' }}
+      exact-version: ${{ github.event_name == 'workflow_dispatch' && inputs.exact-version || '' }}
 
   draft-package:
     name: "package: ${{ matrix.name }} | dir: ${{ matrix.directory }}"
@@ -153,7 +133,8 @@ jobs:
           needs.select-packages.outputs.has-packages == 'true' }}
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.select-packages.outputs.matrix || '{"include":[]}') }}
+      matrix: ${{ fromJSON(needs.select-packages.outputs.matrix ||
+        '{"include":[]}') }}
     concurrency:
       group: draft-package-${{ github.repository }}-${{ matrix.directory }}
       cancel-in-progress: true
@@ -169,11 +150,11 @@ jobs:
       version-bump: ${{ needs.select-packages.outputs.version-bump }}
       exact-version: ${{ needs.select-packages.outputs.exact-version }}
       release-tag: ""
-      tag-prefix: ${{ format('{0}@', matrix.name) }}
-      release-name: ${{ format('{0} v$RESOLVED_VERSION', matrix.name) }}
-      changelog-path: ${{ format('{0}/CHANGELOG.md', matrix.directory) }}
-      package-name: ${{ matrix.name }}
+      # Root packages use conventional repository releases; workspace packages
+      # retain package-scoped tags and changelogs.
+      tag-prefix: ${{ matrix.directory == '.' && 'v' || format('{0}@', matrix.name) }}
+      release-name: ${{ matrix.directory == '.' && 'v$RESOLVED_VERSION' || format('{0} v$RESOLVED_VERSION', matrix.name) }}
+      changelog-path: ${{ matrix.directory == '.' && 'CHANGELOG.md' || format('{0}/CHANGELOG.md', matrix.directory) }}
+      package-name: ${{ matrix.directory == '.' && 'root' || matrix.name }}
       package-directory: ${{ matrix.directory }}
-      dry-run:
-        ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || false
-        }}
+      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || false }}
