@@ -95,8 +95,9 @@ function AddonEventsExample() {
         notifications. Enable the failing addon to report an activation error.
         Enable and then disable the disposal addon to report a cleanup error.
       </p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <div className="story-toolbar" role="group" aria-label="Story controls">
         <button
+          className="story-button"
           type="button"
           aria-pressed={enabled}
           onClick={() => setEnabled((value) => !value)}
@@ -104,6 +105,7 @@ function AddonEventsExample() {
           Toggle addon
         </button>
         <button
+          className="story-button"
           type="button"
           aria-pressed={replace}
           onClick={() => setReplace((value) => !value)}
@@ -111,6 +113,7 @@ function AddonEventsExample() {
           Replace addon
         </button>
         <button
+          className="story-button"
           type="button"
           aria-pressed={failing}
           onClick={() => setFailing((value) => !value)}
@@ -118,6 +121,7 @@ function AddonEventsExample() {
           Toggle failing addon
         </button>
         <button
+          className="story-button"
           type="button"
           aria-pressed={disposalFails}
           onClick={() => setDisposalFails((value) => !value)}

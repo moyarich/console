@@ -23,7 +23,7 @@ function LocalesExample() {
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 850 }}>
       <label>
         Locale{" "}
-        <select
+        <select className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >
@@ -36,7 +36,7 @@ function LocalesExample() {
         </select>
       </label>
       <label>
-        <input
+        <input className="story-input"
           type="checkbox"
           checked={custom}
           onChange={(event) => setCustom(event.target.checked)}

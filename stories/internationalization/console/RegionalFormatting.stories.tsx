@@ -10,7 +10,7 @@ function RegionalFormatting() {
     <div style={{ display: "grid", gap: 12, maxWidth: 850 }}>
       <label>
         Formatting locale{" "}
-        <select
+        <select className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >

@@ -61,13 +61,13 @@ function ImperativeScrollControlsStory() {
           marginBottom: 10,
         }}
       >
-        <button
+        <button className="story-button"
           type="button"
           onClick={() => run((handle) => handle.scrollToTop())}
         >
           Top
         </button>
-        <button
+        <button className="story-button"
           type="button"
           onClick={() =>
             run((handle) =>
@@ -79,13 +79,13 @@ function ImperativeScrollControlsStory() {
         >
           Jump to message 30
         </button>
-        <button
+        <button className="story-button"
           type="button"
           onClick={() => run((handle) => handle.scrollToBottom())}
         >
           Bottom
         </button>
-        <button type="button" onClick={() => run((handle) => handle.focus())}>
+        <button className="story-button" type="button" onClick={() => run((handle) => handle.focus())}>
           Focus
         </button>
         <span style={{ alignSelf: "center", fontSize: 12 }}>{position}</span>

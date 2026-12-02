@@ -149,7 +149,7 @@ function PyodideTqdmProgressExample(args: ConsoleTerminalModeProps) {
   return (
     <div style={{ display: "grid", gap: 16 }}>
       <div className="button-row">
-        <button type="button" onClick={() => void run()} disabled={isRunning}>
+        <button className="story-button" type="button" onClick={() => void run()} disabled={isRunning}>
           {status === "loading"
             ? "Loading Pyodide + tqdm..."
             : status === "running"
@@ -157,7 +157,7 @@ function PyodideTqdmProgressExample(args: ConsoleTerminalModeProps) {
               : "Run live tqdm progress"}
         </button>
 
-        <button
+        <button className="story-button"
           type="button"
           onClick={() => setMessages([])}
           disabled={isRunning || messages.length === 0}

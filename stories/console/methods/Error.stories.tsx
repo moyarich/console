@@ -19,8 +19,12 @@ function ConsoleMethodStory() {
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 960, margin: "0 auto" }}>
       <p style={{ margin: 0 }}>{description}</p>
-      <div style={{ display: "flex", gap: 8 }}>
-        <button type="button" onClick={() => runExample(console)}>
+      <div className="story-toolbar">
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => runExample(console)}
+        >
           Run console.{method}
         </button>
       </div>

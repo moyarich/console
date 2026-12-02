@@ -15,21 +15,23 @@ function ReadyEventsExample() {
   );
   return (
     <div>
-      <button type="button" onClick={() => setTerminal((v) => !v)}>
-        Switch mode
-      </button>
-      <button type="button" onClick={() => setEnabled((v) => !v)}>
-        Toggle addon
-      </button>
-      <button type="button" onClick={() => setPresentation((v) => !v)}>
-        Toggle presentation
-      </button>
-      <button type="button" onClick={() => setThrowOnReady((v) => !v)}>
-        Toggle ready failure
-      </button>
-      <button type="button" onClick={() => setThrowOnError((v) => !v)}>
-        Toggle error observer failure
-      </button>
+      <div className="story-toolbar" role="group" aria-label="Story controls">
+        <button className="story-button" type="button" onClick={() => setTerminal((v) => !v)}>
+          Switch mode
+        </button>
+        <button className="story-button" type="button" onClick={() => setEnabled((v) => !v)}>
+          Toggle addon
+        </button>
+        <button className="story-button" type="button" onClick={() => setPresentation((v) => !v)}>
+          Toggle presentation
+        </button>
+        <button className="story-button" type="button" onClick={() => setThrowOnReady((v) => !v)}>
+          Toggle ready failure
+        </button>
+        <button className="story-button" type="button" onClick={() => setThrowOnError((v) => !v)}>
+          Toggle error observer failure
+        </button>
+      </div>
       {terminal ? (
         <Console
           mode="terminal"

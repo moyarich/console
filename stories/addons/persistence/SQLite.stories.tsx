@@ -113,7 +113,7 @@ function SQLiteExample() {
     });
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
-      <button type="button" disabled={!ready} onClick={add}>
+      <button className="story-button" type="button" disabled={!ready} onClick={add}>
         Write SQLite log
       </button>
       {ready && <Console messages={messages} addons={[addon]} />}

@@ -7,7 +7,7 @@ function ClearableOutputStory(args: ConsoleTerminalModeProps) {
 
   return (
     <div style={{ display: "grid", gap: 12 }}>
-      <button type="button" onClick={() => setMessages(args.messages ?? [])}>
+      <button className="story-button" type="button" onClick={() => setMessages(args.messages ?? [])}>
         Restore output
       </button>
       <Console {...args} messages={messages} onClear={() => setMessages([])} />

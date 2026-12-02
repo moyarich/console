@@ -1,15 +1,14 @@
 /* Host styling for story controls; Console and addon UI own their styles. */
 @layer storybook-host {
   body {
+    color-scheme: light dark;
     font-family: ui-sans-serif, system-ui, sans-serif;
     color: light-dark(#172033, #f4f4f5);
     background-color: light-dark(#ffffff, #09090b);
     line-height: 1.5;
   }
 
-  :where(button, input, select, textarea):not(
-    :where(.console-panel, .console-panel *)
-  ) {
+  :where(.story-button, .story-input, .story-select, .story-textarea) {
     box-sizing: border-box;
     font: inherit;
     color: inherit;
@@ -17,37 +16,90 @@
   }
 
   :where(
-    button,
-    select,
-    textarea,
-    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])
-  ):not(:where(.console-panel, .console-panel *)) {
+    .story-button,
+    .story-select,
+    .story-textarea,
+    .story-input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"]
+    )
+  ) {
     border: 1px solid light-dark(#cbd5e1, #52525b);
     border-radius: 6px;
     padding: 6px 10px;
     background-color: light-dark(#ffffff, #18181b);
   }
 
-  :where(button):not(:where(.console-panel, .console-panel *)) {
+  .story-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-color: light-dark(#d4d4d8, #3f3f46);
+    border-radius: 8px;
+    background-color: light-dark(#ffffff, #18181b);
+    color: light-dark(#18181b, #fafafa);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
     cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease,
+      color 120ms ease;
   }
 
-  :where(button:hover:not(:disabled)):not(
-    :where(.console-panel, .console-panel *)
-  ) {
-    background-color: light-dark(#f1f5f9, #27272a);
+  .story-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-block-end: 12px;
   }
 
-  :where(button, input, select, textarea):focus-visible:not(
-      :where(.console-panel, .console-panel *)
-    ) {
+  .story-toolbar > :where(.story-button, .story-input, .story-select) {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .story-button:hover:not(:disabled) {
+    border-color: light-dark(#a1a1aa, #71717a);
+    background-color: light-dark(#f4f4f5, #27272a);
+  }
+
+  .story-button:active:not(:disabled) {
+    background-color: light-dark(#e4e4e7, #3f3f46);
+    box-shadow: none;
+  }
+
+  .story-button[aria-pressed="true"] {
+    border-color: light-dark(#4338ca, #a5b4fc);
+    background-color: light-dark(#eef2ff, #312e81);
+    color: light-dark(#3730a3, #e0e7ff);
+  }
+
+  .story-button[aria-pressed="true"]:hover:not(:disabled) {
+    background-color: light-dark(#e0e7ff, #3730a3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-button {
+      transition: none;
+    }
+  }
+
+  :where(.story-button, .story-input, .story-select, .story-textarea):focus-visible {
     outline: 2px solid #635bff;
     outline-offset: 2px;
   }
 
-  :where(button, input, select, textarea):disabled:not(
-      :where(.console-panel, .console-panel *)
-    ) {
+  :where(.story-button, .story-input, .story-select, .story-textarea):disabled {
     cursor: not-allowed;
     opacity: 0.5;
   }

@@ -16,7 +16,7 @@ function LocalizedProcessState() {
     <div style={{ display: "grid", gap: 12, width: 760, maxWidth: "95vw" }}>
       <label>
         Addon language{" "}
-        <select
+        <select className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >
