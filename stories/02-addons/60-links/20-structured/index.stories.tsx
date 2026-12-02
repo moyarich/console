@@ -91,7 +91,6 @@ function LinkProviderExample({
 }
 
 const meta = {
-  title: "Addons/Links",
   decorators: [
     (Story) => (
       <div style={{ maxWidth: 960, margin: "0 auto" }}>

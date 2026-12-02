@@ -34,7 +34,6 @@ const messages: ConsoleMessageData[] = [
 ];
 
 const meta = {
-  title: "Addons/Markdown",
   component: Console,
   parameters: { layout: "centered" },
 } satisfies Meta<typeof Console>;

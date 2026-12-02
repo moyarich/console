@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MDXProvider } from "@mdx-js/react";
 import { Console, type ConsoleMessageData } from "@moyarich/console";
 import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown";
 import "@moyarich/console/styles.css";
@@ -26,25 +25,6 @@ const samples = {
     "---",
     "",
     "[View repository](https://github.com/moyarich/console)",
-  ].join("\n"),
-  code: [
-    "## Code fences",
-    "",
-    "```tsx",
-    "export function Greeting({ name }: { name: string }) {",
-    "  return <strong>Hello, {name}!</strong>;",
-    "}",
-    "```",
-    "",
-    "```bash",
-    "npm run typecheck && npm test",
-    "```",
-    "",
-    "A very long line stays scrollable:",
-    "",
-    "```text",
-    "0123456789".repeat(18),
-    "```",
   ].join("\n"),
 };
 
@@ -77,27 +57,12 @@ function MarkdownStory({
   );
 }
 
-function WithMDXComponents() {
-  return (
-    <MDXProvider
-      components={{
-        h2: (props) => <h2 {...props} style={{ color: "#58a6ff" }} />,
-        blockquote: (props) => (
-          <blockquote {...props} style={{ borderLeftColor: "#58a6ff" }} />
-        ),
-      }}
-    >
-      <MarkdownStory values={[samples.overview, samples.code]} />
-    </MDXProvider>
-  );
-}
-
 const meta = {
-  title: "Addons/Markdown",
-  component: WithMDXComponents,
-} satisfies Meta<typeof WithMDXComponents>;
+  component: MarkdownStory,
+  args: { values: [samples.overview] },
+} satisfies Meta<typeof MarkdownStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const MDXComponents: Story = {};
+export const Overview: Story = {};

@@ -49,7 +49,6 @@ const messages: ConsoleMessageData[] = [
 ];
 
 const meta = {
-  title: "Addons/Filtering",
   component: Console,
   parameters: { layout: "centered" },
 } satisfies Meta<typeof Console>;

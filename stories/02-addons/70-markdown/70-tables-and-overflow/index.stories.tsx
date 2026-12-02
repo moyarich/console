@@ -5,26 +5,16 @@ import "@moyarich/console/styles.css";
 
 const addons = [createConsoleMarkdownAddon()];
 const samples = {
-  overview: [
-    "# Markdown in the console",
+  tables: [
+    "## GitHub Actions summary",
     "",
-    "## Release summary",
+    "| Package | Current | Next | Status |",
+    "| :--- | ---: | ---: | :---: |",
+    "| console | 0.1.0 | 0.1.1 | ✅ |",
+    "| markdown | 0.1.0 | 0.1.1 | ✅ |",
+    "| very-long-package-name-for-overflow-testing | 0.1.0 | 0.1.1 | ⏳ |",
     "",
-    "Rich **GFM**, *emphasis*, ~~strikethrough~~, and `inline code`.",
-    "",
-    "> Terminal-style Markdown presentation with readable hierarchy.",
-    "",
-    "- Lists and nested content",
-    "- [x] Render task lists",
-    "- [ ] Verify release",
-    "",
-    "1. Build",
-    "2. Test",
-    "3. Publish",
-    "",
-    "---",
-    "",
-    "[View repository](https://github.com/moyarich/console)",
+    "> Tables scroll horizontally in narrow containers.",
   ].join("\n"),
 };
 
@@ -58,12 +48,11 @@ function MarkdownStory({
 }
 
 const meta = {
-  title: "Addons/Markdown",
   component: MarkdownStory,
-  args: { values: [samples.overview] },
+  args: { values: [samples.tables], narrow: true },
 } satisfies Meta<typeof MarkdownStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Overview: Story = {};
+export const TablesAndOverflow: Story = {};

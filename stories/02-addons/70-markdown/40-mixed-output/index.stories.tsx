@@ -89,7 +89,6 @@ function MarkdownStory({
 }
 
 const meta = {
-  title: "Addons/Markdown",
   component: MarkdownStory,
   args: {
     values: [samples.plain, samples.overview, samples.code, samples.tables],

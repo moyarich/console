@@ -5,7 +5,25 @@ import "@moyarich/console/styles.css";
 
 const addons = [createConsoleMarkdownAddon()];
 const samples = {
-  plain: "Build complete\nhttps://github.com/moyarich/console",
+  code: [
+    "## Code fences",
+    "",
+    "```tsx",
+    "export function Greeting({ name }: { name: string }) {",
+    "  return <strong>Hello, {name}!</strong>;",
+    "}",
+    "```",
+    "",
+    "```bash",
+    "npm run typecheck && npm test",
+    "```",
+    "",
+    "A very long line stays scrollable:",
+    "",
+    "```text",
+    "0123456789".repeat(18),
+    "```",
+  ].join("\n"),
 };
 
 function messages(...values: string[]): ConsoleMessageData[] {
@@ -38,12 +56,11 @@ function MarkdownStory({
 }
 
 const meta = {
-  title: "Addons/Markdown",
   component: MarkdownStory,
-  args: { values: [samples.plain, "Just a plain log line"] },
+  args: { values: [samples.code] },
 } satisfies Meta<typeof MarkdownStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const PlainTextFallback: Story = {};
+export const CodeFences: Story = {};

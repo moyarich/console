@@ -22,7 +22,6 @@ const messages: ConsoleMessageData[] = Array.from(
 );
 
 const meta = {
-  title: "Addons/Imperative Scrolling",
   component: Console,
   parameters: {
     layout: "centered",

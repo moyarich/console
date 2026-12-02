@@ -19,7 +19,6 @@ const processors: ConsoleProcessOutputProcessor[] = [
 ];
 
 const meta = {
-  title: "Addons/Diagnostics",
   component: Console,
   parameters: { layout: "centered" },
 } satisfies Meta<typeof Console>;
