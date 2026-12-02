@@ -8,9 +8,7 @@
     line-height: 1.5;
   }
 
-  :where(button, input, select, textarea):not(
-    :where(.console-panel, .console-panel *)
-  ) {
+  :where(.story-button, .story-input, .story-select, .story-textarea) {
     box-sizing: border-box;
     font: inherit;
     color: inherit;
@@ -18,18 +16,23 @@
   }
 
   :where(
-    button,
-    select,
-    textarea,
-    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])
-  ):not(:where(.console-panel, .console-panel *)) {
+    .story-button,
+    .story-select,
+    .story-textarea,
+    .story-input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"]
+    )
+  ) {
     border: 1px solid light-dark(#cbd5e1, #52525b);
     border-radius: 6px;
     padding: 6px 10px;
     background-color: light-dark(#ffffff, #18181b);
   }
 
-  :where(button):not(:where(.console-panel, .console-panel *)) {
+  .story-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -60,55 +63,43 @@
     margin-block-end: 12px;
   }
 
-  .story-toolbar > :where(button, input, select) {
+  .story-toolbar > :where(.story-button, .story-input, .story-select) {
     flex: 0 0 auto;
     margin: 0;
   }
 
-  :where(button:hover:not(:disabled)):not(
-    :where(.console-panel, .console-panel *)
-  ) {
+  .story-button:hover:not(:disabled) {
     border-color: light-dark(#a1a1aa, #71717a);
     background-color: light-dark(#f4f4f5, #27272a);
   }
 
-  :where(button:active:not(:disabled)):not(
-    :where(.console-panel, .console-panel *)
-  ) {
+  .story-button:active:not(:disabled) {
     background-color: light-dark(#e4e4e7, #3f3f46);
     box-shadow: none;
   }
 
-  :where(button[aria-pressed="true"]):not(
-    :where(.console-panel, .console-panel *)
-  ) {
+  .story-button[aria-pressed="true"] {
     border-color: light-dark(#4338ca, #a5b4fc);
     background-color: light-dark(#eef2ff, #312e81);
     color: light-dark(#3730a3, #e0e7ff);
   }
 
-  :where(button[aria-pressed="true"]:hover:not(:disabled)):not(
-    :where(.console-panel, .console-panel *)
-  ) {
+  .story-button[aria-pressed="true"]:hover:not(:disabled) {
     background-color: light-dark(#e0e7ff, #3730a3);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(button):not(:where(.console-panel, .console-panel *)) {
+    .story-button {
       transition: none;
     }
   }
 
-  :where(button, input, select, textarea):focus-visible:not(
-      :where(.console-panel, .console-panel *)
-    ) {
+  :where(.story-button, .story-input, .story-select, .story-textarea):focus-visible {
     outline: 2px solid #635bff;
     outline-offset: 2px;
   }
 
-  :where(button, input, select, textarea):disabled:not(
-      :where(.console-panel, .console-panel *)
-    ) {
+  :where(.story-button, .story-input, .story-select, .story-textarea):disabled {
     cursor: not-allowed;
     opacity: 0.5;
   }
