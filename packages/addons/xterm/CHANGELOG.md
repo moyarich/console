@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Fixed
+
+- Fix importing the xterm addon in Node.js ESM consumers by resolving xterm.js CommonJS interoperability.
+
 ## 0.2.0
 
 ### Changed
