@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, createConsoleFormatters } from "@moyarich/console";
+import { Console, createConsoleFormatters, type ConsoleMessageModeProps } from "@moyarich/console";
 
-function RegionalFormatting() {
-  const [locale, setLocale] = useState("en-US");
+function RegionalFormatting({
+  args,
+  setLocale,
+}: {
+  args: ConsoleMessageModeProps;
+  setLocale: (locale: string) => void;
+}) {
+  const locale = args.locale ?? "en-US";
   const f = createConsoleFormatters(locale);
   const sample = new Date("2026-10-28T12:00:00Z");
   return (
@@ -21,7 +27,7 @@ function RegionalFormatting() {
         </select>
       </label>
       <Console
-        locale={locale}
+        {...args}
         messages={[
           {
             id: "formatted",
@@ -39,7 +45,6 @@ function RegionalFormatting() {
             ],
           },
         ]}
-        style={{ minHeight: 290 }}
       />
       <p>
         Display formatting uses Intl; original application data is not mutated.
@@ -48,8 +53,16 @@ function RegionalFormatting() {
   );
 }
 const meta = {
-  component: RegionalFormatting,
-} satisfies Meta<typeof RegionalFormatting>;
+  component: Console,
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
+    return (
+      <RegionalFormatting args={args} setLocale={(locale) => updateArgs({ locale })} />
+    );
+  },
+  args: { locale: "en-US", style: { minHeight: 290 } },
+  argTypes: { messages: { control: false } },
+} satisfies Meta<ConsoleMessageModeProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Regions: Story = {};
