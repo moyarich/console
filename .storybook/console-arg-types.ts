@@ -7,21 +7,42 @@ function documentedDefault(summary: string) {
 
 /** Explicit fallbacks for props that docgen cannot infer from ConsoleProps. */
 export const consoleArgTypes = {
-  title: { control: "text", table: { category: "Presentation", ...documentedDefault('"Console"') } },
+  title: {
+    control: "text",
+    table: { category: "Presentation", ...documentedDefault('"Console"') },
+  },
   subtitle: { control: "text", table: { category: "Presentation" } },
   emptyMessage: { control: "text", table: { category: "Presentation" } },
   outputLabel: { control: "text", table: { category: "Accessibility" } },
-  className: { control: "text", table: { category: "Presentation", ...documentedDefault('""') } },
-  locale: { control: "text", table: { category: "Localization", ...documentedDefault('"en"') } },
+  className: {
+    control: "text",
+    table: { category: "Presentation", ...documentedDefault('""') },
+  },
+  locale: {
+    control: "text",
+    table: { category: "Localization", ...documentedDefault('"en"') },
+  },
   dir: {
     control: "select",
     options: ["auto", "ltr", "rtl"],
     table: { category: "Localization", ...documentedDefault('"auto"') },
   },
-  autoScroll: { control: "boolean", table: { category: "Behavior", ...documentedDefault("true") } },
-  showHeader: { control: "boolean", table: { category: "Presentation", ...documentedDefault("true") } },
-  showClearButton: { control: "boolean", table: { category: "Presentation", ...documentedDefault("true") } },
-  virtualize: { control: "boolean", table: { category: "Behavior", ...documentedDefault("false") } },
+  autoScroll: {
+    control: "boolean",
+    table: { category: "Behavior", ...documentedDefault("true") },
+  },
+  showHeader: {
+    control: "boolean",
+    table: { category: "Presentation", ...documentedDefault("true") },
+  },
+  showClearButton: {
+    control: "boolean",
+    table: { category: "Presentation", ...documentedDefault("true") },
+  },
+  virtualize: {
+    control: "boolean",
+    table: { category: "Behavior", ...documentedDefault("false") },
+  },
   outputOverflow: {
     control: "select",
     options: ["wrap", "scroll"],
@@ -48,7 +69,11 @@ export const consoleArgTypes = {
     if: { arg: "mode", neq: "terminal" },
     table: { category: "Data", ...documentedDefault('"structured"') },
   },
-  error: { control: "text", if: { arg: "mode", neq: "terminal" }, table: { category: "Data" } },
+  error: {
+    control: "text",
+    if: { arg: "mode", neq: "terminal" },
+    table: { category: "Data" },
+  },
   output: { control: false },
   detectLinks: { control: false },
   addons: { control: false },

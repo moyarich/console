@@ -60,13 +60,15 @@ function ImperativeScrollControlsStory(args: ConsoleMessageModeProps) {
           marginBottom: 10,
         }}
       >
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           onClick={() => run((handle) => handle.scrollToTop())}
         >
           Top
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           onClick={() =>
             run((handle) =>
@@ -78,23 +80,24 @@ function ImperativeScrollControlsStory(args: ConsoleMessageModeProps) {
         >
           Jump to message 30
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           onClick={() => run((handle) => handle.scrollToBottom())}
         >
           Bottom
         </button>
-        <button className="story-button" type="button" onClick={() => run((handle) => handle.focus())}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => run((handle) => handle.focus())}
+        >
           Focus
         </button>
         <span style={{ alignSelf: "center", fontSize: 12 }}>{position}</span>
       </div>
 
-      <Console
-        {...args}
-        ref={consoleRef}
-        addons={addons}
-      />
+      <Console {...args} ref={consoleRef} addons={addons} />
     </div>
   );
 }
@@ -104,7 +107,8 @@ export const ImperativeScrollControls: Story = {
   args: {
     messages,
     title: "Imperative scroll controls",
-    subtitle: "Core ConsoleHandle and workspace addon share one viewport implementation.",
+    subtitle:
+      "Core ConsoleHandle and workspace addon share one viewport implementation.",
     style: { width: "100%", height: 320 },
     autoScroll: true,
   },

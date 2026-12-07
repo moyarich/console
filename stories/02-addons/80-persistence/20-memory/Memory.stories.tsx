@@ -54,12 +54,17 @@ function MemoryExample({
   );
 
   const add = () =>
-    updateArgs({ messages: [...messages, {
-      id: `event-${messages.length}`,
-      method: "log",
-      depth: 0,
-      data: [`Persisted message ${messages.length + 1}`],
-    }] });
+    updateArgs({
+      messages: [
+        ...messages,
+        {
+          id: `event-${messages.length}`,
+          method: "log",
+          depth: 0,
+          data: [`Persisted message ${messages.length + 1}`],
+        },
+      ],
+    });
 
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
@@ -67,7 +72,11 @@ function MemoryExample({
         Log event
       </button>
       <Console {...args} addons={[addon]} />
-      <button className="story-button" type="button" onClick={() => void addon.persistence.flush()}>
+      <button
+        className="story-button"
+        type="button"
+        onClick={() => void addon.persistence.flush()}
+      >
         Flush
       </button>
       <pre aria-label="Persisted JSON">{JSON.stringify(records, null, 2)}</pre>

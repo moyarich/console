@@ -38,7 +38,16 @@ const terminalMessages: ConsoleStdoutEntry[] = [
   },
 ];
 
-type LinkArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+type LinkArgs = Omit<
+  ConsoleMessageModeProps,
+  | "mode"
+  | "messages"
+  | "output"
+  | "error"
+  | "onMessagesChange"
+  | "filter"
+  | "messageRenderers"
+> & {
   initialMode?: ConsoleMode;
 };
 
@@ -68,7 +77,8 @@ function LinkProviderExample({ initialMode = "console", ...args }: LinkArgs) {
     <div style={{ display: "grid", gap: 8 }}>
       <label>
         Output mode{" "}
-        <select className="story-select"
+        <select
+          className="story-select"
           value={mode}
           onChange={(event) => {
             setMode(event.target.value as ConsoleMode);
@@ -79,11 +89,7 @@ function LinkProviderExample({ initialMode = "console", ...args }: LinkArgs) {
           <option value="terminal">Terminal output</option>
         </select>
       </label>
-      <Console
-        {...args}
-        {...input}
-        linkProviders={[sourceProvider]}
-      />
+      <Console {...args} {...input} linkProviders={[sourceProvider]} />
       <div data-console-link-provider-result role="status">
         Last source action:{" "}
         <strong>{lastOpened || "click a source link"}</strong>

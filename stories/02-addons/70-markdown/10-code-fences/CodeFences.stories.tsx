@@ -47,11 +47,7 @@ type MarkdownArgs = ConsoleMessageModeProps & {
 function MarkdownStory({ values, narrow = false, ...args }: MarkdownArgs) {
   return (
     <div style={{ width: "100%", maxWidth: narrow ? 400 : 900 }}>
-      <Console
-        {...args}
-        messages={messages(...values)}
-        addons={addons}
-      />
+      <Console {...args} messages={messages(...values)} addons={addons} />
     </div>
   );
 }

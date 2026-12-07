@@ -38,12 +38,7 @@ function StructuredDataExportStory(args: ConsoleMessageModeProps) {
     [],
   );
 
-  return (
-    <Console
-      {...args}
-      addons={addons}
-    />
-  );
+  return <Console {...args} addons={addons} />;
 }
 
 export const Structured: Story = {

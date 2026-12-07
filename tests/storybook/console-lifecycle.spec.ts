@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test("Console invokes onMount once, cleans up on unmount, and supports both modes", async ({
   page,
 }) => {
-  await page.goto("/iframe.html?id=console-lifecycle-on-mount--on-mount&viewMode=story");
+  await page.goto(
+    "/iframe.html?id=console-lifecycle-on-mount--on-mount&viewMode=story",
+  );
   const events = page.getByLabel("Mount events");
   await expect(events).toHaveText("mounted");
   await page.getByRole("button", { name: "Switch mode" }).click();
@@ -21,7 +23,9 @@ test("Console invokes onMount once, cleans up on unmount, and supports both mode
 test("mount callback replacement and presentation rerenders do not replay the mount lifecycle", async ({
   page,
 }) => {
-  await page.goto("/iframe.html?id=console-lifecycle-on-mount--on-mount&viewMode=story");
+  await page.goto(
+    "/iframe.html?id=console-lifecycle-on-mount--on-mount&viewMode=story",
+  );
   const events = page.getByLabel("Mount events");
   await expect(events).toHaveText("mounted");
   await page.getByRole("button", { name: "Replace callback" }).click();

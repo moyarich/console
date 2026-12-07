@@ -18,7 +18,16 @@ const messages = [
   },
 ];
 
-type LifecycleArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+type LifecycleArgs = Omit<
+  ConsoleMessageModeProps,
+  | "mode"
+  | "messages"
+  | "output"
+  | "error"
+  | "onMessagesChange"
+  | "filter"
+  | "messageRenderers"
+> & {
   messages: NonNullable<ConsoleMessageModeProps["messages"]>;
   terminalMessages: NonNullable<ConsoleTerminalModeProps["messages"]>;
 };
@@ -51,24 +60,36 @@ function MountCallbackExample({
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button className="story-button" type="button" onClick={() => setMounted((current) => !current)}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => setMounted((current) => !current)}
+        >
           {mounted ? "Unmount Console" : "Mount Console"}
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           onClick={() =>
-            setMode((current) => (current === "console" ? "terminal" : "console"))
+            setMode((current) =>
+              current === "console" ? "terminal" : "console",
+            )
           }
         >
           Switch mode
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           onClick={() => setAlternateCallback((value) => !value)}
         >
           Replace callback
         </button>
-        <button className="story-button" type="button" onClick={() => updateArgs({ showHeader: args.showHeader === false })}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => updateArgs({ showHeader: args.showHeader === false })}
+        >
           Toggle presentation
         </button>
       </div>
@@ -98,7 +119,11 @@ const meta = {
     const [, updateArgs] = useArgs<LifecycleArgs>();
     return <MountCallbackExample args={args} updateArgs={updateArgs} />;
   },
-  args: { messages, terminalMessages: ["Console mounted successfully"], showHeader: true },
+  args: {
+    messages,
+    terminalMessages: ["Console mounted successfully"],
+    showHeader: true,
+  },
   argTypes: {
     terminalMessages: { control: "object", table: { category: "Data" } },
     disabledAddonIds: { control: false },

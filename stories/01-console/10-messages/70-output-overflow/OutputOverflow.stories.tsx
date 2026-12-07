@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageData, type ConsoleMessageModeProps } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageData,
+  type ConsoleMessageModeProps,
+} from "@moyarich/console";
 
 const longLine = `Build output: ${"packages/console/src/components/Console.tsx ".repeat(12)}`;
 const messages: ConsoleMessageData[] = [
@@ -13,7 +17,16 @@ const messages: ConsoleMessageData[] = [
   },
 ];
 
-type OverflowArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers">;
+type OverflowArgs = Omit<
+  ConsoleMessageModeProps,
+  | "mode"
+  | "messages"
+  | "output"
+  | "error"
+  | "onMessagesChange"
+  | "filter"
+  | "messageRenderers"
+>;
 
 function OutputOverflowExample({
   args,
@@ -28,7 +41,8 @@ function OutputOverflowExample({
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 600 }}>
       <label>
         Long lines{" "}
-        <select className="story-select"
+        <select
+          className="story-select"
           value={outputOverflow}
           onChange={(event) =>
             setOutputOverflow(event.target.value as "wrap" | "scroll")
@@ -39,7 +53,8 @@ function OutputOverflowExample({
         </select>
       </label>
       <label>
-        <input className="story-input"
+        <input
+          className="story-input"
           type="checkbox"
           checked={terminal}
           onChange={(event) => setTerminal(event.target.checked)}
@@ -48,16 +63,9 @@ function OutputOverflowExample({
       </label>
       <p>Both modes preserve the complete output, including object previews.</p>
       {terminal ? (
-        <Console
-          {...args}
-          mode="terminal"
-          messages={[longLine]}
-        />
+        <Console {...args} mode="terminal" messages={[longLine]} />
       ) : (
-        <Console
-          {...args}
-          messages={messages}
-        />
+        <Console {...args} messages={messages} />
       )}
     </div>
   );

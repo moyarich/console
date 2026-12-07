@@ -42,13 +42,7 @@ function AnsiDataExportStory(args: ConsoleTerminalModeProps) {
     [],
   );
 
-  return (
-    <Console
-      {...args}
-      processors={processors}
-      addons={addons}
-    />
-  );
+  return <Console {...args} processors={processors} addons={addons} />;
 }
 
 export const Ansi: Story = {

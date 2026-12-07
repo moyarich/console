@@ -140,7 +140,8 @@ function AllAddonsExample(args: ConsoleMessageModeProps) {
         ))}
       </section>
       <div className="story-toolbar">
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() =>
             setMessages((current) => [
               ...current,
@@ -155,21 +156,24 @@ function AllAddonsExample(args: ConsoleMessageModeProps) {
         >
           Add event
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() => {
             setup.navigation.controller.nextError();
           }}
         >
           Next error
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() => {
             setup.navigation.controller.nextAnnotated();
           }}
         >
           Next bookmark
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() => {
             setSavedSession(setup.session.service.save());
             setStatus("Session saved");
@@ -177,7 +181,8 @@ function AllAddonsExample(args: ConsoleMessageModeProps) {
         >
           Save session
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           disabled={!savedSession}
           onClick={() => {
             if (!savedSession) return;

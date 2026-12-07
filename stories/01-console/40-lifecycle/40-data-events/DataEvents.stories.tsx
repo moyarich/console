@@ -16,7 +16,16 @@ const initialOutput: readonly (ConsoleStdoutEntry | string)[] = [
   "Initial terminal output",
 ];
 
-type LifecycleArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+type LifecycleArgs = Omit<
+  ConsoleMessageModeProps,
+  | "mode"
+  | "messages"
+  | "output"
+  | "error"
+  | "onMessagesChange"
+  | "filter"
+  | "messageRenderers"
+> & {
   messages: NonNullable<ConsoleMessageModeProps["messages"]>;
   terminalMessages: NonNullable<ConsoleTerminalModeProps["messages"]>;
 };
@@ -54,39 +63,50 @@ function DataEventsExample({
   return (
     <div style={{ display: "grid", gap: 8, maxWidth: 800 }}>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() =>
             setMode((value) => (value === "console" ? "terminal" : "console"))
           }
         >
           Switch mode
         </button>
-        <button className="story-button" onClick={() => updateArgs({ showHeader: decorated })}>
+        <button
+          className="story-button"
+          onClick={() => updateArgs({ showHeader: decorated })}
+        >
           Toggle presentation
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() =>
-            updateArgs({ messages: [
-              ...messages,
-              {
-                id: `message-${messages.length}`,
-                method: "log",
-                depth: 0,
-                data: ["New message"],
-              },
-            ] })
+            updateArgs({
+              messages: [
+                ...messages,
+                {
+                  id: `message-${messages.length}`,
+                  method: "log",
+                  depth: 0,
+                  data: ["New message"],
+                },
+              ],
+            })
           }
         >
           Add message
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() =>
-            updateArgs({ terminalMessages: [...terminalMessages, "New terminal output"] })
+            updateArgs({
+              terminalMessages: [...terminalMessages, "New terminal output"],
+            })
           }
         >
           Add terminal output
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           onClick={() => {
             updateArgs({ messages: [], terminalMessages: [] });
           }}
@@ -124,7 +144,11 @@ const meta = {
     const [, updateArgs] = useArgs<LifecycleArgs>();
     return <DataEventsExample args={args} updateArgs={updateArgs} />;
   },
-  args: { messages: initialMessages, terminalMessages: initialOutput, showHeader: true },
+  args: {
+    messages: initialMessages,
+    terminalMessages: initialOutput,
+    showHeader: true,
+  },
   argTypes: {
     terminalMessages: { control: "object", table: { category: "Data" } },
     disabledAddonIds: { control: false },

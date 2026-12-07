@@ -1,7 +1,4 @@
-import {
-  Console,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import { useArgs } from "storybook/preview-api";
 import { useStoryConsole } from "../../../../.storybook/use-story-console";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -59,7 +56,10 @@ const meta = {
     const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
     return <ConsoleMethodStory args={args} updateArgs={updateArgs} />;
   },
-  args: { title: `console.${method}`, messages: [{ method: "log", data: ["Output to clear"], depth: 0 }] },
+  args: {
+    title: `console.${method}`,
+    messages: [{ method: "log", data: ["Output to clear"], depth: 0 }],
+  },
   argTypes: { onClear: { control: false } },
 } satisfies Meta<ConsoleMessageModeProps>;
 

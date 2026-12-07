@@ -62,15 +62,21 @@ function StreamExample({
 
   return (
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 800 }}>
-      <button className="story-button"
+      <button
+        className="story-button"
         type="button"
         onClick={() =>
-          updateArgs({ messages: [...messages, {
-            id: `stream-${messages.length}`,
-            method: "log",
-            depth: 0,
-            data: [`Stream event ${messages.length + 1}`],
-          }] })
+          updateArgs({
+            messages: [
+              ...messages,
+              {
+                id: `stream-${messages.length}`,
+                method: "log",
+                depth: 0,
+                data: [`Stream event ${messages.length + 1}`],
+              },
+            ],
+          })
         }
       >
         Write stream

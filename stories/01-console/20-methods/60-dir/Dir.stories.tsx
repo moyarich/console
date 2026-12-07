@@ -1,7 +1,4 @@
-import {
-  Console,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import { useArgs } from "storybook/preview-api";
 import { useStoryConsole } from "../../../../.storybook/use-story-console";
 import type { Meta, StoryObj } from "@storybook/react-vite";

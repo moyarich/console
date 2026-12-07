@@ -53,7 +53,9 @@ for (const story of ["live-tqdm-redraw", "pyodide-tqdm-browser-runtime"]) {
 }
 
 test("Console controls display documented defaults", async ({ page }) => {
-  await page.goto("/?path=/story/console-terminal-live-tqdm-redraw--live-tqdm-redraw");
+  await page.goto(
+    "/?path=/story/console-terminal-live-tqdm-redraw--live-tqdm-redraw",
+  );
   await page
     .frameLocator("#storybook-preview-iframe")
     .getByRole("heading", { name: "Live tqdm-style redraw", exact: true })
@@ -76,18 +78,29 @@ test("Console controls display documented defaults", async ({ page }) => {
   }
 });
 
-test("clear and restore synchronizes terminal messages with Controls", async ({ page }) => {
-  await page.goto("/?path=/story/console-terminal-clear-and-restore--clear-and-restore");
+test("clear and restore synchronizes terminal messages with Controls", async ({
+  page,
+}) => {
+  await page.goto(
+    "/?path=/story/console-terminal-clear-and-restore--clear-and-restore",
+  );
   await page.getByRole("tab", { name: /^Controls/ }).click();
   const frame = page.frameLocator("#storybook-preview-iframe");
   await expect(frame.getByText("First line", { exact: false })).toBeVisible();
-  await page.getByRole("switch", { name: "Edit messages as JSON", exact: true }).click();
-  const editor = page.getByRole("row").filter({
-    has: page.getByText("messages", { exact: true }),
-  }).getByRole("textbox");
+  await page
+    .getByRole("switch", { name: "Edit messages as JSON", exact: true })
+    .click();
+  const editor = page
+    .getByRole("row")
+    .filter({
+      has: page.getByText("messages", { exact: true }),
+    })
+    .getByRole("textbox");
   await editor.fill('["Edited through Controls"]');
   await editor.blur();
-  await expect(frame.getByText("Edited through Controls", { exact: false })).toBeVisible();
+  await expect(
+    frame.getByText("Edited through Controls", { exact: false }),
+  ).toBeVisible();
   await frame.getByRole("button", { name: "Restore output" }).click();
   await expect(editor).toHaveValue(/First line/);
   await expect(frame.getByText("First line", { exact: false })).toBeVisible();

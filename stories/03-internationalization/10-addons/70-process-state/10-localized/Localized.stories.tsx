@@ -4,7 +4,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
 import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state";
 
-function LocalizedProcessState({ args, setLocale }: { args: ConsoleTerminalModeProps; setLocale: (locale: string) => void }) {
+function LocalizedProcessState({
+  args,
+  setLocale,
+}: {
+  args: ConsoleTerminalModeProps;
+  setLocale: (locale: string) => void;
+}) {
   const locale = args.locale ?? "pt-BR";
   const addon = useMemo(
     () =>
@@ -17,7 +23,8 @@ function LocalizedProcessState({ args, setLocale }: { args: ConsoleTerminalModeP
     <div style={{ display: "grid", gap: 12, width: 760, maxWidth: "95vw" }}>
       <label>
         Addon language{" "}
-        <select className="story-select"
+        <select
+          className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >
@@ -28,10 +35,7 @@ function LocalizedProcessState({ args, setLocale }: { args: ConsoleTerminalModeP
           <option value="pt-PT">Português (Portugal)</option>
         </select>
       </label>
-      <Console
-        {...args}
-        addons={[addon]}
-      />
+      <Console {...args} addons={[addon]} />
     </div>
   );
 }
@@ -39,7 +43,12 @@ const meta = {
   component: Console,
   render: function Render(args) {
     const [, updateArgs] = useArgs<ConsoleTerminalModeProps>();
-    return <LocalizedProcessState args={args} setLocale={(locale) => updateArgs({ locale })} />;
+    return (
+      <LocalizedProcessState
+        args={args}
+        setLocale={(locale) => updateArgs({ locale })}
+      />
+    );
   },
   args: {
     mode: "terminal",

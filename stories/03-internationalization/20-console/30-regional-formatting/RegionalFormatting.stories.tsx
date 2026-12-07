@@ -1,6 +1,10 @@
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, createConsoleFormatters, type ConsoleMessageModeProps } from "@moyarich/console";
+import {
+  Console,
+  createConsoleFormatters,
+  type ConsoleMessageModeProps,
+} from "@moyarich/console";
 
 function RegionalFormatting({
   args,
@@ -16,7 +20,8 @@ function RegionalFormatting({
     <div style={{ display: "grid", gap: 12, maxWidth: 850 }}>
       <label>
         Formatting locale{" "}
-        <select className="story-select"
+        <select
+          className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >
@@ -57,7 +62,10 @@ const meta = {
   render: function Render(args) {
     const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
     return (
-      <RegionalFormatting args={args} setLocale={(locale) => updateArgs({ locale })} />
+      <RegionalFormatting
+        args={args}
+        setLocale={(locale) => updateArgs({ locale })}
+      />
     );
   },
   args: { locale: "en-US", style: { minHeight: 290 } },

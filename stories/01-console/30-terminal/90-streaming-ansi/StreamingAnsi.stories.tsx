@@ -26,7 +26,9 @@ const streamingAnsiChunks: ConsoleStdoutEntry[] = [
 ];
 
 function StreamingAnsiStory(args: ConsoleTerminalModeProps) {
-  const [messages, setMessages] = useState<readonly (ConsoleStdoutEntry | string)[]>(args.messages ?? []);
+  const [messages, setMessages] = useState<
+    readonly (ConsoleStdoutEntry | string)[]
+  >(args.messages ?? []);
   const [running, setRunning] = useState(false);
   const nextChunk = useRef(0);
   const complete = nextChunk.current === streamingAnsiChunks.length;
@@ -71,14 +73,16 @@ function StreamingAnsiStory(args: ConsoleTerminalModeProps) {
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <div className="story-toolbar">
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           disabled={running || complete}
           onClick={() => setRunning(true)}
         >
           {messages.length ? "Resume stream" : "Start stream"}
         </button>
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           disabled={!running}
           onClick={() => setRunning(false)}

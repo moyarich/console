@@ -69,15 +69,21 @@ function FileExample({
   );
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
-      <button className="story-button"
+      <button
+        className="story-button"
         type="button"
         onClick={() =>
-          updateArgs({ messages: [...messages, {
-            id: `file-${messages.length}`,
-            method: "log",
-            depth: 0,
-            data: [`File event ${messages.length + 1}`],
-          }] })
+          updateArgs({
+            messages: [
+              ...messages,
+              {
+                id: `file-${messages.length}`,
+                method: "log",
+                depth: 0,
+                data: [`File event ${messages.length + 1}`],
+              },
+            ],
+          })
         }
       >
         Write file log

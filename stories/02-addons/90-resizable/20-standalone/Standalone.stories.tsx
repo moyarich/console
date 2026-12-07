@@ -84,7 +84,8 @@ function ResizableConsoleExample(args: ConsoleMessageModeProps) {
         }}
       >
         Resize direction
-        <select className="story-select"
+        <select
+          className="story-select"
           value={direction}
           onChange={(event) =>
             setDirection(event.target.value as ConsoleResizeDirection)
@@ -98,10 +99,7 @@ function ResizableConsoleExample(args: ConsoleMessageModeProps) {
         </select>
       </label>
 
-      <Console
-        {...args}
-        addons={[resizableAddon]}
-      />
+      <Console {...args} addons={[resizableAddon]} />
     </div>
   );
 }

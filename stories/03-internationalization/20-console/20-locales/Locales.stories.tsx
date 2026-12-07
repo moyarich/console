@@ -25,7 +25,8 @@ function LocalesExample({
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 850 }}>
       <label>
         Locale{" "}
-        <select className="story-select"
+        <select
+          className="story-select"
           value={locale}
           onChange={(event) => updateArgs({ locale: event.target.value })}
         >
@@ -38,14 +39,17 @@ function LocalesExample({
         </select>
       </label>
       <label>
-        <input className="story-input"
+        <input
+          className="story-input"
           type="checkbox"
           checked={custom}
-          onChange={(event) => updateArgs({
-            translations: event.target.checked
-              ? { actions: "My custom actions", clear: "Remove output" }
-              : undefined,
-          })}
+          onChange={(event) =>
+            updateArgs({
+              translations: event.target.checked
+                ? { actions: "My custom actions", clear: "Remove output" }
+                : undefined,
+            })
+          }
         />
         Override action labels
       </label>

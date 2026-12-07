@@ -112,15 +112,25 @@ function SQLiteExample({
     [],
   );
   const add = () =>
-    updateArgs({ messages: [...messages, {
-      id: `sqlite-${messages.length}`,
-      method: "info",
-      depth: 0,
-      data: [`SQLite event ${messages.length + 1}`],
-    }] });
+    updateArgs({
+      messages: [
+        ...messages,
+        {
+          id: `sqlite-${messages.length}`,
+          method: "info",
+          depth: 0,
+          data: [`SQLite event ${messages.length + 1}`],
+        },
+      ],
+    });
   return (
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
-      <button className="story-button" type="button" disabled={!ready} onClick={add}>
+      <button
+        className="story-button"
+        type="button"
+        disabled={!ready}
+        onClick={add}
+      >
         Write SQLite log
       </button>
       {ready && <Console {...args} addons={[addon]} />}

@@ -1,11 +1,23 @@
 import { useMemo, useState } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console,
+import {
+  Console,
   type ConsoleMessageModeProps,
-  type ConsoleTerminalModeProps, type ConsoleAddon } from "@moyarich/console";
+  type ConsoleTerminalModeProps,
+  type ConsoleAddon,
+} from "@moyarich/console";
 
-type LifecycleArgs = Omit<ConsoleMessageModeProps, "mode" | "messages" | "output" | "error" | "onMessagesChange" | "filter" | "messageRenderers"> & {
+type LifecycleArgs = Omit<
+  ConsoleMessageModeProps,
+  | "mode"
+  | "messages"
+  | "output"
+  | "error"
+  | "onMessagesChange"
+  | "filter"
+  | "messageRenderers"
+> & {
   messages: NonNullable<ConsoleMessageModeProps["messages"]>;
   terminalMessages: NonNullable<ConsoleTerminalModeProps["messages"]>;
 };
@@ -31,19 +43,39 @@ function ReadyEventsExample({
   return (
     <div>
       <div className="story-toolbar" role="group" aria-label="Story controls">
-        <button className="story-button" type="button" onClick={() => setTerminal((v) => !v)}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => setTerminal((v) => !v)}
+        >
           Switch mode
         </button>
-        <button className="story-button" type="button" onClick={() => setEnabled((v) => !v)}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => setEnabled((v) => !v)}
+        >
           Toggle addon
         </button>
-        <button className="story-button" type="button" onClick={() => updateArgs({ showHeader: args.showHeader === false })}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => updateArgs({ showHeader: args.showHeader === false })}
+        >
           Toggle presentation
         </button>
-        <button className="story-button" type="button" onClick={() => setThrowOnReady((v) => !v)}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => setThrowOnReady((v) => !v)}
+        >
           Toggle ready failure
         </button>
-        <button className="story-button" type="button" onClick={() => setThrowOnError((v) => !v)}>
+        <button
+          className="story-button"
+          type="button"
+          onClick={() => setThrowOnError((v) => !v)}
+        >
           Toggle error observer failure
         </button>
       </div>

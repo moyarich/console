@@ -4,7 +4,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 
-function LocalizedExport({ args, setLocale }: { args: ConsoleMessageModeProps; setLocale: (locale: string) => void }) {
+function LocalizedExport({
+  args,
+  setLocale,
+}: {
+  args: ConsoleMessageModeProps;
+  setLocale: (locale: string) => void;
+}) {
   const locale = args.locale ?? "es-MX";
   const addon = useMemo(
     () => createConsoleDataExportAddon({ locale }),
@@ -14,7 +20,11 @@ function LocalizedExport({ args, setLocale }: { args: ConsoleMessageModeProps; s
     <div style={{ display: "grid", gap: 12, maxWidth: 800 }}>
       <label>
         Addon language{" "}
-        <select className="story-select" value={locale} onChange={(e) => setLocale(e.target.value)}>
+        <select
+          className="story-select"
+          value={locale}
+          onChange={(e) => setLocale(e.target.value)}
+        >
           <option value="en">English</option>
           <option value="es-MX">Español</option>
           <option value="fr-CA">Français</option>
@@ -22,10 +32,7 @@ function LocalizedExport({ args, setLocale }: { args: ConsoleMessageModeProps; s
           <option value="pt-PT">Português (Portugal)</option>
         </select>
       </label>
-      <Console
-        {...args}
-        addons={[addon]}
-      />
+      <Console {...args} addons={[addon]} />
     </div>
   );
 }
@@ -33,7 +40,12 @@ const meta = {
   component: Console,
   render: function Render(args) {
     const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
-    return <LocalizedExport args={args} setLocale={(locale) => updateArgs({ locale })} />;
+    return (
+      <LocalizedExport
+        args={args}
+        setLocale={(locale) => updateArgs({ locale })}
+      />
+    );
   },
   args: {
     locale: "es-MX",

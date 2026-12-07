@@ -28,12 +28,7 @@ type Story = StoryObj<ConsoleMessageModeProps>;
 function StructuredDiagnosticsStory(args: ConsoleMessageModeProps) {
   const addons = useMemo(() => [createConsoleDiagnosticsAddon()], []);
 
-  return (
-    <Console
-      {...args}
-      addons={addons}
-    />
-  );
+  return <Console {...args} addons={addons} />;
 }
 
 export const Structured: Story = {

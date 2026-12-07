@@ -51,10 +51,7 @@ function MarkdownAddonStory(args: ConsoleMessageModeProps) {
 
   return (
     <div style={{ width: 760, maxWidth: "90vw" }}>
-      <Console
-        {...args}
-        addons={addons}
-      />
+      <Console {...args} addons={addons} />
     </div>
   );
 }
@@ -64,7 +61,8 @@ export const GitHubStepSummary: Story = {
   args: {
     messages,
     title: "Automatic Markdown",
-    subtitle: "A GitHub-style summary renders as Markdown; the following URL stays plain.",
-    style: { width: "100%", height: 420, },
+    subtitle:
+      "A GitHub-style summary renders as Markdown; the following URL stays plain.",
+    style: { width: "100%", height: 420 },
   },
 };

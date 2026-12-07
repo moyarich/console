@@ -33,13 +33,7 @@ type Story = StoryObj<ConsoleTerminalModeProps>;
 function AnsiDiagnosticsStory(args: ConsoleTerminalModeProps) {
   const addons = useMemo(() => [createConsoleDiagnosticsAddon()], []);
 
-  return (
-    <Console
-      {...args}
-      processors={processors}
-      addons={addons}
-    />
-  );
+  return <Console {...args} processors={processors} addons={addons} />;
 }
 
 export const Ansi: Story = {
@@ -48,7 +42,8 @@ export const Ansi: Story = {
     mode: "terminal",
     messages,
     title: "ANSI diagnostics",
-    subtitle: "Inspect raw, normalized, and processor-resolved output separately.",
+    subtitle:
+      "Inspect raw, normalized, and processor-resolved output separately.",
     style: { width: 760, maxWidth: "90vw", height: 280 },
   },
 };

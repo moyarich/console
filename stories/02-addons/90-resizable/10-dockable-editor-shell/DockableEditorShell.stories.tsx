@@ -141,7 +141,8 @@ function EditorShell(args: ConsoleMessageModeProps) {
   );
 
   const consolePane = minimized ? (
-    <button className="story-button"
+    <button
+      className="story-button"
       key="console"
       type="button"
       onClick={() => setMinimized(false)}
@@ -331,7 +332,8 @@ function EditorShell(args: ConsoleMessageModeProps) {
           src/App.tsx
         </strong>
 
-        <button className="story-button"
+        <button
+          className="story-button"
           type="button"
           style={{
             background: "#21262d",

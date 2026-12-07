@@ -1,7 +1,11 @@
 import { useMemo } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Console, type ConsoleMessageModeProps, type ConsoleMessageData } from "@moyarich/console";
+import {
+  Console,
+  type ConsoleMessageModeProps,
+  type ConsoleMessageData,
+} from "@moyarich/console";
 import {
   createConsoleFilteringAddon,
   createConsoleFilteringController,
@@ -24,7 +28,13 @@ const entries: ConsoleMessageData[] = [
   },
 ];
 
-function LocalizedFiltering({ args, setLocale }: { args: ConsoleMessageModeProps; setLocale: (locale: string) => void }) {
+function LocalizedFiltering({
+  args,
+  setLocale,
+}: {
+  args: ConsoleMessageModeProps;
+  setLocale: (locale: string) => void;
+}) {
   const locale = args.locale ?? "es-MX";
   const controller = useMemo(() => createConsoleFilteringController(), []);
   const addon = useMemo(
@@ -35,7 +45,8 @@ function LocalizedFiltering({ args, setLocale }: { args: ConsoleMessageModeProps
     <div style={{ display: "grid", gap: 12, width: 760, maxWidth: "95vw" }}>
       <label>
         Locale{" "}
-        <select className="story-select"
+        <select
+          className="story-select"
           value={locale}
           onChange={(event) => setLocale(event.target.value)}
         >
@@ -46,10 +57,7 @@ function LocalizedFiltering({ args, setLocale }: { args: ConsoleMessageModeProps
           <option value="pt-PT">Português (Portugal)</option>
         </select>
       </label>
-      <Console
-        {...args}
-        addons={[addon]}
-      />
+      <Console {...args} addons={[addon]} />
     </div>
   );
 }
@@ -58,7 +66,12 @@ const meta = {
   component: Console,
   render: function Render(args) {
     const [, updateArgs] = useArgs<ConsoleMessageModeProps>();
-    return <LocalizedFiltering args={args} setLocale={(locale) => updateArgs({ locale })} />;
+    return (
+      <LocalizedFiltering
+        args={args}
+        setLocale={(locale) => updateArgs({ locale })}
+      />
+    );
   },
   args: {
     locale: "es-MX",

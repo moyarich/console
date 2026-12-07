@@ -80,7 +80,8 @@ export const Default: Story = {
   args: {
     messages,
     title: "Filtered console",
-    subtitle: "Method, text, and source filters compose with the host predicate.",
-    style: { width: "100%", height: 320, },
+    subtitle:
+      "Method, text, and source filters compose with the host predicate.",
+    style: { width: "100%", height: 320 },
   },
 };

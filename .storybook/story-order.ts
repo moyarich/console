@@ -18,7 +18,9 @@ function stripOrder(name: string): string {
 }
 
 function nameKey(name: string): string {
-  return stripOrder(name).replace(/[-_\s]/g, "").toLowerCase();
+  return stripOrder(name)
+    .replace(/[-_\s]/g, "")
+    .toLowerCase();
 }
 
 function directoryLabel(segment: string): string {

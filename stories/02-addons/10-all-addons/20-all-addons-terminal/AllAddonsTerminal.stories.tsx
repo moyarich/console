@@ -39,10 +39,7 @@ function TerminalAddonsExample(args: ConsoleTerminalModeProps) {
           ))}
         </ul>
       </section>
-      <Console
-        {...args}
-        addons={addons}
-      />
+      <Console {...args} addons={addons} />
     </div>
   );
 }
