@@ -1,9 +1,6 @@
 import { useRef, useState } from "react";
-import {
-  Console,
-  type ConsoleHandle,
-  type ConsoleMessageData,
-} from "@moyarich/console";
+import { Console, type ConsoleHandle } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const TARGET_ID = "message-24";

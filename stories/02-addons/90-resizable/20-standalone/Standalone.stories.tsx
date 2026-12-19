@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ConsoleMessageModeProps } from "@moyarich/console";
 import { useMemo, useState, type CSSProperties } from "react";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import {
   createResizableConsoleAddon,
   type ConsoleResizeDirection,

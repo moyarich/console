@@ -10,6 +10,8 @@
 
 - **Breaking:** Import the method registry, data and viewport contracts, object-copy formatting, and clipboard helpers directly from `@moyarich/console-core`.
 
+- **Breaking:** Import shared message, addon, link, action-context and process-output contracts, extension tokens, capabilities and services directly from `@moyarich/console-core`. React-specific renderer and action types remain available from `@moyarich/console`.
+
 - Expose maximum panel width and height as theme custom properties.
 
 - **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.

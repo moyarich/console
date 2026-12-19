@@ -1,10 +1,7 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Console,
-  type ConsoleTerminalModeProps,
-  type ConsoleProcessOutputProcessor,
-} from "@moyarich/console";
+import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
+import type { ConsoleProcessOutputProcessor } from "@moyarich/console-core";
 import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 
 const escape = String.fromCharCode(27);

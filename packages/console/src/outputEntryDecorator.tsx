@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type {
   ConsoleOutputEntryDecorator,
   ConsoleOutputEntryDecoratorContext,
-} from "./addons";
+} from "@moyarich/console-core";
 
 /** Earlier decorators wrap later ones, with the original entry as the innermost renderer. */
 export function decorateConsoleOutputEntry(
@@ -10,7 +10,7 @@ export function decorateConsoleOutputEntry(
   context:
     | {
         readonly mode: "console";
-        readonly message: import("./types").ConsoleMessageData;
+        readonly message: import("@moyarich/console-core").ConsoleMessageData;
         readonly index: number;
         readonly id?: string;
       }

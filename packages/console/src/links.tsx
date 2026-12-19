@@ -10,7 +10,7 @@ import type {
   ConsoleLinkActionContext as CoreConsoleLinkActionContext,
   ConsoleLinkProvider as CoreConsoleLinkProvider,
   ConsoleLinkProviderContext as CoreConsoleLinkProviderContext,
-} from "./addons";
+} from "@moyarich/console-core";
 
 /** Metadata describing an interactive range inside rendered console text. */
 export type ConsoleLink = CoreConsoleLink;

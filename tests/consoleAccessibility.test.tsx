@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const messages: ConsoleMessageData[] = [
   { id: "first", method: "log", depth: 0, data: ["Build started"] },

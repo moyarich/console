@@ -1,4 +1,5 @@
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createConsoleLinksAddon } from "@moyarich/console-addon-links";
 
 const messages: ConsoleMessageData[] = [

@@ -8,6 +8,8 @@
 
 - Provide shared data controllers and clipboard/copy formatting for React and headless hosts.
 
+- Own the shared process-output contracts and extension types used by both host and addons.
+
 ## 0.2.0
 
 ### Changed

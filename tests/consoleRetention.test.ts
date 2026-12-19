@@ -4,7 +4,7 @@ import {
   retainConsoleHistory,
   clearConsoleHistory,
 } from "../packages/console/src/hooks/useConsoleMessages";
-import type { ConsoleMessageData } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 function message(id: string): ConsoleMessageData {
   return { id, method: "log", depth: 0, data: [id] };

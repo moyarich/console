@@ -1,9 +1,6 @@
 import { useState } from "react";
-import {
-  Console,
-  type ConsoleContextMenuAction,
-  type ConsoleMessageData,
-} from "@moyarich/console";
+import { Console, type ConsoleContextMenuAction } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const messages: ConsoleMessageData[] = [

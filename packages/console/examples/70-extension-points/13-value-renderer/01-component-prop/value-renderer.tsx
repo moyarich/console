@@ -1,8 +1,5 @@
-import {
-  Console,
-  type ConsoleMessageData,
-  type ConsoleValueRenderer,
-} from "@moyarich/console";
+import { Console, type ConsoleValueRenderer } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 import { isMetric } from "./metric";
 

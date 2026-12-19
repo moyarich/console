@@ -34,11 +34,32 @@ import {
   type ConsoleStructuredOutputParser,
 } from "./ConsoleStdout";
 import { resolveConsoleProcessOutput } from "../processOutput";
-import type {
-  ConsoleMessageData,
-  ConsoleMode as ConsoleModeType,
-  RunOutput,
-} from "../types";
+import {
+  consoleExtensionPoints,
+  createConsoleDataController,
+  writeClipboardText,
+  type ConsoleAddon,
+  type ConsoleDataController,
+  type ConsoleDataSnapshot,
+  type ConsoleEmptyStateRenderer,
+  type ConsoleEmptyStateRendererContext,
+  type ConsoleExtensionRegistry,
+  type ConsoleFrameDecorator,
+  type ConsoleKeyboardShortcut,
+  type ConsoleKeyboardShortcutContext,
+  type ConsoleMessageData,
+  type ConsoleMessageDecoration,
+  type ConsoleMessageDecorationPlacement,
+  type ConsoleMessageFilter as CoreConsoleMessageFilter,
+  type ConsoleMessageFilterContext,
+  type ConsoleMode as ConsoleModeType,
+  type ConsoleOutputEntryDecorator,
+  type ConsolePanelElement,
+  type ConsolePanelElementContext,
+  type ConsolePanelElementPlacement,
+  type ConsoleScrollOptions,
+  type RunOutput,
+} from "@moyarich/console-core";
 import {
   dispatchOutputRenderer,
   type ConsoleMessageRenderer,
@@ -55,32 +76,9 @@ import {
 import { ConsoleVirtualList } from "./ConsoleVirtualList";
 import type { ConsoleLinkProvider } from "../links";
 import type { ConsoleValueDisplay } from "../utils/console/valueDisplay";
-import {
-  consoleExtensionPoints,
-  type ConsoleAddon,
-  type ConsoleEmptyStateRenderer,
-  type ConsoleEmptyStateRendererContext,
-  type ConsoleExtensionRegistry,
-  type ConsoleFrameDecorator,
-  type ConsoleOutputEntryDecorator,
-  type ConsoleKeyboardShortcut,
-  type ConsoleKeyboardShortcutContext,
-  type ConsoleMessageDecoration,
-  type ConsoleMessageDecorationPlacement,
-  type ConsoleMessageFilter as CoreConsoleMessageFilter,
-  type ConsoleMessageFilterContext,
-  type ConsolePanelElement,
-  type ConsolePanelElementContext,
-  type ConsolePanelElementPlacement,
-} from "../addons";
+
 import { useConsoleAddons } from "../hooks/useConsoleAddons";
-import {
-  createConsoleDataController,
-  writeClipboardText,
-  type ConsoleDataController,
-  type ConsoleDataSnapshot,
-  type ConsoleScrollOptions,
-} from "@moyarich/console-core";
+
 import {
   createConsoleViewportController,
   type ConsoleViewportController,

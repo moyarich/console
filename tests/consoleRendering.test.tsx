@@ -6,10 +6,12 @@ import {
   ConsoleLinkedText,
   ConsoleStdout,
   type ConsoleHandle,
-  type ConsoleLinkProvider,
-  type ConsoleMessageData,
-  type ConsoleProcessOutputProcessor,
 } from "@moyarich/console";
+import type {
+  ConsoleLinkProvider,
+  ConsoleMessageData,
+  ConsoleProcessOutputProcessor,
+} from "@moyarich/console-core";
 import { webLinkProvider } from "@moyarich/console-addon-links";
 
 function renderConsole(messages: ConsoleMessageData[], error = "") {

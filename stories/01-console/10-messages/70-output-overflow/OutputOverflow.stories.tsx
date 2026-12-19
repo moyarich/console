@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Console,
-  type ConsoleMessageData,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const longLine = `Build output: ${"packages/console/src/components/Console.tsx ".repeat(12)}`;
 const messages: ConsoleMessageData[] = [

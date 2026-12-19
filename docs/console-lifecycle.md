@@ -46,4 +46,4 @@ return databaseReady ? (
 );
 ```
 
-See `stories/console/lifecycle/` and `tests/storybook/*lifecycle.spec.ts` for runnable contracts. TypeScript types for `ConsoleHandle`, `ConsoleMode` and `ConsoleProps` are exported by `@moyarich/console`; `ConsoleDataSnapshot` is exported by `@moyarich/console-core`.
+See `stories/console/lifecycle/` and `tests/storybook/*lifecycle.spec.ts` for runnable contracts. TypeScript types for `ConsoleHandle` and `ConsoleProps` are exported by `@moyarich/console`; `ConsoleMode` and `ConsoleDataSnapshot` are exported by `@moyarich/console-core`.

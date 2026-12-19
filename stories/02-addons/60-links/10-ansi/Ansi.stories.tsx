@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import {
-  Console,
-  type ConsoleLinkProvider,
-  type ConsoleMessageData,
-  type ConsoleMessageModeProps,
-  type ConsoleMode,
-  type ConsoleStdoutEntry,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type {
+  ConsoleLinkProvider,
+  ConsoleMessageData,
+  ConsoleMode,
+  ConsoleStdoutEntry,
+} from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const structuredMessages: ConsoleMessageData[] = [

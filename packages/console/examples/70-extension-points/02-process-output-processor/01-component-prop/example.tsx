@@ -1,9 +1,9 @@
 import { useState } from "react";
-import {
-  Console,
-  type ConsoleProcessOutputProcessor,
-  type ConsoleStdoutEntry,
-} from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type {
+  ConsoleProcessOutputProcessor,
+  ConsoleStdoutEntry,
+} from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const ESC = "\u001b[";

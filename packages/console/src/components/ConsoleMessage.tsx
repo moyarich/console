@@ -21,7 +21,7 @@ import {
   type ConsoleMessageRenderer,
   type ConsoleValueRenderer,
 } from "../renderers";
-import type { ConsoleMessageData } from "../types";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import type { ConsoleLinkProvider } from "../links";
 import type { ConsoleValueDisplay } from "../utils/console/valueDisplay";
 

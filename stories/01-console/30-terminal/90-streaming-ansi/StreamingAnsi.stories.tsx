@@ -1,8 +1,5 @@
-import {
-  Console,
-  type ConsoleTerminalModeProps,
-  type ConsoleStdoutEntry,
-} from "@moyarich/console";
+import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
+import type { ConsoleStdoutEntry } from "@moyarich/console-core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, useState } from "react";
 

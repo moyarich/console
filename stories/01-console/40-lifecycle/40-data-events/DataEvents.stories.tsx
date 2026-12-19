@@ -5,9 +5,11 @@ import {
   Console,
   type ConsoleMessageModeProps,
   type ConsoleTerminalModeProps,
-  type ConsoleMessageData,
-  type ConsoleStdoutEntry,
 } from "@moyarich/console";
+import type {
+  ConsoleMessageData,
+  ConsoleStdoutEntry,
+} from "@moyarich/console-core";
 
 const initialMessages: ConsoleMessageData[] = [
   { id: "initial", method: "info", depth: 0, data: ["Initial data"] },

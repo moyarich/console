@@ -1,10 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import {
-  Console,
-  stringifyConsoleValue,
-  type ConsoleMessageData,
-} from "@moyarich/console";
+import { Console, stringifyConsoleValue } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const message = (
   method: ConsoleMessageData["method"],

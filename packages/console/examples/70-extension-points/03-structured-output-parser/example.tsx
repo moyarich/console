@@ -1,9 +1,9 @@
 import { useMemo } from "react";
+import { Console } from "@moyarich/console";
 import {
-  Console,
   consoleExtensionPoints,
   type ConsoleAddon,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 function createStructuredOutputParserAddon(): ConsoleAddon {

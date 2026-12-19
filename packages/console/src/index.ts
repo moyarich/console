@@ -3,39 +3,10 @@ import "./styles.css";
 /**
  * Public entry point for @moyarich/console.
  *
- * Exports React renderers, hooks, structured/ANSI message types, and extension
- * points. Runtime capture, event primitives, and transports belong to console-core.
+ * Exports React renderers, hooks, and host-specific types and utilities.
+ * Shared contracts and runtime APIs belong to console-core.
  */
 
-export {
-  consoleCapabilities,
-  consoleExtensionPoints,
-  consoleServices,
-} from "./addons";
-export type {
-  ConsoleAddon,
-  ConsoleAddonManager,
-  ConsoleCapability,
-  ConsoleExtensionPoint,
-  ConsoleOutputEntryDecorator,
-  ConsoleOutputEntryDecoratorContext,
-  ConsoleFrameDecorator,
-  ConsoleFrameDecoratorContext,
-  ConsoleEmptyStateRenderer,
-  ConsoleEmptyStateRendererContext,
-  ConsoleKeyboardShortcut,
-  ConsoleKeyboardShortcutContext,
-  ConsoleMessageTextProvider,
-  ConsoleMessageTextProviderContext,
-  ConsoleMessageDecoration,
-  ConsoleMessageDecorationContext,
-  ConsoleMessageDecorationPlacement,
-  ConsoleMessageFilterContext,
-  ConsolePanelElement,
-  ConsolePanelElementContext,
-  ConsolePanelElementPlacement,
-  ConsoleServiceToken,
-} from "./addons";
 export { Console } from "./components/Console";
 export {
   createConsoleFormatters,
@@ -53,24 +24,15 @@ export type { ConsoleMessages, ConsoleTranslations } from "./localization";
 export type {
   ConsoleTerminalModeProps,
   ConsoleHandle,
-  ConsoleMessageFilter,
   ConsoleMessageModeProps,
-  ConsoleMode,
   ConsoleProps,
 } from "./components/Console";
 export { ConsoleMessage } from "./components/ConsoleMessage";
 export type {
   ConsoleAction,
-  ConsoleActionContextBase,
-  ConsoleActionPredicate,
-  ConsoleActionVariant,
   ConsoleContextMenuAction,
-  ConsoleContextMenuActionContext,
   ConsoleMessageAction,
-  ConsoleMessageActionContext,
   ConsolePanelAction,
-  ConsoleObjectActionContext,
-  ConsoleSurfaceActionContext,
 } from "./actions";
 export {
   ConsoleStdout,
@@ -78,13 +40,7 @@ export {
 } from "./components/ConsoleStdout";
 export { Terminal } from "./components/Terminal";
 export type { TerminalOutputEntry, TerminalProps } from "./components/Terminal";
-export type {
-  ConsoleOutputStream,
-  ConsoleStdoutEntry,
-  ConsoleStdoutProps,
-  ConsoleStructuredOutputParser,
-  ConsoleStructuredOutputParserContext,
-} from "./components/ConsoleStdout";
+export type { ConsoleStdoutProps } from "./components/ConsoleStdout";
 export {
   processConsoleOutputEntry,
   resolveConsoleProcessControls,
@@ -92,32 +48,15 @@ export {
   resolveConsoleProcessOutputEntries,
 } from "./processOutput";
 export type {
-  ConsoleProcessOutput,
-  ConsoleProcessControlEvent,
-  ConsoleProcessControlOutput,
-  ConsoleProcessControlParser,
-  ConsoleProcessControlParserContext,
-  ConsoleProcessControlParserResult,
-  ConsoleProcessOutputMetadata,
-  ConsoleProcessOutputProcessor,
-  ConsoleProcessOutputProcessorContext,
-  ConsoleProcessOutputProcessorResult,
   ConsoleResolvedProcessControls,
   ConsoleResolvedProcessOutput,
-  ConsoleResolvedProcessOutputEntry,
 } from "./processOutput";
 export {
   ConsoleLinkedText,
   isSafeConsoleLinkTarget,
   resolveConsoleLinks,
 } from "./links";
-export type {
-  ConsoleLink,
-  ConsoleLinkActionContext,
-  ConsoleLinkProvider,
-  ConsoleLinkProviderContext,
-  ConsoleLinkedTextProps,
-} from "./links";
+export type { ConsoleLinkedTextProps } from "./links";
 export { ConsoleValue } from "./components/ConsoleValue";
 export { ConsoleTable } from "./components/ConsoleTable";
 export { getConsoleValueType } from "./renderers";
@@ -132,14 +71,6 @@ export type {
 export { normalizeConsoleTableData } from "./utils/console/table/normalizeConsoleTableData";
 export { useConsoleMessages } from "./hooks/useConsoleMessages";
 export type { UseConsoleMessagesOptions } from "./hooks/useConsoleMessages";
-export type {
-  ConsoleMethod,
-  ConsoleMessageData,
-  RunOutput,
-  DirOptions,
-  ConsoleEvent,
-  ConsoleTransportEnvelope,
-} from "./types";
 
 export type { ConsoleValueDisplay } from "./utils/console/valueDisplay";
 export { stringifyConsoleValue } from "./utils/console/valueDisplay";

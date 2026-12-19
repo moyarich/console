@@ -6,8 +6,8 @@ import {
   type ConsoleMessageModeProps,
   type ConsoleTerminalModeProps,
   type ConsoleHandle,
-  type ConsoleMode,
 } from "@moyarich/console";
+import type { ConsoleMode } from "@moyarich/console-core";
 
 const messages = [
   {

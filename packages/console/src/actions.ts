@@ -11,7 +11,7 @@ import type {
   ConsoleObjectActionContext,
   ConsolePanelAction as CoreConsolePanelAction,
   ConsoleSurfaceActionContext,
-} from "./addons";
+} from "@moyarich/console-core";
 
 export type {
   ConsoleActionContextBase,

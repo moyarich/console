@@ -1,6 +1,7 @@
 import "@moyarich/console/styles.css";
 import { useMemo } from "react";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createConsoleNavigationAddon } from "@moyarich/console-addon-navigation";
 
 const messages: ConsoleMessageData[] = [

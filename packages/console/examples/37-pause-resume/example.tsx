@@ -1,9 +1,6 @@
 import { useMemo, useState } from "react";
-import {
-  Console,
-  useConsoleOutputPause,
-  type ConsoleMessageData,
-} from "@moyarich/console";
+import { Console, useConsoleOutputPause } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const allMessages: ConsoleMessageData[] = Array.from(
   { length: 80 },

@@ -1,11 +1,8 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
-import {
-  Console,
-  type ConsoleMessageData,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createConsoleAnimationAddon } from "@moyarich/console-addon-animation";
 import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations";
 import { createConsoleFeedAddon } from "@moyarich/console-addon-console-feed";

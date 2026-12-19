@@ -6,7 +6,7 @@ import type {
   ConsoleOutputRendererContext as CoreConsoleOutputRendererContext,
   ConsoleValueRenderer as CoreConsoleValueRenderer,
   ConsoleValueRendererContext as CoreConsoleValueRendererContext,
-} from "./addons";
+} from "@moyarich/console-core";
 
 /** Context provided to a renderer that can replace the console output surface. */
 export type ConsoleOutputRendererContext =

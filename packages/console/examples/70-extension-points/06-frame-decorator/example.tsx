@@ -1,10 +1,10 @@
 import { useMemo, type ReactNode } from "react";
+import { Console } from "@moyarich/console";
 import {
-  Console,
   consoleExtensionPoints,
   type ConsoleAddon,
   type ConsoleMessageData,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const messages: ConsoleMessageData[] = [

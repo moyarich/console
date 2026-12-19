@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { Console, type ConsoleStdoutEntry } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleStdoutEntry } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const PYODIDE_VERSION = "314.0.7";
