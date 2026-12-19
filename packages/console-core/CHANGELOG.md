@@ -2,6 +2,8 @@
 
 ## 0.2.1
 
+- Own the console method registry, event emitter, runtime capture and proxy, and versioned transport adapters independently of React.
+
 - Provide a single shared serialization and deserialization implementation for values, messages and events.
 
 ## 0.2.0

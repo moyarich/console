@@ -1326,3 +1326,6 @@ export * from "./createConsoleEventEmitter";
 export * from "./createConsoleEventHandler";
 export * from "./postMessage";
 export * from "./websocket";
+
+export * from "./captureConsole";
+export * from "./createConsoleProxy";
