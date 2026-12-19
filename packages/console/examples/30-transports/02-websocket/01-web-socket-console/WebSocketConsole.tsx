@@ -1,10 +1,10 @@
+import { serializeConsoleEvent } from "@moyarich/console-core";
 import { useEffect, useRef, useState } from "react";
 import {
   Console,
   CONSOLE_TRANSPORT_TYPE,
   CONSOLE_TRANSPORT_VERSION,
   listenForConsoleWebSocket,
-  serializeConsoleEvent,
   useConsoleMessages,
   type ConsoleEvent,
 } from "@moyarich/console";

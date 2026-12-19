@@ -4,7 +4,7 @@ import "./styles.css";
  * Public entry point for @moyarich/console.
  *
  * Exports the React renderers, structured/ANSI message types, capture and
- * transport utilities, serialization helpers, event primitives, and extension
+ * transport utilities, event primitives, and extension
  * points used by embedded developer tools and browser runtimes.
  */
 
@@ -172,15 +172,6 @@ export type {
 export type { CaptureConsoleOptions } from "./utils/console/runtime/captureConsole";
 export { useConsoleMessages } from "./hooks/useConsoleMessages";
 export type { UseConsoleMessagesOptions } from "./hooks/useConsoleMessages";
-export {
-  serializeConsoleValue,
-  deserializeConsoleValue,
-  serializeConsoleMessage,
-  deserializeConsoleMessage,
-  serializeConsoleEvent,
-  deserializeConsoleEvent,
-} from "./utils/transport/serialization";
-export type { SerializeConsoleValueOptions } from "./utils/transport/serialization";
 export {
   CONSOLE_TRANSPORT_TYPE,
   CONSOLE_TRANSPORT_VERSION,

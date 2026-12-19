@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
+
 - Expose maximum panel width and height as theme custom properties.
 
 - **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.
