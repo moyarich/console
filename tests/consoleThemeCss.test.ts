@@ -86,7 +86,7 @@ describe("console theme CSS", () => {
   });
 
   it("keeps public console custom properties as inputs", () => {
-    const publicAssignments = styles.match(/^\s*--console-[\w-]+\s*:/gm);
+    const publicAssignments = styles.match(/^\s*--mf-console-[\w-]+\s*:/gm);
 
     expect(publicAssignments).toBeNull();
   });

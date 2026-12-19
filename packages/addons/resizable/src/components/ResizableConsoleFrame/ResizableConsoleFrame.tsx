@@ -413,13 +413,13 @@ export function ResizableConsoleFrame({
       data-console-mode={mode}
       style={
         {
-          "--_console-resizable-width": toCssSize(width),
-          "--_console-resizable-height": toCssSize(height),
-          "--_console-resizable-min-width": `${minWidth}px`,
-          "--_console-resizable-min-height": `${minHeight}px`,
-          "--_console-resizable-max-width":
+          "--_mf-console-resizable-width": toCssSize(width),
+          "--_mf-console-resizable-height": toCssSize(height),
+          "--_mf-console-resizable-min-width": `${minWidth}px`,
+          "--_mf-console-resizable-min-height": `${minHeight}px`,
+          "--_mf-console-resizable-max-width":
             maxWidth === undefined ? "100%" : `${maxWidth}px`,
-          "--_console-resizable-max-height":
+          "--_mf-console-resizable-max-height":
             maxHeight === undefined ? "100%" : `${maxHeight}px`,
           ...style,
         } as CSSProperties

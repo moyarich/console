@@ -1,25 +1,25 @@
 /* Search match colors can be themed independently from the Console panel. */
 .console-search-highlight {
-  --_console-search-highlight-background-color: var(
-    --console-search-highlight-background-color,
+  --_mf-console-search-highlight-background-color: var(
+    --mf-console-search-highlight-background-color,
     light-dark(#ffdf70, #745b16)
   );
-  --_console-search-highlight-color: var(
-    --console-search-highlight-color,
+  --_mf-console-search-highlight-color: var(
+    --mf-console-search-highlight-color,
     light-dark(#231c00, #fff7d6)
   );
-  --_console-search-highlight-active-color: var(
-    --console-search-highlight-active-color,
-    var(--console-header-icon-color, currentColor)
+  --_mf-console-search-highlight-active-color: var(
+    --mf-console-search-highlight-active-color,
+    var(--mf-console-header-icon-color, currentColor)
   );
 
-  background: var(--_console-search-highlight-background-color);
-  color: var(--_console-search-highlight-color);
+  background: var(--_mf-console-search-highlight-background-color);
+  color: var(--_mf-console-search-highlight-color);
   border-radius: 2px;
   padding: 0 0.2em;
 }
 
 .console-search-highlight[data-active] {
-  outline: 2px solid var(--_console-search-highlight-active-color);
+  outline: 2px solid var(--_mf-console-search-highlight-active-color);
   outline-offset: 1px;
 }

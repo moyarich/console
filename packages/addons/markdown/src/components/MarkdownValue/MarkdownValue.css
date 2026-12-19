@@ -7,7 +7,7 @@
   line-height: 1.55;
   overflow-wrap: break-word;
   font-family: var(
-    --console-font-family,
+    --mf-console-font-family,
     ui-monospace,
     SFMono-Regular,
     Consolas,
@@ -70,7 +70,7 @@
 .console-markdown-value input[type="checkbox"] {
   margin: 0 0.45em 0 -1.35em;
   vertical-align: middle;
-  accent-color: var(--console-accent-color, currentColor);
+  accent-color: var(--mf-console-accent-color, currentColor);
 }
 .console-markdown-value blockquote {
   margin-inline-start: 0;
@@ -87,7 +87,7 @@
 .console-markdown-value code,
 .console-markdown-value pre {
   font-family: var(
-    --console-font-family,
+    --mf-console-font-family,
     ui-monospace,
     SFMono-Regular,
     Consolas,
@@ -155,7 +155,7 @@
   background: color-mix(in srgb, currentColor 3%, transparent);
 }
 .console-markdown-value a {
-  color: var(--console-link-color, inherit);
+  color: var(--mf-console-link-color, inherit);
   text-decoration: underline;
   text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
