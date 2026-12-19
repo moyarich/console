@@ -1,3 +1,4 @@
+import { createConsoleAddonManager, createConsoleCapability, createConsoleExtensionPoint, createConsoleServiceToken } from "@moyarich/console-core";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -5,10 +6,6 @@ import {
   consoleCapabilities,
   consoleExtensionPoints,
   consoleServices,
-  createConsoleAddonManager,
-  createConsoleCapability,
-  createConsoleExtensionPoint,
-  createConsoleServiceToken,
   type ConsoleAddon,
   type ConsoleViewportService,
 } from "@moyarich/console";

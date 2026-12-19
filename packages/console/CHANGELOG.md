@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- **Breaking:** Import addon manager and registry factories, and the addon API version, directly from `@moyarich/console-core`.
+
 - **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
 
 - Expose maximum panel width and height as theme custom properties.

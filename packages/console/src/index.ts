@@ -9,18 +9,9 @@ import "./styles.css";
  */
 
 export {
-  CONSOLE_ADDON_API_VERSION,
   consoleCapabilities,
   consoleExtensionPoints,
   consoleServices,
-  createConsoleAddonManager,
-  createConsoleCapability,
-  createConsoleCapabilityRegistry,
-  createConsoleDisposableScope,
-  createConsoleExtensionPoint,
-  createConsoleExtensionRegistry,
-  createConsoleServiceRegistry,
-  createConsoleServiceToken,
 } from "./addons";
 export type {
   ConsoleAddon,
