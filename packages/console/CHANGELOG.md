@@ -6,6 +6,8 @@
 
 - **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
 
+- **Breaking:** Import runtime capture, console proxies, event emitters, transport adapters, and their options directly from `@moyarich/console-core`. The React package and its utility barrel no longer re-export these APIs.
+
 - Expose maximum panel width and height as theme custom properties.
 
 - **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.

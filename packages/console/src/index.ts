@@ -3,9 +3,8 @@ import "./styles.css";
 /**
  * Public entry point for @moyarich/console.
  *
- * Exports the React renderers, structured/ANSI message types, capture and
- * transport utilities, event primitives, and extension
- * points used by embedded developer tools and browser runtimes.
+ * Exports React renderers, hooks, structured/ANSI message types, and extension
+ * points. Runtime capture, event primitives, and transports belong to console-core.
  */
 
 export {
@@ -142,30 +141,8 @@ export { CONSOLE_METHODS } from "./consoleMethods";
 export { normalizeConsoleTableData } from "./utils/console/table/normalizeConsoleTableData";
 export { formatConsoleObjectForCopy } from "./utils/console/formatConsoleObjectForCopy";
 export { writeClipboardText } from "./utils/browser/clipboard";
-export { createConsoleProxy } from "./utils/console/runtime/createConsoleProxy";
-export type { CreateConsoleProxyOptions } from "./utils/console/runtime/createConsoleProxy";
-export { captureConsole } from "./utils/console/runtime/captureConsole";
-export { createConsoleEventEmitter } from "./utils/events/createConsoleEventEmitter";
-export type {
-  ConsoleEventEmitter,
-  ConsoleEventName,
-} from "./utils/events/createConsoleEventEmitter";
-export type { CaptureConsoleOptions } from "./utils/console/runtime/captureConsole";
 export { useConsoleMessages } from "./hooks/useConsoleMessages";
 export type { UseConsoleMessagesOptions } from "./hooks/useConsoleMessages";
-export {
-  CONSOLE_TRANSPORT_TYPE,
-  CONSOLE_TRANSPORT_VERSION,
-  DEFAULT_CONSOLE_CHANNEL,
-  isConsoleEnvelope,
-} from "./utils/transport/envelope";
-export { listenForConsolePostMessages } from "./utils/transport/postMessage";
-export type { ListenForConsolePostMessagesOptions } from "./utils/transport/postMessage";
-export { listenForConsoleWebSocket } from "./utils/transport/websocket";
-export type {
-  ConsoleWebSocketLike,
-  ListenForConsoleWebSocketOptions,
-} from "./utils/transport/websocket";
 export type {
   ConsoleMethod,
   ConsoleMessageData,

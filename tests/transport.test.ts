@@ -1,14 +1,16 @@
-import { deserializeConsoleValue, serializeConsoleEvent, serializeConsoleValue } from "@moyarich/console-core";
 import { describe, expect, it } from "vitest";
 import {
   CONSOLE_TRANSPORT_TYPE,
   CONSOLE_TRANSPORT_VERSION,
   createConsoleEventEmitter,
+  deserializeConsoleValue,
   isConsoleEnvelope,
   listenForConsoleWebSocket,
+  serializeConsoleEvent,
+  serializeConsoleValue,
   type ConsoleEvent,
   type ConsoleWebSocketLike,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 describe("console transport", () => {
   const event: ConsoleEvent = {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createConsoleEventEmitter } from "../packages/console/src/utils/events/createConsoleEventEmitter";
+import { createConsoleEventEmitter } from "@moyarich/console-core";
 
 describe("Console EventEmitter3 events", () => {
   it("follows Node-style chaining, emission, and listener removal", () => {
