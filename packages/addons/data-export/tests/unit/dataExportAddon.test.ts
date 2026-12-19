@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { resolveConsoleProcessOutputEntries } from "@moyarich/console";
 import {
   consoleExtensionPoints,
   consoleServices,
   createConsoleAddonManager,
-  resolveConsoleProcessOutputEntries,
   type ConsoleDataService,
   type ConsoleDataSnapshot,
   type ConsoleMessageData,
   type ConsoleProcessOutputProcessor,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   CONSOLE_DATA_EXPORT_ADDON_ID,
   CONSOLE_DATA_EXPORT_TYPE,
