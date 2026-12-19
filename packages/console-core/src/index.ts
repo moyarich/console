@@ -1321,3 +1321,8 @@ export async function writeClipboardText(value: string): Promise<void> {
   document.execCommand("copy");
   textarea.remove();
 }
+
+export * from "./createConsoleEventEmitter";
+export * from "./createConsoleEventHandler";
+export * from "./postMessage";
+export * from "./websocket";
