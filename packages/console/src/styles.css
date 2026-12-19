@@ -67,6 +67,8 @@
   --_mf-console-panel-height: var(--mf-console-panel-height, auto);
   --_mf-console-panel-min-width: var(--mf-console-panel-min-width, 0);
   --_mf-console-panel-min-height: var(--mf-console-panel-min-height, 0);
+  --_mf-console-panel-max-width: var(--mf-console-panel-max-width, 100%);
+  --_mf-console-panel-max-height: var(--mf-console-panel-max-height, none);
 
   /* Header */
   --_mf-console-panel-header-color: var(
@@ -500,7 +502,8 @@
   height: var(--_mf-console-panel-height);
   min-width: var(--_mf-console-panel-min-width);
   min-height: var(--_mf-console-panel-min-height);
-  max-width: 100%;
+  max-width: var(--_mf-console-panel-max-width);
+  max-height: var(--_mf-console-panel-max-height);
   flex-direction: column;
   overflow: hidden;
   border: var(--_mf-console-panel-border);

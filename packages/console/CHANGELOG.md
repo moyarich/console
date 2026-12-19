@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Expose maximum panel width and height as theme custom properties.
+
 - **Breaking:** Rename public CSS custom properties to `--mf-console-*` and private properties to `--_mf-console-*`. No legacy aliases are provided.
 - Remove default minimum output heights for docked editor layouts and support React 18 refs through `forwardRef`.
 
