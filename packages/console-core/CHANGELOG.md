@@ -6,6 +6,8 @@
 
 - Provide a single shared serialization and deserialization implementation for values, messages and events.
 
+- Provide shared data controllers and clipboard/copy formatting for React and headless hosts.
+
 ## 0.2.0
 
 ### Changed

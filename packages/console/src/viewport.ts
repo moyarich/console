@@ -1,5 +1,7 @@
-import type { ConsoleScrollOptions, ConsoleViewportService } from "@moyarich/console-core";
-export type { ConsoleScrollOptions, ConsoleViewportService } from "@moyarich/console-core";
+import type {
+  ConsoleScrollOptions,
+  ConsoleViewportService,
+} from "@moyarich/console-core";
 
 export interface ConsoleViewportController extends ConsoleViewportService {
   updateFromScroll(): void;

@@ -52,7 +52,6 @@ import {
   type ConsolePanelAction,
   type ConsoleSurfaceActionContext,
 } from "../actions";
-import { writeClipboardText } from "../utils/browser/clipboard";
 import { ConsoleVirtualList } from "./ConsoleVirtualList";
 import type { ConsoleLinkProvider } from "../links";
 import type { ConsoleValueDisplay } from "../utils/console/valueDisplay";
@@ -77,12 +76,13 @@ import {
 import { useConsoleAddons } from "../hooks/useConsoleAddons";
 import {
   createConsoleDataController,
+  writeClipboardText,
   type ConsoleDataController,
   type ConsoleDataSnapshot,
-} from "../data";
+  type ConsoleScrollOptions,
+} from "@moyarich/console-core";
 import {
   createConsoleViewportController,
-  type ConsoleScrollOptions,
   type ConsoleViewportController,
 } from "../viewport";
 

@@ -8,6 +8,8 @@
 
 - **Breaking:** Import runtime capture, console proxies, event emitters, transport adapters, and their options directly from `@moyarich/console-core`. The React package and its utility barrel no longer re-export these APIs.
 
+- **Breaking:** Import the method registry, data and viewport contracts, object-copy formatting, and clipboard helpers directly from `@moyarich/console-core`.
+
 - Expose maximum panel width and height as theme custom properties.
 
 - **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.

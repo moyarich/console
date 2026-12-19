@@ -1,12 +1,12 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { Console } from "@moyarich/console";
 import {
-  Console,
   consoleExtensionPoints,
   consoleServices,
   type ConsoleAddon,
   type ConsoleDataService,
   type ConsoleProcessControlParser,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 function ProcessState({ data }: { data: ConsoleDataService }) {

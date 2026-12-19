@@ -14,6 +14,11 @@ describe("Console package boundary", () => {
     "isConsoleEnvelope",
     "listenForConsolePostMessages",
     "listenForConsoleWebSocket",
+    "CONSOLE_METHODS",
+    "createConsoleDataController",
+    "formatConsoleObjectForCopy",
+    "normalizeConsoleValue",
+    "writeClipboardText",
   ])("exports %s only from Core", (name) => {
     expect(ConsoleCore).toHaveProperty(name);
     expect(ReactConsole).not.toHaveProperty(name);
