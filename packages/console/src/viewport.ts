@@ -1,19 +1,5 @@
-/** Options used when scrolling a logical console message into view. */
-export interface ConsoleScrollOptions {
-  behavior?: ScrollBehavior;
-  block?: ScrollLogicalPosition;
-  inline?: ScrollLogicalPosition;
-}
-
-/** Stable imperative navigation surface shared by hosts and addons. */
-export interface ConsoleViewportService {
-  scrollToTop(): void;
-  scrollToBottom(): void;
-  scrollToMessage(id: string, options?: ConsoleScrollOptions): boolean;
-  isAtBottom(): boolean;
-  isAtTop(): boolean;
-  focus(): void;
-}
+import type { ConsoleScrollOptions, ConsoleViewportService } from "@moyarich/console-core";
+export type { ConsoleScrollOptions, ConsoleViewportService } from "@moyarich/console-core";
 
 export interface ConsoleViewportController extends ConsoleViewportService {
   updateFromScroll(): void;
