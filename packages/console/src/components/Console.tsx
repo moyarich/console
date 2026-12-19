@@ -171,7 +171,7 @@ interface ConsoleSharedProps {
   contextMenuActions?: readonly ConsoleContextMenuAction[];
   /** Header title. @default Console */
   title?: string;
-  /** Optional header subtitle. Mode-specific defaults are used when omitted. */
+  /** Optional header subtitle. Omitted by default. */
   subtitle?: string;
   /** Message shown when the selected mode has no visible output. */
   emptyMessage?: string;
@@ -1000,11 +1000,7 @@ function ConsoleMessageMode({
     <ConsoleFrame
       {...frameProps}
       mode="console"
-      subtitle={
-        subtitle ??
-        resolveConsoleMessages(frameProps.locale, frameProps.translations)
-          .consoleSubtitle
-      }
+      subtitle={subtitle}
       emptyMessage={
         emptyMessage ??
         resolveConsoleMessages(frameProps.locale, frameProps.translations)
@@ -1146,11 +1142,7 @@ function ConsoleTerminalMode({
     <ConsoleFrame
       {...frameProps}
       mode="terminal"
-      subtitle={
-        subtitle ??
-        resolveConsoleMessages(frameProps.locale, frameProps.translations)
-          .terminalSubtitle
-      }
+      subtitle={subtitle}
       emptyMessage={
         emptyMessage ??
         resolveConsoleMessages(frameProps.locale, frameProps.translations)

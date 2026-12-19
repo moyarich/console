@@ -6,7 +6,7 @@ import {
   type ConsoleAddon,
   type ConsoleOutputRenderer,
 } from "@moyarich/console-core";
-import type { ConsoleMessageData } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { ConsoleFeed } from "./ConsoleFeed";
 import "./ConsoleFeed.css";
 
