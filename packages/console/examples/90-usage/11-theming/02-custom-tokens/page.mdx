@@ -1,13 +1,13 @@
 ---
 label: "Custom theme tokens"
-description: "Override individual `--console-*` variables when the console needs to match an existing design system. Border tokens accept complete border shorthands; color-only values end in `-color`."
+description: "Override individual `--mf-console-*` variables when the console needs to match an existing design system. Border tokens accept complete border shorthands; color-only values end in `-color`."
 ---
 
 import customTokensSource from "./custom-tokens.tsx?raw";
 
 ## Individual theme tokens
 
-Override individual `--console-*` variables when the console needs to match an existing design system. Border tokens accept complete border shorthands; color-only values end in `-color`.
+Override individual `--mf-console-*` variables when the console needs to match an existing design system. Border tokens accept complete border shorthands; color-only values end in `-color`.
 
 <RunnableExample
   source={customTokensSource}
@@ -21,30 +21,30 @@ See the [API reference](#/package-console/usage/theming) for the contract and op
 
 ```css
 .my-console-theme {
-  --console-panel-color-scheme: light;
-  --console-color-scheme: light;
-  --console-context-menu-color-scheme: light;
+  --mf-console-panel-color-scheme: light;
+  --mf-console-color-scheme: light;
+  --mf-console-context-menu-color-scheme: light;
 
-  --console-panel-background-color: #ffffff;
-  --console-panel-color: #172033;
-  --console-panel-border: 1px solid #d8dee8;
-  --console-panel-header-border-bottom: 1px solid #e2e8f0;
+  --mf-console-panel-background-color: #ffffff;
+  --mf-console-panel-color: #172033;
+  --mf-console-panel-border: 1px solid #d8dee8;
+  --mf-console-panel-header-border-bottom: 1px solid #e2e8f0;
 
-  --console-background-color: #f8fafc;
-  --console-color: #172033;
-  --console-entry-border-bottom: 1px solid #e2e8f0;
-  --console-muted-color: #667085;
-  --console-subtle-color: #98a2b3;
+  --mf-console-background-color: #f8fafc;
+  --mf-console-color: #172033;
+  --mf-console-entry-border-bottom: 1px solid #e2e8f0;
+  --mf-console-muted-color: #667085;
+  --mf-console-subtle-color: #98a2b3;
 
-  --console-string-color: #b42318;
-  --console-number-color: #175cd3;
-  --console-null-color: #7a5af8;
-  --console-symbol-color: #027a48;
+  --mf-console-string-color: #b42318;
+  --mf-console-number-color: #175cd3;
+  --mf-console-null-color: #7a5af8;
+  --mf-console-symbol-color: #027a48;
 
-  --console-context-menu-background-color: #ffffff;
-  --console-context-menu-color: #172033;
-  --console-context-menu-border: 1px solid #d8dee8;
-  --console-context-menu-separator-background-color: #d8dee8;
+  --mf-console-context-menu-background-color: #ffffff;
+  --mf-console-context-menu-color: #172033;
+  --mf-console-context-menu-border: 1px solid #d8dee8;
+  --mf-console-context-menu-separator-background-color: #d8dee8;
 }
 ```
 

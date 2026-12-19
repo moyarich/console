@@ -18,19 +18,19 @@ Choose a resize direction, then drag the visible handle along the console shell.
 
 The resizable frame resolves its color scheme in this order:
 
-1. `--console-resize-color-scheme`
-2. `--console-panel-color-scheme`
-3. `--console-color-scheme`
+1. `--mf-console-resize-color-scheme`
+2. `--mf-console-panel-color-scheme`
+3. `--mf-console-color-scheme`
 4. the inherited standard `color-scheme` property
 
 The playground owns the **System / Light / Dark** theme control globally through the standard `color-scheme` property. This example uses `light-dark()` for its resize-handle tokens, so the handles follow the playground color scheme without maintaining separate theme state.
 
 The example also uses the core panel sizing theme variables so the console starts at a smaller initial size.
 
-- `--console-panel-width`
-- `--console-panel-height`
-- `--console-panel-min-width`
-- `--console-panel-min-height`
+- `--mf-console-panel-width`
+- `--mf-console-panel-height`
+- `--mf-console-panel-min-width`
+- `--mf-console-panel-min-height`
 
 ## Setup and options
 
