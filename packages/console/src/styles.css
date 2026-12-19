@@ -380,8 +380,8 @@
   --_console-line-height: var(--console-line-height, 1.55);
 
   /* Sizing */
-  --_console-min-height: var(--console-min-height, 488px);
-  --_console-mobile-min-height: var(--console-mobile-min-height, 360px);
+  --_console-min-height: var(--console-min-height, 0px);
+  --_console-mobile-min-height: var(--console-mobile-min-height, 0px);
 }
 /* Message-local theme tokens */
 
