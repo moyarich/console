@@ -25,11 +25,11 @@ Shiki is loaded asynchronously when the component mounts. Until highlighting is 
 
 The component keeps its CSS in `apps/playground/src/components/CodeBlock/CodeBlock.css`, using public theme inputs with private fallbacks:
 
-- `--mf-console-code-block-background`
-- `--mf-console-code-block-color`
-- `--mf-console-code-block-border`
-- `--mf-console-code-block-radius`
-- `--mf-console-code-block-toolbar-background`
-- `--mf-console-code-block-muted-color`
+- `--mr-console-code-block-background`
+- `--mr-console-code-block-color`
+- `--mr-console-code-block-border`
+- `--mr-console-code-block-radius`
+- `--mr-console-code-block-toolbar-background`
+- `--mr-console-code-block-muted-color`
 
 Copy feedback is announced with `aria-live`; the button has a visible keyboard focus outline.

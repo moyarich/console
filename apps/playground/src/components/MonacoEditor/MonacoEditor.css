@@ -1,9 +1,9 @@
 .monaco-editor-container {
-  --_mf-monaco-loading-background: var(--mf-monaco-loading-background, #fff);
-  --_mf-monaco-loading-color: var(--mf-monaco-loading-color, #667085);
+  --_mr-monaco-loading-background: var(--mr-monaco-loading-background, #fff);
+  --_mr-monaco-loading-color: var(--mr-monaco-loading-color, #667085);
 }
 
 .monaco-editor-container .editor-loading {
-  background: var(--_mf-monaco-loading-background);
-  color: var(--_mf-monaco-loading-color);
+  background: var(--_mr-monaco-loading-background);
+  color: var(--_mr-monaco-loading-color);
 }

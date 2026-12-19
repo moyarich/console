@@ -1,21 +1,21 @@
 :where(.layout-content, .site-footer, .playground-shell) {
-  --_mf-playground-component-border: var(--mf-playground-component-border, #d7deea);
-  --_mf-playground-component-accent-companion: var(
-    --mf-playground-component-accent-companion,
+  --_mr-playground-component-border: var(--mr-playground-component-border, #d7deea);
+  --_mr-playground-component-accent-companion: var(
+    --mr-playground-component-accent-companion,
     #2d9aaa
   );
-  --_mf-playground-component-text-subtle: var(
-    --mf-playground-component-text-subtle,
+  --_mr-playground-component-text-subtle: var(
+    --mr-playground-component-text-subtle,
     #7b8496
   );
-  --_mf-playground-component-accent-strong: var(
-    --mf-playground-component-accent-strong,
+  --_mr-playground-component-accent-strong: var(
+    --mr-playground-component-accent-strong,
     #4f46e5
   );
 }
 
 .site-footer {
-  border-top: 1px solid var(--_mf-playground-component-border, #d7deea);
+  border-top: 1px solid var(--_mr-playground-component-border, #d7deea);
   color: #8a94a6;
   font-size: 0.74rem;
 }
@@ -101,7 +101,7 @@
 }
 
 .hero-example-path > [aria-hidden="true"] {
-  color: var(--_mf-playground-component-accent-companion, #2d9aaa);
+  color: var(--_mr-playground-component-accent-companion, #2d9aaa);
 }
 
 .documentation-page {
@@ -179,11 +179,11 @@
 }
 
 .hero-example-path {
-  color: var(--_mf-playground-component-text-subtle, #7b8496);
+  color: var(--_mr-playground-component-text-subtle, #7b8496);
 }
 
 .documentation-page a:hover {
-  color: var(--_mf-playground-component-accent-strong, #4f46e5);
+  color: var(--_mr-playground-component-accent-strong, #4f46e5);
 }
 
 .sidebar-package-directory {
@@ -198,5 +198,5 @@
 .sidebar-package-directory-children {
   margin-left: 10px;
   padding-left: 8px;
-  border-left: 1px solid var(--_mf-playground-component-border);
+  border-left: 1px solid var(--_mr-playground-component-border);
 }
