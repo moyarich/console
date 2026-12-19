@@ -10,48 +10,48 @@
 }
 
 .console-filtering-controls {
-  --_mf-console-filtering-color-scheme: var(
-    --mf-console-filtering-color-scheme,
-    var(--mf-console-color-scheme, inherit)
+  --_mr-console-filtering-color-scheme: var(
+    --mr-console-filtering-color-scheme,
+    var(--mr-console-color-scheme, inherit)
   );
-  --_mf-console-filtering-background-color: var(
-    --mf-console-filtering-background-color,
+  --_mr-console-filtering-background-color: var(
+    --mr-console-filtering-background-color,
     light-dark(#ffffff, #111113)
   );
-  --_mf-console-filtering-color: var(
-    --mf-console-filtering-color,
+  --_mr-console-filtering-color: var(
+    --mr-console-filtering-color,
     light-dark(#18181b, #f4f4f5)
   );
-  --_mf-console-filtering-muted-color: var(
-    --mf-console-filtering-muted-color,
+  --_mr-console-filtering-muted-color: var(
+    --mr-console-filtering-muted-color,
     light-dark(#71717a, #a1a1aa)
   );
-  --_mf-console-filtering-border-color: var(
-    --mf-console-filtering-border-color,
+  --_mr-console-filtering-border-color: var(
+    --mr-console-filtering-border-color,
     color-mix(
       in oklab,
-      var(--_mf-console-filtering-color) 12%,
-      var(--_mf-console-filtering-background-color) 88%
+      var(--_mr-console-filtering-color) 12%,
+      var(--_mr-console-filtering-background-color) 88%
     )
   );
-  --_mf-console-filtering-accent-color: var(
-    --mf-console-filtering-accent-color,
+  --_mr-console-filtering-accent-color: var(
+    --mr-console-filtering-accent-color,
     light-dark(#635bff, #8b83ff)
   );
-  --_mf-console-filtering-hover-background-color: var(
-    --mf-console-filtering-hover-background-color,
+  --_mr-console-filtering-hover-background-color: var(
+    --mr-console-filtering-hover-background-color,
     color-mix(
       in oklab,
-      var(--_mf-console-filtering-background-color) 92%,
-      var(--_mf-console-filtering-color) 8%
+      var(--_mr-console-filtering-background-color) 92%,
+      var(--_mr-console-filtering-color) 8%
     )
   );
-  --_mf-console-filtering-shadow-color: var(
-    --mf-console-filtering-shadow-color,
+  --_mr-console-filtering-shadow-color: var(
+    --mr-console-filtering-shadow-color,
     light-dark(rgb(17 24 39 / 0.1), rgb(0 0 0 / 0.48))
   );
 
-  color-scheme: var(--_mf-console-filtering-color-scheme);
+  color-scheme: var(--_mr-console-filtering-color-scheme);
   display: flex;
   align-items: center;
   width: 100%;
@@ -59,11 +59,11 @@
   min-height: 48px;
   gap: 8px;
   padding: 6px 8px 6px 18px;
-  border: 1px solid var(--_mf-console-filtering-border-color);
+  border: 1px solid var(--_mr-console-filtering-border-color);
   border-radius: 999px;
-  background: var(--_mf-console-filtering-background-color);
-  color: var(--_mf-console-filtering-color);
-  box-shadow: 0 8px 28px var(--_mf-console-filtering-shadow-color);
+  background: var(--_mr-console-filtering-background-color);
+  color: var(--_mr-console-filtering-color);
+  box-shadow: 0 8px 28px var(--_mr-console-filtering-shadow-color);
   font:
     500 13px/1.35 ui-sans-serif,
     -apple-system,
@@ -78,15 +78,15 @@
 .console-filtering-controls:focus-within {
   border-color: color-mix(
     in oklab,
-    var(--_mf-console-filtering-accent-color) 52%,
-    var(--_mf-console-filtering-border-color) 48%
+    var(--_mr-console-filtering-accent-color) 52%,
+    var(--_mr-console-filtering-border-color) 48%
   );
   box-shadow:
-    0 8px 28px var(--_mf-console-filtering-shadow-color),
+    0 8px 28px var(--_mr-console-filtering-shadow-color),
     0 0 0 3px
       color-mix(
         in oklab,
-        var(--_mf-console-filtering-accent-color) 18%,
+        var(--_mr-console-filtering-accent-color) 18%,
         transparent
       );
 }
@@ -105,7 +105,7 @@
 }
 
 .console-filtering-search-input::placeholder {
-  color: var(--_mf-console-filtering-muted-color);
+  color: var(--_mr-console-filtering-muted-color);
   opacity: 1;
 }
 
@@ -133,7 +133,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--_mf-console-filtering-muted-color);
+  color: var(--_mr-console-filtering-muted-color);
   font: inherit;
 }
 
@@ -171,14 +171,14 @@
 .console-filtering-trigger:hover,
 .console-filtering-source-select:hover,
 .console-filtering-reset:hover {
-  background: var(--_mf-console-filtering-hover-background-color);
-  color: var(--_mf-console-filtering-color);
+  background: var(--_mr-console-filtering-hover-background-color);
+  color: var(--_mr-console-filtering-color);
 }
 
 .console-filtering-trigger:focus-visible,
 .console-filtering-source-select:focus-visible,
 .console-filtering-reset:focus-visible {
-  outline: 2px solid var(--_mf-console-filtering-accent-color);
+  outline: 2px solid var(--_mr-console-filtering-accent-color);
   outline-offset: 1px;
 }
 
@@ -194,11 +194,11 @@
   min-width: 160px;
   max-width: calc(100vw - 24px);
   padding: 8px;
-  border: 1px solid var(--_mf-console-filtering-border-color);
+  border: 1px solid var(--_mr-console-filtering-border-color);
   border-radius: 14px;
-  background: var(--_mf-console-filtering-background-color);
-  color: var(--_mf-console-filtering-color);
-  box-shadow: 0 14px 36px var(--_mf-console-filtering-shadow-color);
+  background: var(--_mr-console-filtering-background-color);
+  color: var(--_mr-console-filtering-color);
+  box-shadow: 0 14px 36px var(--_mr-console-filtering-shadow-color);
 }
 
 @supports (top: anchor(bottom)) {
@@ -227,24 +227,24 @@
   padding: 8px 10px;
   border-radius: 9px;
   cursor: pointer;
-  color: var(--_mf-console-filtering-color);
+  color: var(--_mr-console-filtering-color);
   text-transform: capitalize;
 }
 
 .console-filtering-method-option:hover {
-  background: var(--_mf-console-filtering-hover-background-color);
+  background: var(--_mr-console-filtering-hover-background-color);
 }
 
 .console-filtering-method-option input {
   width: 15px;
   height: 15px;
   margin: 0;
-  accent-color: var(--_mf-console-filtering-accent-color);
+  accent-color: var(--_mr-console-filtering-accent-color);
 }
 
 .console-filtering-reset {
   padding: 7px 12px;
-  background: var(--_mf-console-filtering-accent-color);
+  background: var(--_mr-console-filtering-accent-color);
   color: light-dark(#ffffff, #111113);
   font-weight: 600;
 }
@@ -252,8 +252,8 @@
 .console-filtering-reset:hover {
   background: color-mix(
     in oklab,
-    var(--_mf-console-filtering-accent-color) 88%,
-    var(--_mf-console-filtering-color) 12%
+    var(--_mr-console-filtering-accent-color) 88%,
+    var(--_mr-console-filtering-color) 12%
   );
   color: light-dark(#ffffff, #111113);
 }

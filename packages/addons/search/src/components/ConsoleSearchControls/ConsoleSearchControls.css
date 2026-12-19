@@ -1,18 +1,18 @@
-/* Public --mf-console-search-* inputs resolve to private component-local tokens. */
+/* Public --mr-console-search-* inputs resolve to private component-local tokens. */
 .console-search-controls {
-  --_mf-console-search-background-color: var(
-    --mf-console-search-background-color,
-    var(--mf-console-panel-background-color, transparent)
+  --_mr-console-search-background-color: var(
+    --mr-console-search-background-color,
+    var(--mr-console-panel-background-color, transparent)
   );
-  --_mf-console-search-color: var(
-    --mf-console-search-color,
-    var(--mf-console-panel-color, light-dark(#27272a, #f4f4f5))
+  --_mr-console-search-color: var(
+    --mr-console-search-color,
+    var(--mr-console-panel-color, light-dark(#27272a, #f4f4f5))
   );
-  --_mf-console-search-border-color: var(
-    --mf-console-search-border-color,
-    color-mix(in srgb, var(--_mf-console-search-color) 16%, transparent)
+  --_mr-console-search-border-color: var(
+    --mr-console-search-border-color,
+    color-mix(in srgb, var(--_mr-console-search-color) 16%, transparent)
   );
-  --_mf-console-search-focus-color: var(--mf-console-search-focus-color, #635bff);
+  --_mr-console-search-focus-color: var(--mr-console-search-focus-color, #635bff);
 
   box-sizing: border-box;
   flex: 1 1 22rem;
@@ -20,8 +20,8 @@
   display: grid;
   gap: 8px;
   padding: 12px;
-  background: var(--_mf-console-search-background-color);
-  color: var(--_mf-console-search-color);
+  background: var(--_mr-console-search-background-color);
+  color: var(--_mr-console-search-color);
   font:
     400 12px/1.4 ui-sans-serif,
     system-ui,
@@ -34,12 +34,12 @@
   gap: 4px;
   min-width: 0;
   padding-inline-end: 4px;
-  border: 1px solid var(--_mf-console-search-border-color);
+  border: 1px solid var(--_mr-console-search-border-color);
   border-radius: 8px;
   background: color-mix(
     in srgb,
-    var(--_mf-console-search-color) 3%,
-    var(--_mf-console-search-background-color)
+    var(--_mr-console-search-color) 3%,
+    var(--_mr-console-search-background-color)
   );
 }
 
@@ -74,9 +74,9 @@
 }
 
 .console-search-controls-row:focus-within {
-  border-color: var(--_mf-console-search-focus-color);
+  border-color: var(--_mr-console-search-focus-color);
   box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--_mf-console-search-focus-color) 15%, transparent);
+    color-mix(in srgb, var(--_mr-console-search-focus-color) 15%, transparent);
 }
 
 .console-search-controls-row [role="status"] {
@@ -100,7 +100,7 @@
 }
 
 .console-search-controls button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--_mf-console-search-color) 9%, transparent);
+  background: color-mix(in srgb, var(--_mr-console-search-color) 9%, transparent);
 }
 
 .console-search-controls-options {
@@ -118,11 +118,11 @@
 
 .console-search-controls input[type="checkbox"] {
   margin: 0;
-  accent-color: var(--_mf-console-search-focus-color);
+  accent-color: var(--_mr-console-search-focus-color);
 }
 
 .console-search-controls :focus-visible {
-  outline: 2px solid var(--_mf-console-search-focus-color);
+  outline: 2px solid var(--_mr-console-search-focus-color);
   outline-offset: 2px;
 }
 
@@ -136,6 +136,6 @@
 }
 
 .console-search-controls-error {
-  color: var(--mf-console-error-color, light-dark(#b42318, #fda4af));
+  color: var(--mr-console-error-color, light-dark(#b42318, #fda4af));
   overflow-wrap: anywhere;
 }

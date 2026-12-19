@@ -1,13 +1,13 @@
 .console-markdown-value {
-  --_mf-markdown-muted: color-mix(in srgb, currentColor 65%, transparent);
-  --_mf-markdown-border: color-mix(in srgb, currentColor 22%, transparent);
-  --_mf-markdown-surface: color-mix(in srgb, currentColor 7%, transparent);
+  --_mr-markdown-muted: color-mix(in srgb, currentColor 65%, transparent);
+  --_mr-markdown-border: color-mix(in srgb, currentColor 22%, transparent);
+  --_mr-markdown-surface: color-mix(in srgb, currentColor 7%, transparent);
   min-width: 0;
   max-width: 100%;
   line-height: 1.55;
   overflow-wrap: break-word;
   font-family: var(
-    --mf-console-font-family,
+    --mr-console-font-family,
     ui-monospace,
     SFMono-Regular,
     Consolas,
@@ -31,12 +31,12 @@
 .console-markdown-value h1 {
   font-size: 1.45em;
   padding-bottom: 0.25em;
-  border-bottom: 1px solid var(--_mf-markdown-border);
+  border-bottom: 1px solid var(--_mr-markdown-border);
 }
 .console-markdown-value h2 {
   font-size: 1.25em;
   padding-bottom: 0.2em;
-  border-bottom: 1px solid var(--_mf-markdown-border);
+  border-bottom: 1px solid var(--_mr-markdown-border);
 }
 .console-markdown-value h3 {
   font-size: 1.12em;
@@ -59,7 +59,7 @@
   margin: 0.2em 0;
 }
 .console-markdown-value li::marker {
-  color: var(--_mf-markdown-muted);
+  color: var(--_mr-markdown-muted);
 }
 .console-markdown-value li.task-list-item {
   list-style: none;
@@ -70,13 +70,13 @@
 .console-markdown-value input[type="checkbox"] {
   margin: 0 0.45em 0 -1.35em;
   vertical-align: middle;
-  accent-color: var(--mf-console-accent-color, currentColor);
+  accent-color: var(--mr-console-accent-color, currentColor);
 }
 .console-markdown-value blockquote {
   margin-inline-start: 0;
   padding: 0.15em 1em;
-  border-inline-start: 3px solid var(--_mf-markdown-border);
-  color: var(--_mf-markdown-muted);
+  border-inline-start: 3px solid var(--_mr-markdown-border);
+  color: var(--_mr-markdown-muted);
 }
 .console-markdown-value blockquote > :first-child {
   margin-top: 0;
@@ -87,7 +87,7 @@
 .console-markdown-value code,
 .console-markdown-value pre {
   font-family: var(
-    --mf-console-font-family,
+    --mr-console-font-family,
     ui-monospace,
     SFMono-Regular,
     Consolas,
@@ -97,7 +97,7 @@
 .console-markdown-value :not(pre) > code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: var(--_mf-markdown-surface);
+  background: var(--_mr-markdown-surface);
   overflow-wrap: anywhere;
 }
 .console-markdown-value pre {
@@ -105,9 +105,9 @@
   max-width: 100%;
   padding: 0.85em 1em;
   overflow: auto;
-  border: 1px solid var(--_mf-markdown-border);
+  border: 1px solid var(--_mr-markdown-border);
   border-radius: 6px;
-  background: var(--_mf-markdown-surface);
+  background: var(--_mr-markdown-surface);
   line-height: 1.5;
   tab-size: 2;
   overflow-wrap: normal;
@@ -128,8 +128,8 @@
   left: 0;
   right: 0;
   padding: 0.2em 1em;
-  border-bottom: 1px solid var(--_mf-markdown-border);
-  color: var(--_mf-markdown-muted);
+  border-bottom: 1px solid var(--_mr-markdown-border);
+  color: var(--_mr-markdown-muted);
   font-size: 0.85em;
   font-weight: 600;
 }
@@ -143,19 +143,19 @@
 .console-markdown-value th,
 .console-markdown-value td {
   padding: 0.4em 0.7em;
-  border: 1px solid var(--_mf-markdown-border);
+  border: 1px solid var(--_mr-markdown-border);
   text-align: start;
   vertical-align: top;
 }
 .console-markdown-value th {
   font-weight: 700;
-  background: var(--_mf-markdown-surface);
+  background: var(--_mr-markdown-surface);
 }
 .console-markdown-value tbody tr:nth-child(even) {
   background: color-mix(in srgb, currentColor 3%, transparent);
 }
 .console-markdown-value a {
-  color: var(--mf-console-link-color, inherit);
+  color: var(--mr-console-link-color, inherit);
   text-decoration: underline;
   text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
@@ -169,14 +169,14 @@
 }
 .console-markdown-value hr {
   border: 0;
-  border-top: 1px solid var(--_mf-markdown-border);
+  border-top: 1px solid var(--_mr-markdown-border);
 }
 .console-markdown-value :is(img, video) {
   max-width: 100%;
   height: auto;
 }
 .console-markdown-value del {
-  color: var(--_mf-markdown-muted);
+  color: var(--_mr-markdown-muted);
 }
 @media (forced-colors: active) {
   .console-markdown-value :is(pre, blockquote, th, td) {

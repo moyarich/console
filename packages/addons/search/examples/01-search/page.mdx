@@ -18,21 +18,21 @@ The controller searches the logical, filtered data snapshot rather than mounted 
 
 Search results are marked directly in rendered string values, including nested object strings and ANSI terminal lines. Highlighting is presentation-only: it does not rewrite messages, interfere with links, remove ANSI styles, or affect the logical search results used for next/previous navigation. Clearing the query removes the marks. For non-text structured data, the message's match badge remains available.
 
-Set the parent Console theme's `--mf-console-search-highlight-background-color`, `--mf-console-search-highlight-color`, and `--mf-console-search-highlight-active-color` variables to customize the inline marks.
+Set the parent Console theme's `--mr-console-search-highlight-background-color`, `--mr-console-search-highlight-color`, and `--mr-console-search-highlight-active-color` variables to customize the inline marks.
 
 ## Theming
 
-Search controls inherit the surrounding Console theme and expose public CSS custom properties for targeted overrides. These resolve to private `--_mf-console-search-*` component variables.
+Search controls inherit the surrounding Console theme and expose public CSS custom properties for targeted overrides. These resolve to private `--_mr-console-search-*` component variables.
 
 ```css
 .my-console {
-  --mf-console-search-background-color: #151b2b;
-  --mf-console-search-color: #eef2ff;
-  --mf-console-search-border-color: #667085;
-  --mf-console-search-focus-color: #a5b4fc;
-  --mf-console-search-highlight-background-color: #fde68a;
-  --mf-console-search-highlight-color: #312e09;
-  --mf-console-search-highlight-active-color: #818cf8;
+  --mr-console-search-background-color: #151b2b;
+  --mr-console-search-color: #eef2ff;
+  --mr-console-search-border-color: #667085;
+  --mr-console-search-focus-color: #a5b4fc;
+  --mr-console-search-highlight-background-color: #fde68a;
+  --mr-console-search-highlight-color: #312e09;
+  --mr-console-search-highlight-active-color: #818cf8;
 }
 ```
 
