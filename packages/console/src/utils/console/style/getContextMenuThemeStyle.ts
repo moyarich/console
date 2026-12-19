@@ -29,8 +29,8 @@ export function getContextMenuThemeStyle(
   }
 
   if (
-    !themeStyle["--mf-console-context-menu-color-scheme"] &&
-    !themeStyle["--mf-console-color-scheme"] &&
+    !themeStyle["--mr-console-context-menu-color-scheme"] &&
+    !themeStyle["--mr-console-color-scheme"] &&
     computedStyle.colorScheme
   ) {
     themeStyle.colorScheme = computedStyle.colorScheme;

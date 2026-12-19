@@ -3,14 +3,14 @@ label: "Theming"
 description: "Theme Console surfaces with color-scheme, light-dark(), and public CSS custom properties."
 ---
 
-The package styles expose `--mf-console-*` custom properties as **theme inputs**.
+The package styles expose `--mr-console-*` custom properties as **theme inputs**.
 The library does not assign those public properties internally. Instead, it
-resolves them through private `--_mf-console-*` implementation tokens with
+resolves them through private `--_mr-console-*` implementation tokens with
 fallback values. A theme can therefore be defined on `:root`, a wrapper
 around one console, the `.console-panel` itself, or through the component's
 `style` prop.
 
-Do not depend on or override `--_mf-console-*` properties. They are internal and
+Do not depend on or override `--_mr-console-*` properties. They are internal and
 may change.
 
 ### Theme-token naming contract
@@ -27,8 +27,8 @@ Public theme token names identify the CSS property they control:
 - `*-outline` → complete `outline` shorthand
 - typography and sizing tokens use the exact CSS property name
 
-For example, `--mf-console-panel-border` accepts a complete border shorthand,
-while `--mf-console-warning-border-color` changes only the warning message's
+For example, `--mr-console-panel-border` accepts a complete border shorthand,
+while `--mr-console-warning-border-color` changes only the warning message's
 `border-color`.
 
 ### Native `color-scheme` support
@@ -64,9 +64,9 @@ override the inherited application scheme:
 
 | Token                                 | CSS property   | Applies to                                                          |
 | ------------------------------------- | -------------- | ------------------------------------------------------------------- |
-| `--mf-console-panel-color-scheme`        | `color-scheme` | Panel chrome and header actions                                     |
-| `--mf-console-color-scheme`              | `color-scheme` | Structured/ANSI output surface and, unless overridden, panel chrome |
-| `--mf-console-context-menu-color-scheme` | `color-scheme` | Right-click menu                                                    |
+| `--mr-console-panel-color-scheme`        | `color-scheme` | Panel chrome and header actions                                     |
+| `--mr-console-color-scheme`              | `color-scheme` | Structured/ANSI output surface and, unless overridden, panel chrome |
+| `--mr-console-context-menu-color-scheme` | `color-scheme` | Right-click menu                                                    |
 
 All built-in panel, output, message-state, primitive-value, table, object
 inspector, and context-menu fallback colors use `light-dark()`. Explicit
@@ -83,123 +83,123 @@ form controls.
 
 | Token                                     | CSS property               |
 | ----------------------------------------- | -------------------------- |
-| `--mf-console-panel-background-color`        | `background-color`         |
-| `--mf-console-panel-color`                   | `color`                    |
-| `--mf-console-panel-muted-color`             | `color`                    |
-| `--mf-console-panel-border`                  | `border` shorthand         |
-| `--mf-console-panel-border-radius`           | `border-radius`            |
-| `--mf-console-panel-box-shadow`              | `box-shadow`               |
-| `--mf-console-panel-width`                   | `width`                    |
-| `--mf-console-panel-height`                  | `height`                   |
-| `--mf-console-panel-min-width`               | `min-width`                |
-| `--mf-console-panel-min-height`              | `min-height`               |
-| `--mf-console-panel-max-width`               | `max-width`                |
-| `--mf-console-panel-max-height`              | `max-height`               |
-| `--mf-console-panel-header-color`            | `color` (header and title) |
-| `--mf-console-panel-header-muted-color`      | `color` (subtitle)         |
-| `--mf-console-panel-header-background-color` | `background-color`         |
-| `--mf-console-panel-header-border-bottom`    | `border-bottom` shorthand  |
-| `--mf-console-panel-popover-box-shadow`      | `box-shadow`               |
+| `--mr-console-panel-background-color`        | `background-color`         |
+| `--mr-console-panel-color`                   | `color`                    |
+| `--mr-console-panel-muted-color`             | `color`                    |
+| `--mr-console-panel-border`                  | `border` shorthand         |
+| `--mr-console-panel-border-radius`           | `border-radius`            |
+| `--mr-console-panel-box-shadow`              | `box-shadow`               |
+| `--mr-console-panel-width`                   | `width`                    |
+| `--mr-console-panel-height`                  | `height`                   |
+| `--mr-console-panel-min-width`               | `min-width`                |
+| `--mr-console-panel-min-height`              | `min-height`               |
+| `--mr-console-panel-max-width`               | `max-width`                |
+| `--mr-console-panel-max-height`              | `max-height`               |
+| `--mr-console-panel-header-color`            | `color` (header and title) |
+| `--mr-console-panel-header-muted-color`      | `color` (subtitle)         |
+| `--mr-console-panel-header-background-color` | `background-color`         |
+| `--mr-console-panel-header-border-bottom`    | `border-bottom` shorthand  |
+| `--mr-console-panel-popover-box-shadow`      | `box-shadow`               |
 
 ### Panel controls and actions
 
 | Token                                               | CSS property       |
 | --------------------------------------------------- | ------------------ |
-| `--mf-console-panel-control-background-color`          | `background-color` |
-| `--mf-console-panel-control-border`                    | `border` shorthand |
-| `--mf-console-panel-control-color`                     | `color`            |
-| `--mf-console-panel-control-hover-background-color`    | `background-color` |
-| `--mf-console-panel-control-hover-color`               | `color`            |
-| `--mf-console-panel-control-hover-border-color`        | `border-color`     |
-| `--mf-console-panel-action-separator-background-color` | `background-color` |
+| `--mr-console-panel-control-background-color`          | `background-color` |
+| `--mr-console-panel-control-border`                    | `border` shorthand |
+| `--mr-console-panel-control-color`                     | `color`            |
+| `--mr-console-panel-control-hover-background-color`    | `background-color` |
+| `--mr-console-panel-control-hover-color`               | `color`            |
+| `--mr-console-panel-control-hover-border-color`        | `border-color`     |
+| `--mr-console-panel-action-separator-background-color` | `background-color` |
 
 ### Output surface and process rows
 
 | Token                                    | CSS property              |
 | ---------------------------------------- | ------------------------- |
-| `--mf-console-background-color`             | `background-color`        |
-| `--mf-console-color`                        | `color`                   |
-| `--mf-console-entry-border-bottom`          | `border-bottom` shorthand |
-| `--mf-console-stderr-border-left`           | `border-left` shorthand   |
-| `--mf-console-clear-line-border-left`       | `border-left` shorthand   |
-| `--mf-console-link-color`                   | `color`                   |
-| `--mf-console-message-action-focus-outline` | `outline` shorthand       |
-| `--mf-console-empty-color`                  | `color`                   |
-| `--mf-console-muted-color`                  | `color`                   |
-| `--mf-console-subtle-color`                 | `color`                   |
-| `--mf-console-group-marker-color`           | `color`                   |
-| `--mf-console-header-icon-color`            | `color`                   |
+| `--mr-console-background-color`             | `background-color`        |
+| `--mr-console-color`                        | `color`                   |
+| `--mr-console-entry-border-bottom`          | `border-bottom` shorthand |
+| `--mr-console-stderr-border-left`           | `border-left` shorthand   |
+| `--mr-console-clear-line-border-left`       | `border-left` shorthand   |
+| `--mr-console-link-color`                   | `color`                   |
+| `--mr-console-message-action-focus-outline` | `outline` shorthand       |
+| `--mr-console-empty-color`                  | `color`                   |
+| `--mr-console-muted-color`                  | `color`                   |
+| `--mr-console-subtle-color`                 | `color`                   |
+| `--mr-console-group-marker-color`           | `color`                   |
+| `--mr-console-header-icon-color`            | `color`                   |
 
 ### Message states
 
 | Token                                | CSS property       |
 | ------------------------------------ | ------------------ |
-| `--mf-console-info-color`               | `color`            |
-| `--mf-console-debug-color`              | `color`            |
-| `--mf-console-warning-border-color`     | `border-color`     |
-| `--mf-console-warning-background-color` | `background-color` |
-| `--mf-console-warning-color`            | `color`            |
-| `--mf-console-error-border-color`       | `border-color`     |
-| `--mf-console-error-background-color`   | `background-color` |
-| `--mf-console-error-color`              | `color`            |
+| `--mr-console-info-color`               | `color`            |
+| `--mr-console-debug-color`              | `color`            |
+| `--mr-console-warning-border-color`     | `border-color`     |
+| `--mr-console-warning-background-color` | `background-color` |
+| `--mr-console-warning-color`            | `color`            |
+| `--mr-console-error-border-color`       | `border-color`     |
+| `--mr-console-error-background-color`   | `background-color` |
+| `--mr-console-error-color`              | `color`            |
 
 ### Values and object inspector
 
 | Token                                 | CSS property            |
 | ------------------------------------- | ----------------------- |
-| `--mf-console-string-color`              | `color`                 |
-| `--mf-console-number-color`              | `color`                 |
-| `--mf-console-null-color`                | `color`                 |
-| `--mf-console-symbol-color`              | `color`                 |
-| `--mf-console-circular-color`            | `color`                 |
-| `--mf-console-property-key-color`        | `color`                 |
-| `--mf-console-object-property-key-color` | `color`                 |
-| `--mf-console-object-border-left`        | `border-left` shorthand |
+| `--mr-console-string-color`              | `color`                 |
+| `--mr-console-number-color`              | `color`                 |
+| `--mr-console-null-color`                | `color`                 |
+| `--mr-console-symbol-color`              | `color`                 |
+| `--mr-console-circular-color`            | `color`                 |
+| `--mr-console-property-key-color`        | `color`                 |
+| `--mr-console-object-property-key-color` | `color`                 |
+| `--mr-console-object-border-left`        | `border-left` shorthand |
 
 ### Icons
 
 | Token                                           | CSS property       |
 | ----------------------------------------------- | ------------------ |
-| `--mf-console-icon-color`                          | `color`            |
-| `--mf-console-icon-hover-color`                    | `color`            |
-| `--mf-console-icon-hover-background-color`         | `background-color` |
-| `--mf-console-message-icon-color`                  | `color`            |
-| `--mf-console-message-icon-hover-color`            | `color`            |
-| `--mf-console-message-icon-hover-background-color` | `background-color` |
+| `--mr-console-icon-color`                          | `color`            |
+| `--mr-console-icon-hover-color`                    | `color`            |
+| `--mr-console-icon-hover-background-color`         | `background-color` |
+| `--mr-console-message-icon-color`                  | `color`            |
+| `--mr-console-message-icon-hover-color`            | `color`            |
+| `--mr-console-message-icon-hover-background-color` | `background-color` |
 
 ### Tables
 
 | Token                                     | CSS property       |
 | ----------------------------------------- | ------------------ |
-| `--mf-console-table-border`                  | `border` shorthand |
-| `--mf-console-table-header-background-color` | `background-color` |
-| `--mf-console-table-even-background-color`   | `background-color` |
+| `--mr-console-table-border`                  | `border` shorthand |
+| `--mr-console-table-header-background-color` | `background-color` |
+| `--mr-console-table-even-background-color`   | `background-color` |
 
 ### Context menu
 
 | Token                                               | CSS property       |
 | --------------------------------------------------- | ------------------ |
-| `--mf-console-context-menu-background-color`           | `background-color` |
-| `--mf-console-context-menu-border`                     | `border` shorthand |
-| `--mf-console-context-menu-color`                      | `color`            |
-| `--mf-console-context-menu-muted-color`                | `color`            |
-| `--mf-console-context-menu-hover-background-color`     | `background-color` |
-| `--mf-console-context-menu-hover-color`                | `color`            |
-| `--mf-console-context-menu-icon-color`                 | `color`            |
-| `--mf-console-context-menu-danger-color`               | `color`            |
-| `--mf-console-context-menu-border-radius`              | `border-radius`    |
-| `--mf-console-context-menu-box-shadow`                 | `box-shadow`       |
-| `--mf-console-context-menu-separator-background-color` | `background-color` |
+| `--mr-console-context-menu-background-color`           | `background-color` |
+| `--mr-console-context-menu-border`                     | `border` shorthand |
+| `--mr-console-context-menu-color`                      | `color`            |
+| `--mr-console-context-menu-muted-color`                | `color`            |
+| `--mr-console-context-menu-hover-background-color`     | `background-color` |
+| `--mr-console-context-menu-hover-color`                | `color`            |
+| `--mr-console-context-menu-icon-color`                 | `color`            |
+| `--mr-console-context-menu-danger-color`               | `color`            |
+| `--mr-console-context-menu-border-radius`              | `border-radius`    |
+| `--mr-console-context-menu-box-shadow`                 | `box-shadow`       |
+| `--mr-console-context-menu-separator-background-color` | `background-color` |
 
 ### Typography and sizing
 
 | Token                         | CSS property                                     |
 | ----------------------------- | ------------------------------------------------ |
-| `--mf-console-font-family`       | `font-family`                                    |
-| `--mf-console-font-size`         | `font-size`                                      |
-| `--mf-console-line-height`       | `line-height`                                    |
-| `--mf-console-min-height`        | `min-height`                                     |
-| `--mf-console-mobile-min-height` | `min-height` below the package mobile breakpoint |
+| `--mr-console-font-family`       | `font-family`                                    |
+| `--mr-console-font-size`         | `font-size`                                      |
+| `--mr-console-line-height`       | `line-height`                                    |
+| `--mr-console-min-height`        | `min-height`                                     |
+| `--mr-console-mobile-min-height` | `min-height` below the package mobile breakpoint |
 
 Derived hover colors use `color-mix()` only as fallbacks. Supplying an
 explicit public hover token replaces that derived value.
