@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   createConsoleEventEmitter,
   type ConsoleMessageData,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 const message: ConsoleMessageData = {
   method: "log",

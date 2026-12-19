@@ -22,8 +22,10 @@ import {
 } from "../actions";
 import { ConsoleContextMenuContext } from "../context/ConsoleContextMenuContext";
 import type { ConsoleMessageData, ConsoleMode } from "../types";
-import { formatConsoleObjectForCopy } from "../utils/console/formatConsoleObjectForCopy";
-import { writeClipboardText } from "../utils/browser/clipboard";
+import {
+  formatConsoleObjectForCopy,
+  writeClipboardText,
+} from "@moyarich/console-core";
 import { getContextMenuThemeStyle } from "../utils/console/style/getContextMenuThemeStyle";
 import { getEventPoint } from "../utils/console/contextMenu/getEventPoint";
 import { getMenuPosition } from "../utils/console/contextMenu/getMenuPosition";

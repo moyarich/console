@@ -7,9 +7,11 @@ import {
   type ConsoleAddonManager,
   type ConsoleExtensionRegistry,
 } from "../addons";
-import type { ConsoleDataService } from "../data";
-import type { ConsoleMode } from "../types";
-import type { ConsoleViewportService } from "../viewport";
+import type {
+  ConsoleDataService,
+  ConsoleMode,
+  ConsoleViewportService,
+} from "@moyarich/console-core";
 
 const EMPTY_ADDONS: readonly ConsoleAddon[] = [];
 

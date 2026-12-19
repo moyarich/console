@@ -1,5 +1,9 @@
-import type { ConsoleEvent, ConsoleMessageData } from "../../types";
-import { isElementLike } from "../console/isElementLike";
+import type { ConsoleEvent, ConsoleMessageData } from "./index";
+function isElementLike(value: unknown): value is { outerHTML: string; tagName?: string } {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as { nodeType?: unknown; outerHTML?: unknown };
+  return candidate.nodeType === 1 && typeof candidate.outerHTML === "string";
+}
 
 /** Limits applied while serializing rich console values for transport. */
 export interface SerializeConsoleValueOptions {

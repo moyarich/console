@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Use console-core services and serialization directly instead of depending on the React Console package.
+
 ## 0.2.0
 
 ### Changed

@@ -8,12 +8,13 @@ import {
   type SetStateAction,
 } from "react";
 import {
+  captureConsole,
   createConsoleEventEmitter,
+  createConsoleProxy,
   type ConsoleEventEmitter,
-} from "../utils/events/createConsoleEventEmitter";
-import { createConsoleProxy } from "../utils/console/runtime/createConsoleProxy";
-import { captureConsole } from "../utils/console/runtime/captureConsole";
-import type { ConsoleMessageData, RunOutput } from "../types";
+  type ConsoleMessageData,
+  type RunOutput,
+} from "@moyarich/console-core";
 
 /** Applies the retention limit to any history replacement, including initial state. */
 export function retainConsoleHistory(

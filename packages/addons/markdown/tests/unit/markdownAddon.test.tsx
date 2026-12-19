@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   consoleExtensionPoints,
   createConsoleAddonManager,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   CONSOLE_MARKDOWN_ADDON_ID,
   MarkdownValue,

@@ -3,7 +3,7 @@ import {
   captureConsole,
   createConsoleEventEmitter,
   type ConsoleMessageData,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 describe("captureConsole", () => {
   it("captures a supplied consoleTarget and restores it", () => {

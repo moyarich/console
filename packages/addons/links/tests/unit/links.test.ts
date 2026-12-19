@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   isSafeConsoleLinkTarget,
   resolveConsoleLinks,
+} from "@moyarich/console";
+import {
   createConsoleAddonManager,
   consoleExtensionPoints,
   type ConsoleLinkProvider,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   createConsoleLinksAddon,
   detectWebLinks,

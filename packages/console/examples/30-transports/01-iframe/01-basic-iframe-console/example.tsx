@@ -1,13 +1,12 @@
 import { useEffect, useRef } from "react";
+import { Console, useConsoleMessages } from "@moyarich/console";
 import {
-  Console,
   CONSOLE_TRANSPORT_TYPE,
   CONSOLE_TRANSPORT_VERSION,
   listenForConsolePostMessages,
   serializeConsoleEvent,
-  useConsoleMessages,
   type ConsoleEvent,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const CHANNEL = "iframe-demo";

@@ -279,7 +279,7 @@ describe("Console rendering", () => {
     expect(html).toContain("red");
     expect(html).toContain("rgb(255, 0, 0)");
     expect(html).toContain("plain stdout");
-    expect(html).toContain("ANSI-aware process output");
+    expect(html).not.toContain("ANSI-aware process output");
     expect(html).toContain('data-stream="stderr"');
     expect(html).toContain("console-copy-output-button");
     expect(html).toContain("Copy output");

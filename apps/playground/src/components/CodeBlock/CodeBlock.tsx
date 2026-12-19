@@ -2,7 +2,7 @@ import "./CodeBlock.css";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { HTMLAttributes } from "react";
-import { writeClipboardText } from "@moyarich/console";
+import { writeClipboardText } from "@moyarich/console-core";
 
 export interface CodeBlockProps extends Omit<
   HTMLAttributes<HTMLElement>,

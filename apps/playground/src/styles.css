@@ -1,12 +1,12 @@
 :root {
-  --font-sans:
+  --mr-font-sans:
     "Inter Variable", "-apple-system-body", ui-sans-serif, -apple-system,
     system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif,
     "Segoe UI Emoji", "Segoe UI Symbol";
-  --scrollbar-width: thin;
-  --scrollbar-color: rgba(60, 60, 67, 0.32) transparent;
+  --mr-scrollbar-width: thin;
+  --mr-scrollbar-color: rgba(60, 60, 67, 0.32) transparent;
 
-  font-family: var(--font-sans);
+  font-family: var(--mr-font-sans);
   color: #172033;
   background: #f6f7fb;
   font-synthesis: none;
@@ -18,8 +18,8 @@
 
 * {
   box-sizing: border-box;
-  scrollbar-width: var(--scrollbar-width);
-  scrollbar-color: var(--scrollbar-color);
+  scrollbar-width: var(--mr-scrollbar-width);
+  scrollbar-color: var(--mr-scrollbar-color);
 }
 
 html,
@@ -79,9 +79,9 @@ h3 {
 }
 
 hr {
-  --_hr-line-offset: var(--hr-line-offset, 10%);
-  --_hr-accent: var(--hr-accent, var(--playground-accent));
-  --_hr-companion: var(--hr-companion, var(--playground-accent-companion));
+  --_mr-hr-line-offset: var(--mr-hr-line-offset, 10%);
+  --_mr-hr-accent: var(--mr-hr-accent, var(--mr-playground-accent));
+  --_mr-hr-companion: var(--mr-hr-companion, var(--mr-playground-accent-companion));
 
   height: 1px;
   border: 0;
@@ -89,10 +89,10 @@ hr {
   background: linear-gradient(
     to right,
     transparent 8%,
-    color-mix(in oklab, var(--_hr-accent) 24%, transparent) 30%,
-    var(--_hr-accent) calc(50% - var(--_hr-line-offset)),
-    var(--_hr-companion) calc(50% + var(--_hr-line-offset)),
-    color-mix(in oklab, var(--_hr-companion) 24%, transparent) 70%,
+    color-mix(in oklab, var(--_mr-hr-accent) 24%, transparent) 30%,
+    var(--_mr-hr-accent) calc(50% - var(--_mr-hr-line-offset)),
+    var(--_mr-hr-companion) calc(50% + var(--_mr-hr-line-offset)),
+    color-mix(in oklab, var(--_mr-hr-companion) 24%, transparent) 70%,
     transparent 92%
   );
 }
@@ -399,92 +399,92 @@ body {
 :root {
   color-scheme: light dark;
 
-  --playground-background: light-dark(#f7f7f8, #09090b);
-  --playground-surface: light-dark(#ffffff, #111113);
-  --playground-text: light-dark(#111113, #f4f4f5);
+  --mr-playground-background: light-dark(#f7f7f8, #09090b);
+  --mr-playground-surface: light-dark(#ffffff, #111113);
+  --mr-playground-text: light-dark(#111113, #f4f4f5);
 
-  --playground-surface-subtle: color-mix(
+  --mr-playground-surface-subtle: color-mix(
     in oklab,
-    var(--playground-surface) 96%,
-    var(--playground-text) 4%
+    var(--mr-playground-surface) 96%,
+    var(--mr-playground-text) 4%
   );
-  --playground-surface-muted: color-mix(
+  --mr-playground-surface-muted: color-mix(
     in oklab,
-    var(--playground-surface) 91%,
-    var(--playground-text) 9%
+    var(--mr-playground-surface) 91%,
+    var(--mr-playground-text) 9%
   );
-  --playground-border: color-mix(
+  --mr-playground-border: color-mix(
     in oklab,
-    var(--playground-surface) 86%,
-    var(--playground-text) 14%
+    var(--mr-playground-surface) 86%,
+    var(--mr-playground-text) 14%
   );
-  --playground-border-strong: color-mix(
+  --mr-playground-border-strong: color-mix(
     in oklab,
-    var(--playground-surface) 76%,
-    var(--playground-text) 24%
-  );
-
-  --playground-text-secondary: color-mix(
-    in oklab,
-    var(--playground-text) 74%,
-    var(--playground-background) 26%
-  );
-  --playground-text-muted: color-mix(
-    in oklab,
-    var(--playground-text) 56%,
-    var(--playground-background) 44%
-  );
-  --playground-text-subtle: color-mix(
-    in oklab,
-    var(--playground-text) 42%,
-    var(--playground-background) 58%
+    var(--mr-playground-surface) 76%,
+    var(--mr-playground-text) 24%
   );
 
-  --playground-accent: light-dark(#635bff, #8b83ff);
-  --playground-accent-soft: light-dark(#a792ff, #c5abff);
-  --playground-accent-companion: light-dark(#2d9aaa, #69baa5);
-  --playground-accent-neutral: light-dark(#aea9ba, #958bb6);
-  --playground-accent-strong: color-mix(
+  --mr-playground-text-secondary: color-mix(
     in oklab,
-    var(--playground-accent) 78%,
+    var(--mr-playground-text) 74%,
+    var(--mr-playground-background) 26%
+  );
+  --mr-playground-text-muted: color-mix(
+    in oklab,
+    var(--mr-playground-text) 56%,
+    var(--mr-playground-background) 44%
+  );
+  --mr-playground-text-subtle: color-mix(
+    in oklab,
+    var(--mr-playground-text) 42%,
+    var(--mr-playground-background) 58%
+  );
+
+  --mr-playground-accent: light-dark(#635bff, #8b83ff);
+  --mr-playground-accent-soft: light-dark(#a792ff, #c5abff);
+  --mr-playground-accent-companion: light-dark(#2d9aaa, #69baa5);
+  --mr-playground-accent-neutral: light-dark(#aea9ba, #958bb6);
+  --mr-playground-accent-strong: color-mix(
+    in oklab,
+    var(--mr-playground-accent) 78%,
     light-dark(black, white) 22%
   );
-  --playground-accent-surface: color-mix(
+  --mr-playground-accent-surface: color-mix(
     in oklab,
-    var(--playground-accent) 11%,
-    var(--playground-surface) 89%
+    var(--mr-playground-accent) 11%,
+    var(--mr-playground-surface) 89%
   );
-  --playground-accent-surface-strong: color-mix(
+  --mr-playground-accent-surface-strong: color-mix(
     in oklab,
-    var(--playground-accent) 18%,
-    var(--playground-surface) 82%
+    var(--mr-playground-accent) 18%,
+    var(--mr-playground-surface) 82%
   );
-  --playground-focus-ring: color-mix(
+  --mr-playground-focus-ring: color-mix(
     in oklab,
-    var(--playground-accent) 38%,
+    var(--mr-playground-accent) 38%,
     transparent
   );
 
-  --playground-success: light-dark(#009162, #00cb95);
-  --playground-danger: light-dark(#b42318, #fb7185);
-  --playground-warning: light-dark(#b54708, #fbbf24);
+  --mr-playground-success: light-dark(#009162, #00cb95);
+  --mr-playground-danger: light-dark(#b42318, #fb7185);
+  --mr-playground-warning: light-dark(#b54708, #fbbf24);
 
-  --playground-shadow-color: light-dark(rgb(17 24 39 / 0.1), rgb(0 0 0 / 0.46));
+  --mr-playground-shadow-color: light-dark(rgb(17 24 39 / 0.1), rgb(0 0 0 / 0.46));
 }
 
 html,
 body,
 #root,
 .layout {
-  background: var(--playground-background);
-  color: var(--playground-text);
+  background: var(--mr-playground-background);
+  color: var(--mr-playground-text);
 }
 
 .topbar {
-  border-bottom-color: var(--playground-border);
-  background: color-mix(in oklab, var(--playground-surface) 92%, transparent);
+  border-bottom-color: var(--mr-playground-border);
+  background: color-mix(in oklab, var(--mr-playground-surface) 92%, transparent);
   box-shadow: 0 1px 0
-    color-mix(in oklab, var(--playground-text) 4%, transparent);
+    color-mix(in oklab, var(--mr-playground-text) 4%, transparent);
 }
 
 .brand,
@@ -494,18 +494,18 @@ body,
 .documentation-page h3,
 .controls-card h2,
 .iframe-demo-heading strong {
-  color: var(--playground-text);
+  color: var(--mr-playground-text);
 }
 
 .brand-mark {
   background: linear-gradient(
     135deg,
-    var(--playground-accent),
-    var(--playground-accent-strong)
+    var(--mr-playground-accent),
+    var(--mr-playground-accent-strong)
   );
   color: #fff;
   box-shadow: 0 8px 24px
-    color-mix(in oklab, var(--playground-accent) 26%, transparent);
+    color-mix(in oklab, var(--mr-playground-accent) 26%, transparent);
 }
 
 .brand-copy small,
@@ -517,7 +517,7 @@ body,
 .controls-card label,
 .socket-status,
 .iframe-demo-heading > span:last-child {
-  color: var(--playground-text-muted);
+  color: var(--mr-playground-text-muted);
 }
 
 .topbar-actions {
@@ -530,25 +530,25 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  border: 1px solid var(--playground-border);
+  border: 1px solid var(--mr-playground-border);
   border-radius: 10px;
   padding: 2px;
-  background: var(--playground-surface-subtle);
-  box-shadow: 0 1px 2px var(--playground-shadow-color);
+  background: var(--mr-playground-surface-subtle);
+  box-shadow: 0 1px 2px var(--mr-playground-shadow-color);
 }
 
 .theme-switcher-button {
   border: 1px solid transparent;
   background: transparent;
-  color: var(--playground-text-muted);
+  color: var(--mr-playground-text-muted);
 }
 
 .topbar-icon-link,
 .panel-icon-button {
-  border: 1px solid var(--playground-border);
-  background: var(--playground-surface);
-  color: var(--playground-text-secondary);
-  box-shadow: 0 1px 2px var(--playground-shadow-color);
+  border: 1px solid var(--mr-playground-border);
+  background: var(--mr-playground-surface);
+  color: var(--mr-playground-text-secondary);
+  box-shadow: 0 1px 2px var(--mr-playground-shadow-color);
 }
 
 .theme-switcher-button {
@@ -567,15 +567,15 @@ body,
 }
 
 .theme-switcher-button:hover {
-  background: var(--playground-surface);
-  color: var(--playground-text-secondary);
+  background: var(--mr-playground-surface);
+  color: var(--mr-playground-text-secondary);
 }
 
 .theme-switcher-button[aria-pressed="true"] {
-  border-color: var(--playground-border);
-  background: var(--playground-surface);
-  color: var(--playground-text);
-  box-shadow: 0 1px 2px var(--playground-shadow-color);
+  border-color: var(--mr-playground-border);
+  background: var(--mr-playground-surface);
+  color: var(--mr-playground-text);
+  box-shadow: 0 1px 2px var(--mr-playground-shadow-color);
 }
 
 .topbar-icon-link {
@@ -589,18 +589,18 @@ body,
 
 .topbar-icon-link:hover,
 .panel-icon-button:hover {
-  border-color: var(--playground-border-strong);
-  background: var(--playground-surface-subtle);
-  color: var(--playground-text);
+  border-color: var(--mr-playground-border-strong);
+  background: var(--mr-playground-surface-subtle);
+  color: var(--mr-playground-text);
 }
 
 .topbar-icon-link:focus-visible,
 .theme-switcher-button:focus-visible,
 .panel-icon-button:focus-visible,
 .source-file-tab:focus-visible {
-  outline: 2px solid var(--playground-accent);
+  outline: 2px solid var(--mr-playground-accent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--playground-focus-ring);
+  box-shadow: 0 0 0 4px var(--mr-playground-focus-ring);
 }
 
 .topbar-icon-link svg {
@@ -612,20 +612,20 @@ body,
 .playground-panel,
 .controls-card,
 .iframe-demo-card {
-  border-color: var(--playground-border);
-  background: var(--playground-surface);
+  border-color: var(--mr-playground-border);
+  background: var(--mr-playground-surface);
   box-shadow: 0 10px 32px
-    color-mix(in oklab, var(--playground-shadow-color) 60%, transparent);
+    color-mix(in oklab, var(--mr-playground-shadow-color) 60%, transparent);
 }
 
 .panel-toolbar,
 .iframe-demo-header {
-  border-color: var(--playground-border);
+  border-color: var(--mr-playground-border);
 }
 
 .site-footer span:first-child,
 .panel-toolbar strong {
-  color: var(--playground-text-secondary);
+  color: var(--mr-playground-text-secondary);
 }
 
 .hero-example-path strong,
@@ -633,29 +633,29 @@ body,
 .eyebrow,
 .panel-kicker,
 .iframe-demo-kicker {
-  color: var(--playground-accent);
+  color: var(--mr-playground-accent);
 }
 
 .documentation-page code,
 .controls-card code {
-  background: var(--playground-accent-surface);
-  color: var(--playground-accent-strong);
+  background: var(--mr-playground-accent-surface);
+  color: var(--mr-playground-accent-strong);
 }
 
 .panel-toolbar,
 .iframe-demo-header {
   background: linear-gradient(
     180deg,
-    var(--playground-surface),
-    var(--playground-surface-subtle)
+    var(--mr-playground-surface),
+    var(--mr-playground-surface-subtle)
   );
 }
 
 .controls-card input,
 .controls-card iframe {
-  border-color: var(--playground-border);
-  background: var(--playground-surface-subtle);
-  color: var(--playground-text);
+  border-color: var(--mr-playground-border);
+  background: var(--mr-playground-surface-subtle);
+  color: var(--mr-playground-text);
 }
 @media (max-width: 760px) {
   .theme-switcher {

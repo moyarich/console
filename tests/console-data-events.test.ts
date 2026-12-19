@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { createConsoleDataController } from "../packages/console/src/data";
-import { createConsoleEventEmitter } from "../packages/console/src/utils/events/createConsoleEventEmitter";
+import {
+  createConsoleDataController,
+  createConsoleEventEmitter,
+} from "@moyarich/console-core";
 
 describe("isolated Console event channels", () => {
   it("never delivers messages from one console producer to another", () => {

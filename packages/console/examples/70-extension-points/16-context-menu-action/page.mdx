@@ -26,4 +26,4 @@ The `contextMenuActions` component prop receives a context with `kind: "console"
 
 Action descriptors support `id`, `label`, `onSelect`, optional `icon`, `ariaLabel`, `variant`, and `separatorBefore`. `visible` and `disabled` accept booleans or context predicates. Custom menu commands participate in Arrow Up/Down, Home, and End navigation. Messages become focusable when custom context or message actions are configured.
 
-For a custom copy command, `formatConsoleObjectForCopy(value)` returns readable JSON when possible, otherwise the object's string form. Pass that text to `writeClipboardText(text)`, which returns a promise and uses the Clipboard API with a fallback when needed.
+For a custom copy command, import `formatConsoleObjectForCopy` and `writeClipboardText` from `@moyarich/console-core`. `formatConsoleObjectForCopy(value)` returns readable JSON when possible, otherwise the object's string form. Pass that text to `writeClipboardText(text)`, which returns a promise and uses the Clipboard API with a fallback when needed.

@@ -5,7 +5,7 @@ import {
   createConsoleAddonManager,
   type ConsoleSurfaceActionContext,
   type ConsoleViewportService,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   IMPERATIVE_SCROLLING_ADDON_ID,
   createImperativeScrollingAddon,

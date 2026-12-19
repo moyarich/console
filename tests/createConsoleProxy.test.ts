@@ -3,7 +3,7 @@ import {
   createConsoleEventEmitter,
   createConsoleProxy,
   type ConsoleMessageData,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 describe("createConsoleProxy", () => {
   it("emits messages and group depth through the event channel", () => {

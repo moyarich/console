@@ -1,9 +1,6 @@
 import { useState } from "react";
-import {
-  Console,
-  createConsoleEventEmitter,
-  useConsoleMessages,
-} from "@moyarich/console";
+import { Console, useConsoleMessages } from "@moyarich/console";
+import { createConsoleEventEmitter } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 export default function ConsoleEventExample() {

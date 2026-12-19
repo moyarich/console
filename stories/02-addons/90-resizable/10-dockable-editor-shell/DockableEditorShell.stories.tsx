@@ -76,15 +76,15 @@ export default function App() {
 `;
 
 const darkResizeTheme = {
-  "--console-resize-separator-line-background-color": "#30363d",
-  "--console-resize-separator-hover-line-background-color": "#6e7681",
-  "--console-resize-separator-active-line-background-color": "#58a6ff",
-  "--console-resize-separator-grip-color": "#8b949e",
-  "--console-resize-separator-active-grip-color": "#58a6ff",
-  "--console-resize-separator-grip-border": "1px solid #3d444d",
-  "--console-resize-separator-grip-background-color": "#21262d",
-  "--console-resize-separator-grip-border-radius": "999px",
-  "--console-resize-separator-grip-box-shadow": "0 2px 8px rgb(0 0 0 / 0.28)",
+  "--mr-console-resize-separator-line-background-color": "#30363d",
+  "--mr-console-resize-separator-hover-line-background-color": "#6e7681",
+  "--mr-console-resize-separator-active-line-background-color": "#58a6ff",
+  "--mr-console-resize-separator-grip-color": "#8b949e",
+  "--mr-console-resize-separator-active-grip-color": "#58a6ff",
+  "--mr-console-resize-separator-grip-border": "1px solid #3d444d",
+  "--mr-console-resize-separator-grip-background-color": "#21262d",
+  "--mr-console-resize-separator-grip-border-radius": "999px",
+  "--mr-console-resize-separator-grip-box-shadow": "0 2px 8px rgb(0 0 0 / 0.28)",
 } as CSSProperties;
 
 function isHorizontalDock(dock: DockPosition) {
@@ -308,8 +308,8 @@ function EditorShell(args: ConsoleMessageModeProps) {
           borderRadius: 10,
           background: "#0d1117",
           boxShadow: "0 16px 40px rgb(0 0 0 / 0.18)",
-          "--console-color-scheme": "dark",
-          "--console-context-menu-color-scheme": "dark",
+          "--mr-console-color-scheme": "dark",
+          "--mr-console-context-menu-color-scheme": "dark",
         } as CSSProperties
       }
     >

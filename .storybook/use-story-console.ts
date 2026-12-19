@@ -1,9 +1,9 @@
+import type { ConsoleMessageModeProps } from "@moyarich/console";
 import {
   createConsoleEventEmitter,
   createConsoleProxy,
   type ConsoleMessageData,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import { useEffect, useMemo, useRef } from "react";
 
 /** Keep the proxy's output in Storybook args, including multiple synchronous events. */

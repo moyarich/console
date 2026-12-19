@@ -10,6 +10,7 @@ import {
 } from "../locale";
 import { Copy, MoreHorizontal, SquareTerminal, Trash2 } from "lucide-react";
 import {
+  forwardRef,
   useCallback,
   useEffect,
   useId,
@@ -51,7 +52,6 @@ import {
   type ConsolePanelAction,
   type ConsoleSurfaceActionContext,
 } from "../actions";
-import { writeClipboardText } from "../utils/browser/clipboard";
 import { ConsoleVirtualList } from "./ConsoleVirtualList";
 import type { ConsoleLinkProvider } from "../links";
 import type { ConsoleValueDisplay } from "../utils/console/valueDisplay";
@@ -76,12 +76,13 @@ import {
 import { useConsoleAddons } from "../hooks/useConsoleAddons";
 import {
   createConsoleDataController,
+  writeClipboardText,
   type ConsoleDataController,
   type ConsoleDataSnapshot,
-} from "../data";
+  type ConsoleScrollOptions,
+} from "@moyarich/console-core";
 import {
   createConsoleViewportController,
-  type ConsoleScrollOptions,
   type ConsoleViewportController,
 } from "../viewport";
 
@@ -171,7 +172,7 @@ interface ConsoleSharedProps {
   contextMenuActions?: readonly ConsoleContextMenuAction[];
   /** Header title. @default Console */
   title?: string;
-  /** Optional header subtitle. Mode-specific defaults are used when omitted. */
+  /** Optional header subtitle. Omitted by default. */
   subtitle?: string;
   /** Message shown when the selected mode has no visible output. */
   emptyMessage?: string;
@@ -1000,11 +1001,7 @@ function ConsoleMessageMode({
     <ConsoleFrame
       {...frameProps}
       mode="console"
-      subtitle={
-        subtitle ??
-        resolveConsoleMessages(frameProps.locale, frameProps.translations)
-          .consoleSubtitle
-      }
+      subtitle={subtitle}
       emptyMessage={
         emptyMessage ??
         resolveConsoleMessages(frameProps.locale, frameProps.translations)
@@ -1146,11 +1143,7 @@ function ConsoleTerminalMode({
     <ConsoleFrame
       {...frameProps}
       mode="terminal"
-      subtitle={
-        subtitle ??
-        resolveConsoleMessages(frameProps.locale, frameProps.translations)
-          .terminalSubtitle
-      }
+      subtitle={subtitle}
       emptyMessage={
         emptyMessage ??
         resolveConsoleMessages(frameProps.locale, frameProps.translations)
@@ -1182,12 +1175,11 @@ function ConsoleTerminalMode({
  * Set `mode="terminal"` for terminal-style entries; omit `mode` (or use
  * `"console"`) for structured {@link ConsoleMessageData} messages.
  */
-export function Console({
-  ref,
+export const Console = forwardRef<ConsoleHandle, ConsoleProps>(function Console({
   onMount,
   onModeChange,
   ...props
-}: ConsoleProps) {
+}, ref) {
   const mode: ConsoleMode = props.mode === "terminal" ? "terminal" : "console";
   const surfaceRef = useRef<HTMLDivElement>(null);
   const viewport = useMemo(
@@ -1303,4 +1295,4 @@ export function Console({
       </ConsoleTextHighlightContext.Provider>
     </ConsoleLocaleContext.Provider>
   );
-}
+});
