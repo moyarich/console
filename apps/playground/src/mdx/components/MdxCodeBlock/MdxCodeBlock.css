@@ -1,15 +1,15 @@
 .mdx-code-block {
-  --_mdx-code-block-border: var(--mdx-code-block-border, #d7deea);
-  --_mdx-code-block-surface: var(--mdx-code-block-surface, #fff);
+  --_mf-mdx-code-block-border: var(--mf-mdx-code-block-border, #d7deea);
+  --_mf-mdx-code-block-surface: var(--mf-mdx-code-block-surface, #fff);
 }
 
 .mdx-code-block {
   width: 100%;
   max-width: 100%;
   overflow: hidden;
-  border: 1px solid var(--_mdx-code-block-border);
+  border: 1px solid var(--_mf-mdx-code-block-border);
   border-radius: 10px;
-  background: var(--_mdx-code-block-surface);
+  background: var(--_mf-mdx-code-block-surface);
 }
 
 .documentation-page .mdx-code-block code {

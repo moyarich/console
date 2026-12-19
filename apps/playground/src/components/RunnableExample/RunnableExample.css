@@ -1,36 +1,36 @@
 :where(.content-stack, .preview-modal, .playground-panel) {
-  --_runnable-example-border: var(--runnable-example-border, #d7deea);
-  --_runnable-example-surface-subtle: var(
-    --runnable-example-surface-subtle,
+  --_mf-runnable-example-border: var(--mf-runnable-example-border, #d7deea);
+  --_mf-runnable-example-surface-subtle: var(
+    --mf-runnable-example-surface-subtle,
     #f8fafc
   );
-  --_runnable-example-text: var(--runnable-example-text, #172033);
-  --_runnable-example-text-muted: var(--runnable-example-text-muted, #667085);
-  --_runnable-example-border-strong: var(
-    --runnable-example-border-strong,
+  --_mf-runnable-example-text: var(--mf-runnable-example-text, #172033);
+  --_mf-runnable-example-text-muted: var(--mf-runnable-example-text-muted, #667085);
+  --_mf-runnable-example-border-strong: var(
+    --mf-runnable-example-border-strong,
     #aeb9ca
   );
-  --_runnable-example-surface-muted: var(
-    --runnable-example-surface-muted,
+  --_mf-runnable-example-surface-muted: var(
+    --mf-runnable-example-surface-muted,
     #f1f5f9
   );
-  --_runnable-example-text-secondary: var(
-    --runnable-example-text-secondary,
+  --_mf-runnable-example-text-secondary: var(
+    --mf-runnable-example-text-secondary,
     #475467
   );
-  --_runnable-example-accent: var(--runnable-example-accent, #635bff);
-  --_runnable-example-accent-strong: var(
-    --runnable-example-accent-strong,
+  --_mf-runnable-example-accent: var(--mf-runnable-example-accent, #635bff);
+  --_mf-runnable-example-accent-strong: var(
+    --mf-runnable-example-accent-strong,
     #4f46e5
   );
-  --_runnable-example-surface: var(--runnable-example-surface, #fff);
-  --_runnable-example-shadow-color: var(
-    --runnable-example-shadow-color,
+  --_mf-runnable-example-surface: var(--mf-runnable-example-surface, #fff);
+  --_mf-runnable-example-shadow-color: var(
+    --mf-runnable-example-shadow-color,
     rgb(17 24 39 / 0.1)
   );
-  --_runnable-example-success: var(--runnable-example-success, #009162);
-  --_runnable-example-danger: var(--runnable-example-danger, #b42318);
-  --_runnable-example-warning: var(--runnable-example-warning, #b54708);
+  --_mf-runnable-example-success: var(--mf-runnable-example-success, #009162);
+  --_mf-runnable-example-danger: var(--mf-runnable-example-danger, #b42318);
+  --_mf-runnable-example-warning: var(--mf-runnable-example-warning, #b54708);
 }
 
 .content-stack {
@@ -663,89 +663,89 @@
 }
 
 .source-panel {
-  border-color: light-dark(var(--_runnable-example-border, #d7deea), #2c3545);
+  border-color: light-dark(var(--_mf-runnable-example-border, #d7deea), #2c3545);
   background: light-dark(#ffffff, #151b26);
 }
 
 .source-toolbar {
   border-bottom-color: light-dark(
-    var(--_runnable-example-border, #d7deea),
+    var(--_mf-runnable-example-border, #d7deea),
     #283142
   );
   background: light-dark(
-    var(--_runnable-example-surface-subtle, #f8fafc),
+    var(--_mf-runnable-example-surface-subtle, #f8fafc),
     #1b2230
   );
 }
 
 .source-toolbar strong {
-  color: light-dark(var(--_runnable-example-text, #172033), #f8fafc);
+  color: light-dark(var(--_mf-runnable-example-text, #172033), #f8fafc);
 }
 
 .source-toolbar .panel-kicker {
-  color: light-dark(var(--_runnable-example-text-muted, #667085), #8994a6);
+  color: light-dark(var(--_mf-runnable-example-text-muted, #667085), #8994a6);
 }
 
 .source-action-button {
   border-color: light-dark(
-    var(--_runnable-example-border-strong, #aeb9ca),
+    var(--_mf-runnable-example-border-strong, #aeb9ca),
     #3b4658
   );
   background: light-dark(
-    var(--_runnable-example-surface-muted, #f1f5f9),
+    var(--_mf-runnable-example-surface-muted, #f1f5f9),
     #252e3d
   );
-  color: light-dark(var(--_runnable-example-text-secondary, #475467), #d6deea);
+  color: light-dark(var(--_mf-runnable-example-text-secondary, #475467), #d6deea);
 }
 
 .source-action-button:hover:not(:disabled) {
   border-color: light-dark(
-    var(--_runnable-example-border-strong, #aeb9ca),
+    var(--_mf-runnable-example-border-strong, #aeb9ca),
     #52627a
   );
   background: light-dark(
-    var(--_runnable-example-surface-subtle, #f8fafc),
+    var(--_mf-runnable-example-surface-subtle, #f8fafc),
     #2c3647
   );
 }
 
 .run-source-button {
-  border-color: var(--_runnable-example-accent, #635bff);
-  background: var(--_runnable-example-accent, #635bff);
+  border-color: var(--_mf-runnable-example-accent, #635bff);
+  background: var(--_mf-runnable-example-accent, #635bff);
   color: #fff;
 }
 
 .run-source-button:hover:not(:disabled) {
-  border-color: var(--_runnable-example-accent-strong, #4f46e5);
-  background: var(--_runnable-example-accent-strong, #4f46e5);
+  border-color: var(--_mf-runnable-example-accent-strong, #4f46e5);
+  background: var(--_mf-runnable-example-accent-strong, #4f46e5);
 }
 
 .source-file-tabs {
   border-bottom-color: light-dark(
-    var(--_runnable-example-border, #d7deea),
+    var(--_mf-runnable-example-border, #d7deea),
     #283142
   );
   background: light-dark(
-    var(--_runnable-example-surface-subtle, #f8fafc),
+    var(--_mf-runnable-example-surface-subtle, #f8fafc),
     #151b26
   );
 }
 
 .source-file-tab {
-  color: light-dark(var(--_runnable-example-text-muted, #667085), #8994a6);
+  color: light-dark(var(--_mf-runnable-example-text-muted, #667085), #8994a6);
 }
 
 .source-file-tab:hover {
   background: light-dark(
-    var(--_runnable-example-surface-muted, #f1f5f9),
+    var(--_mf-runnable-example-surface-muted, #f1f5f9),
     #202938
   );
-  color: light-dark(var(--_runnable-example-text, #172033), #d6deea);
+  color: light-dark(var(--_mf-runnable-example-text, #172033), #d6deea);
 }
 
 .source-file-tab.active {
   background: light-dark(#ffffff, #1e1e1e);
-  color: light-dark(var(--_runnable-example-text, #172033), #f8fafc);
+  color: light-dark(var(--_mf-runnable-example-text, #172033), #f8fafc);
 }
 
 .example-source-editor,
@@ -754,7 +754,7 @@
 }
 
 .editor-loading {
-  color: light-dark(var(--_runnable-example-text-muted, #667085), #cbd5e1);
+  color: light-dark(var(--_mf-runnable-example-text-muted, #667085), #cbd5e1);
 }
 
 .preview-stage {
@@ -763,58 +763,58 @@
       circle at 50% 0%,
       color-mix(
         in oklab,
-        var(--_runnable-example-accent, #635bff) 5%,
+        var(--_mf-runnable-example-accent, #635bff) 5%,
         transparent
       ),
       transparent 24rem
     ),
-    var(--_runnable-example-surface-subtle, #f8fafc);
+    var(--_mf-runnable-example-surface-subtle, #f8fafc);
 }
 
 .preview-stage button:not([class^="console-"]):not([class*=" console-"]) {
-  border-color: var(--_runnable-example-border, #d7deea);
-  background: var(--_runnable-example-surface, #fff);
-  color: var(--_runnable-example-text-secondary, #475467);
+  border-color: var(--_mf-runnable-example-border, #d7deea);
+  background: var(--_mf-runnable-example-surface, #fff);
+  color: var(--_mf-runnable-example-text-secondary, #475467);
   box-shadow: 0 1px 2px
-    var(--_runnable-example-shadow-color, rgb(17 24 39 / 0.1));
+    var(--_mf-runnable-example-shadow-color, rgb(17 24 39 / 0.1));
 }
 
 .preview-stage
   button:not([class^="console-"]):not([class*=" console-"]):hover:not(
     :disabled
   ) {
-  border-color: var(--_runnable-example-border-strong, #aeb9ca);
-  background: var(--_runnable-example-surface-muted, #f1f5f9);
-  color: var(--_runnable-example-text, #172033);
+  border-color: var(--_mf-runnable-example-border-strong, #aeb9ca);
+  background: var(--_mf-runnable-example-surface-muted, #f1f5f9);
+  color: var(--_mf-runnable-example-text, #172033);
 }
 
 .live-badge {
   border-color: color-mix(
     in oklab,
-    var(--_runnable-example-success, #009162) 28%,
-    var(--_runnable-example-surface, #fff) 72%
+    var(--_mf-runnable-example-success, #009162) 28%,
+    var(--_mf-runnable-example-surface, #fff) 72%
   );
   background: color-mix(
     in oklab,
-    var(--_runnable-example-success, #009162) 10%,
-    var(--_runnable-example-surface, #fff) 90%
+    var(--_mf-runnable-example-success, #009162) 10%,
+    var(--_mf-runnable-example-surface, #fff) 90%
   );
-  color: var(--_runnable-example-success, #009162);
+  color: var(--_mf-runnable-example-success, #009162);
 }
 
 .live-dot {
-  background: var(--_runnable-example-success, #009162);
+  background: var(--_mf-runnable-example-success, #009162);
   box-shadow: 0 0 0 3px
     color-mix(
       in oklab,
-      var(--_runnable-example-success, #009162) 16%,
+      var(--_mf-runnable-example-success, #009162) 16%,
       transparent
     );
 }
 
 .preview-modal .preview-panel,
 .preview-modal .panel-icon-button {
-  border-color: var(--_runnable-example-border, #d7deea);
+  border-color: var(--_mf-runnable-example-border, #d7deea);
 }
 
 .preview-modal .preview-panel {
@@ -822,48 +822,48 @@
 }
 
 .preview-modal .panel-icon-button {
-  background: var(--_runnable-example-surface, #fff);
-  color: var(--_runnable-example-text-secondary, #475467);
+  background: var(--_mf-runnable-example-surface, #fff);
+  color: var(--_mf-runnable-example-text-secondary, #475467);
 }
 
 .preview-modal .panel-icon-button:hover {
   border-color: color-mix(
     in oklab,
-    var(--_runnable-example-danger, #b42318) 38%,
-    var(--_runnable-example-border, #d7deea) 62%
+    var(--_mf-runnable-example-danger, #b42318) 38%,
+    var(--_mf-runnable-example-border, #d7deea) 62%
   );
   background: color-mix(
     in oklab,
-    var(--_runnable-example-danger, #b42318) 8%,
-    var(--_runnable-example-surface, #fff) 92%
+    var(--_mf-runnable-example-danger, #b42318) 8%,
+    var(--_mf-runnable-example-surface, #fff) 92%
   );
-  color: var(--_runnable-example-danger, #b42318);
+  color: var(--_mf-runnable-example-danger, #b42318);
 }
 
 .runtime-error {
   border-color: color-mix(
     in oklab,
-    var(--_runnable-example-danger, #b42318) 34%,
-    var(--_runnable-example-surface, #fff) 66%
+    var(--_mf-runnable-example-danger, #b42318) 34%,
+    var(--_mf-runnable-example-surface, #fff) 66%
   );
   background: color-mix(
     in oklab,
-    var(--_runnable-example-danger, #b42318) 8%,
-    var(--_runnable-example-surface, #fff) 92%
+    var(--_mf-runnable-example-danger, #b42318) 8%,
+    var(--_mf-runnable-example-surface, #fff) 92%
   );
-  color: var(--_runnable-example-danger, #b42318);
+  color: var(--_mf-runnable-example-danger, #b42318);
 }
 
 .compile-error {
   border-color: color-mix(
     in oklab,
-    var(--_runnable-example-warning, #b54708) 34%,
-    var(--_runnable-example-surface, #fff) 66%
+    var(--_mf-runnable-example-warning, #b54708) 34%,
+    var(--_mf-runnable-example-surface, #fff) 66%
   );
   background: color-mix(
     in oklab,
-    var(--_runnable-example-warning, #b54708) 8%,
-    var(--_runnable-example-surface, #fff) 92%
+    var(--_mf-runnable-example-warning, #b54708) 8%,
+    var(--_mf-runnable-example-surface, #fff) 92%
   );
-  color: var(--_runnable-example-warning, #b54708);
+  color: var(--_mf-runnable-example-warning, #b54708);
 }
