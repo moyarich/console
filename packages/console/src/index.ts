@@ -15,17 +15,9 @@ export {
 } from "./addons";
 export type {
   ConsoleAddon,
-  ConsoleAddonCleanup,
-  ConsoleAddonHost,
   ConsoleAddonManager,
   ConsoleCapability,
-  ConsoleCapabilityRegistry,
-  ConsoleDisposable,
-  ConsoleDisposableScope,
-  ConsoleExtensionComposition,
   ConsoleExtensionPoint,
-  ConsoleExtensionRegistrationOptions,
-  ConsoleExtensionRegistry,
   ConsoleOutputEntryDecorator,
   ConsoleOutputEntryDecoratorContext,
   ConsoleFrameDecorator,
@@ -43,9 +35,7 @@ export type {
   ConsolePanelElement,
   ConsolePanelElementContext,
   ConsolePanelElementPlacement,
-  ConsoleServiceRegistry,
   ConsoleServiceToken,
-  CreateConsoleAddonManagerOptions,
 } from "./addons";
 export { Console } from "./components/Console";
 export {
