@@ -76,10 +76,10 @@ describe("console theme CSS", () => {
     };
     for (const [property, fallback] of Object.entries(dimensions)) {
       expect(styles).toContain(
-        `--_mf-console-panel-${property}: var(--mf-console-panel-${property}, ${fallback});`,
+        `--_mr-console-panel-${property}: var(--mr-console-panel-${property}, ${fallback});`,
       );
       expect(styles).toContain(
-        `${property}: var(--_mf-console-panel-${property});`,
+        `${property}: var(--_mr-console-panel-${property});`,
       );
     }
   });
@@ -105,7 +105,7 @@ describe("console theme CSS", () => {
   });
 
   it("keeps public console custom properties as inputs", () => {
-    const publicAssignments = styles.match(/^\s*--mf-console-[\w-]+\s*:/gm);
+    const publicAssignments = styles.match(/^\s*--mr-console-[\w-]+\s*:/gm);
 
     expect(publicAssignments).toBeNull();
   });
