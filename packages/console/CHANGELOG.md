@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Remove default descriptive subtitles; consolidate serialization in console-core.
+
 ## 0.2.0
 
 ### Changed

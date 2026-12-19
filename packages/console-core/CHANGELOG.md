@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Provide a single shared serialization and deserialization implementation for values, messages and events.
+
 ## 0.2.0
 
 ### Changed
