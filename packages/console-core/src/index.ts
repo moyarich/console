@@ -618,20 +618,9 @@ export function createConsoleAddonManager(
 }
 
 /** Structured console message method understood by console hosts. */
-export type ConsoleMethod =
-  | "log"
-  | "debug"
-  | "info"
-  | "warn"
-  | "error"
-  | "assert"
-  | "dir"
-  | "table"
-  | "count"
-  | "timeEnd"
-  | "trace"
-  | "group"
-  | "groupCollapsed";
+export * from "./consoleMethods";
+import type { ConsoleMethod } from "./consoleMethods";
+export * from "./envelope";
 
 /** Rendering/data mode understood by console hosts. */
 export type ConsoleMode = "console" | "terminal";
