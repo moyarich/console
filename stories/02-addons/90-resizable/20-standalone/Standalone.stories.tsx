@@ -34,25 +34,25 @@ const messages: ConsoleMessageData[] = Array.from(
 );
 
 const resizeTheme = {
-  "--console-panel-width": "100%",
-  "--console-panel-height": "100%",
-  "--console-panel-min-width": "0",
-  "--console-panel-min-height": "0",
-  "--console-resize-separator-line-background-color":
+  "--mf-console-panel-width": "100%",
+  "--mf-console-panel-height": "100%",
+  "--mf-console-panel-min-width": "0",
+  "--mf-console-panel-min-height": "0",
+  "--mf-console-resize-separator-line-background-color":
     "light-dark(#d0d5dd, #475467)",
-  "--console-resize-separator-hover-line-background-color":
+  "--mf-console-resize-separator-hover-line-background-color":
     "light-dark(#98a2b3, #667085)",
-  "--console-resize-separator-active-line-background-color":
+  "--mf-console-resize-separator-active-line-background-color":
     "light-dark(#475467, #d0d5dd)",
-  "--console-resize-separator-grip-color": "light-dark(#667085, #98a2b3)",
-  "--console-resize-separator-active-grip-color":
+  "--mf-console-resize-separator-grip-color": "light-dark(#667085, #98a2b3)",
+  "--mf-console-resize-separator-active-grip-color":
     "light-dark(#344054, #eaecf0)",
-  "--console-resize-separator-grip-border":
+  "--mf-console-resize-separator-grip-border":
     "1px solid light-dark(#d0d5dd, #475467)",
-  "--console-resize-separator-grip-background-color":
+  "--mf-console-resize-separator-grip-background-color":
     "light-dark(#ffffff, #1d2939)",
-  "--console-resize-separator-grip-border-radius": "999px",
-  "--console-resize-separator-grip-box-shadow":
+  "--mf-console-resize-separator-grip-border-radius": "999px",
+  "--mf-console-resize-separator-grip-box-shadow":
     "0 2px 8px rgb(16 24 40 / 0.14)",
 } as CSSProperties;
 
