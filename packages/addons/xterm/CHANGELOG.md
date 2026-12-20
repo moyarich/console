@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2
+## 0.3.0
 
 - Use console-core terminal types directly instead of depending on the React Console package.
 
