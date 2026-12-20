@@ -56,7 +56,7 @@
   "publisher": "moyarich",
   "author": "Moya Richards",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "private": false,
   "keywords": [
