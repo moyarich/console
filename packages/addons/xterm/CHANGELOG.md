@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Use console-core terminal types directly instead of depending on the React Console package.
+
 ## 0.2.1
 
 ### Fixed

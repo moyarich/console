@@ -1,11 +1,8 @@
 import { useMemo } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Console,
-  type ConsoleMessageModeProps,
-  type ConsoleMessageData,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import {
   createConsoleFilteringAddon,
   createConsoleFilteringController,

@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import type {
   ConsoleContextMenuAction,
-  ConsoleContextMenuActionContext,
   ConsoleMessageAction,
+} from "@moyarich/console";
+import type {
+  ConsoleContextMenuActionContext,
   ConsoleMessageActionContext,
   ConsoleMessageData,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import { resolveConsoleActions } from "../packages/console/src/actions";
 
 describe("console actions", () => {

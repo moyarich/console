@@ -1,5 +1,5 @@
 import { createContext, type MouseEvent } from "react";
-import type { ConsoleMessageData } from "../types";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 /** Imperative context-menu API exposed to console value/message descendants. */
 export interface ConsoleContextMenuApi {

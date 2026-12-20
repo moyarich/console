@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { Console, type ConsoleProcessOutputProcessor } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleProcessOutputProcessor } from "@moyarich/console-core";
 import { createConsoleDataExportAddon } from "@moyarich/console-addon-data-export";
 import "@moyarich/console/styles.css";
 

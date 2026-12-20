@@ -1,7 +1,7 @@
 import {
   createConsoleEventEmitter,
   createConsoleProxy,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 export function createEventRuntime() {
   const events = createConsoleEventEmitter();

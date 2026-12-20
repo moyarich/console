@@ -3,11 +3,8 @@ import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
-import {
-  Console,
-  type ConsoleMessageData,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createConsolePersistenceAddon } from "@moyarich/console-addon-persistence";
 
 const initialMessages: ConsoleMessageData[] = [

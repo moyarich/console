@@ -6,10 +6,12 @@ import {
   ConsoleLinkedText,
   ConsoleStdout,
   type ConsoleHandle,
-  type ConsoleLinkProvider,
-  type ConsoleMessageData,
-  type ConsoleProcessOutputProcessor,
 } from "@moyarich/console";
+import type {
+  ConsoleLinkProvider,
+  ConsoleMessageData,
+  ConsoleProcessOutputProcessor,
+} from "@moyarich/console-core";
 import { webLinkProvider } from "@moyarich/console-addon-links";
 
 function renderConsole(messages: ConsoleMessageData[], error = "") {
@@ -279,7 +281,7 @@ describe("Console rendering", () => {
     expect(html).toContain("red");
     expect(html).toContain("rgb(255, 0, 0)");
     expect(html).toContain("plain stdout");
-    expect(html).toContain("ANSI-aware process output");
+    expect(html).not.toContain("ANSI-aware process output");
     expect(html).toContain('data-stream="stderr"');
     expect(html).toContain("console-copy-output-button");
     expect(html).toContain("Copy output");

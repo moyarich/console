@@ -2,13 +2,13 @@ import {
   CAPTURED_CONSOLE_METHODS,
   getConsoleMessageMethod,
   isDirectConsoleMethod,
-} from "../../../consoleMethods";
+} from "./consoleMethods";
 import type {
   ConsoleMessageData,
   ConsoleMethod,
   DirOptions,
-} from "../../../types";
-import type { ConsoleEventEmitter } from "../../events/createConsoleEventEmitter";
+} from "./index";
+import type { ConsoleEventEmitter } from "./createConsoleEventEmitter";
 
 /** Configuration for {@link createConsoleProxy}. */
 export interface CreateConsoleProxyOptions {

@@ -2,7 +2,7 @@ import type Anser from "anser";
 import type {
   ConsoleStructuredOutputParser as CoreConsoleStructuredOutputParser,
   ConsoleStructuredOutputParserContext as CoreConsoleStructuredOutputParserContext,
-} from "../../addons";
+} from "@moyarich/console-core";
 
 /** One token produced by Anser's ANSI parser. */
 export type AnserToken = ReturnType<typeof Anser.ansiToJson>[number];

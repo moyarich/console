@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createConsoleDiagnosticsAddon } from "@moyarich/console-addon-diagnostics";
 import "@moyarich/console/styles.css";
 

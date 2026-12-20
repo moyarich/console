@@ -1,120 +1,34 @@
 import Anser from "anser";
-import type { ConsoleLink } from "./links";
+import type {
+  ConsoleOutputStream,
+  ConsoleProcessOutputMetadata,
+  ConsoleStdoutEntry,
+  ConsoleProcessOutput,
+  ConsoleProcessControlEvent,
+  ConsoleProcessControlOutput,
+  ConsoleProcessControlParserContext,
+  ConsoleProcessControlParser,
+  ConsoleProcessOutputProcessorContext,
+  ConsoleProcessOutputProcessorResult,
+  ConsoleProcessOutputProcessor,
+  ConsoleResolvedProcessOutputEntry,
+} from "@moyarich/console-core";
 
-/** Process stream associated with an ANSI/process-output entry. */
-export type ConsoleOutputStream = "stdout" | "stderr";
-
-/** Arbitrary processor-produced metadata owned by the host or plugin. */
-export type ConsoleProcessOutputMetadata = Readonly<Record<string, unknown>>;
-
-/** One ANSI/process-output entry with optional identity, stream, and metadata. */
-export interface ConsoleStdoutEntry {
-  /** Optional stable key for the rendered entry. */
-  id?: string;
-  /** Raw ANSI or plain-text chunk. */
-  data: string;
-  /** Optional stdout/stderr classification. */
-  stream?: ConsoleOutputStream;
-  /** Optional descriptive metadata carried into the processor pipeline. */
-  metadata?: ConsoleProcessOutputMetadata;
-}
-
-/** Immutable process-output state passed from one processor to the next. */
-export interface ConsoleProcessOutput {
-  /** Current ANSI or plain-text data after earlier processors. */
-  readonly data: string;
-  /** Optional structured value promoted by a processor. */
-  readonly structuredValue?: unknown;
-  /** Link ranges produced by processors for the current text. */
-  readonly links?: readonly ConsoleLink[];
-  /** Metadata accumulated from the source entry and earlier processors. */
-  readonly metadata: ConsoleProcessOutputMetadata;
-}
-
-/** Semantic event extracted from raw process-control sequences. */
-export interface ConsoleProcessControlEvent {
-  readonly type: string;
-  readonly data?: Readonly<Record<string, unknown>>;
-}
-
-/** Current printable chunk state passed through raw process-control parsers. */
-export interface ConsoleProcessControlOutput {
-  readonly data: string;
-  readonly metadata: ConsoleProcessOutputMetadata;
-}
-
-/** Context for one raw process chunk before line normalization. */
-export interface ConsoleProcessControlParserContext {
-  readonly output: ConsoleProcessControlOutput;
-  readonly entry: ConsoleStdoutEntry | string;
-  readonly index: number;
-  readonly id?: string;
-  readonly stream?: ConsoleOutputStream;
-}
-
-/** Patch produced by a raw process-control parser. */
-export interface ConsoleProcessControlParserResult {
-  data?: string;
-  metadata?: Readonly<Record<string, unknown>>;
-  events?: readonly ConsoleProcessControlEvent[];
-  omit?: boolean;
-}
-
-/**
- * Stateful parser for semantic process-control sequences.
- *
- * Parsers run against raw chunks before carriage-return/newline normalization.
- * The host calls reset before replaying the retained chunk set.
- */
-export interface ConsoleProcessControlParser {
-  readonly id?: string;
-  parse(
-    context: ConsoleProcessControlParserContext,
-  ): ConsoleProcessControlParserResult | undefined | void;
-  reset?(): void;
-}
-
-/** Context supplied to each process-output processor. */
-export interface ConsoleProcessOutputProcessorContext {
-  /** Current immutable process output after earlier processors. */
-  readonly output: ConsoleProcessOutput;
-  /** Logical process-output entry after core CR/newline normalization. */
-  readonly entry: ConsoleStdoutEntry | string;
-  /** Zero-based entry index. */
-  readonly index: number;
-  /** ANSI-stripped text for the current transformed data. */
-  readonly text: string;
-  /** Stable entry id when one was supplied. */
-  readonly id?: string;
-  /** stdout/stderr metadata when one was supplied. */
-  readonly stream?: ConsoleOutputStream;
-}
-
-/** Patch returned by a process-output processor. */
-export interface ConsoleProcessOutputProcessorResult {
-  /** Replacement ANSI/plain-text data for subsequent processors and rendering. */
-  data?: string;
-  /** Structured value to render instead of text. Use an explicit undefined to clear one. */
-  structuredValue?: unknown;
-  /** Link ranges for the current processor output text. */
-  links?: readonly ConsoleLink[];
-  /** Metadata merged over metadata accumulated by earlier processors. */
-  metadata?: Readonly<Record<string, unknown>>;
-}
-
-/**
- * Ordered plugin that can transform or enrich one process-output entry.
- *
- * Processors should return only the fields they want to change. Returning
- * undefined leaves the current state untouched.
- */
-export interface ConsoleProcessOutputProcessor {
-  /** Optional identifier useful to hosts for diagnostics and composition. */
-  readonly id?: string;
-  process(
-    context: ConsoleProcessOutputProcessorContext,
-  ): ConsoleProcessOutputProcessorResult | undefined | void;
-}
+export type {
+  ConsoleOutputStream,
+  ConsoleProcessOutputMetadata,
+  ConsoleStdoutEntry,
+  ConsoleProcessOutput,
+  ConsoleProcessControlEvent,
+  ConsoleProcessControlOutput,
+  ConsoleProcessControlParserContext,
+  ConsoleProcessControlParserResult,
+  ConsoleProcessControlParser,
+  ConsoleProcessOutputProcessorContext,
+  ConsoleProcessOutputProcessorResult,
+  ConsoleProcessOutputProcessor,
+  ConsoleResolvedProcessOutputEntry,
+} from "@moyarich/console-core";
 
 const EMPTY_METADATA: ConsoleProcessOutputMetadata = Object.freeze({});
 
@@ -465,12 +379,6 @@ export function resolveConsoleProcessControls(
     entries: printableEntries,
     events: Object.freeze([...events]),
   };
-}
-
-/** One logical process-output entry after normalization and processors. */
-export interface ConsoleResolvedProcessOutputEntry {
-  readonly entry: ConsoleStdoutEntry;
-  readonly output: ConsoleProcessOutput;
 }
 
 /**

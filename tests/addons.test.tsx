@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { Console } from "@moyarich/console";
 import {
-  Console,
   consoleCapabilities,
   consoleExtensionPoints,
   consoleServices,
@@ -11,7 +11,7 @@ import {
   createConsoleServiceToken,
   type ConsoleAddon,
   type ConsoleViewportService,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 describe("console addon API", () => {
   it("orders extension contributions by priority then registration order", () => {

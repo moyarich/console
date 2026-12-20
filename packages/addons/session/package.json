@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-session",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Versioned Console session snapshot and restore helpers",
   "license": "MIT",
   "type": "module",
@@ -30,12 +30,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@moyarich/console": "^0.2.0"
+    "@moyarich/console-core": "^0.2.1"
   },
   "devDependencies": {
-    "@moyarich/console": "0.2.0",
     "typescript": "^5.9.2",
-    "vite": "^7.1.5"
+    "vite": "^7.1.5",
+    "@moyarich/console-core": "0.2.1"
   },
   "repository": {
     "type": "git",

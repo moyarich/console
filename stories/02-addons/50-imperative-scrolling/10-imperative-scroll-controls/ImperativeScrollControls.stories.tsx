@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Console,
   type ConsoleHandle,
-  type ConsoleMessageData,
   type ConsoleMessageModeProps,
 } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createImperativeScrollingAddon } from "@moyarich/console-addon-imperative-scrolling";
 
 const messages: ConsoleMessageData[] = Array.from(

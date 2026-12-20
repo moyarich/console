@@ -1,5 +1,5 @@
 import EventEmitter from "eventemitter3";
-import type { ConsoleMessageData } from "../../types";
+import type { ConsoleMessageData } from "./index";
 
 /** Event names emitted by a Console event emitter. */
 export type ConsoleEventName = "message" | "clear";

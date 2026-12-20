@@ -1,10 +1,10 @@
 import { useState } from "react";
 import {
   Console,
-  type ConsoleMessageData,
   type ConsoleValueDisplay,
   type ConsoleValueRenderer,
 } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const circular: Record<string, unknown> = { name: "Cycle" };
 circular.self = circular;

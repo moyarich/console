@@ -1,6 +1,6 @@
 import { resolveAddonMessages, type AddonTranslations } from "./localization";
 import { Fragment } from "react";
-import type { ConsoleMessageData } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 function displayValue(value: unknown): string {
   if (typeof value === "string") return value;

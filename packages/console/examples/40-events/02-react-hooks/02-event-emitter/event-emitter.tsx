@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import { createEventRuntime } from "./event-runtime";
 import "@moyarich/console/styles.css";
 

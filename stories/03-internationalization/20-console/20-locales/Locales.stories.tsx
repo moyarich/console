@@ -1,10 +1,7 @@
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Console,
-  type ConsoleMessageData,
-  type ConsoleMessageModeProps,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const messages: ConsoleMessageData[] = [
   { method: "log", depth: 0, data: ["Application started", { ready: true }] },

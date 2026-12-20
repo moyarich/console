@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
-import { Console, type ConsoleMessageData } from "@moyarich/console";
+import { Console } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 type ConsoleThemeStyle = CSSProperties &
-  Partial<Record<`--console-${string}`, string>>;
+  Partial<Record<`--mr-console-${string}`, string>>;
 
 const messages: ConsoleMessageData[] = [
   {
@@ -21,15 +22,15 @@ const messages: ConsoleMessageData[] = [
 ];
 
 const theme: ConsoleThemeStyle = {
-  "--console-panel-background-color": "#ffffff",
-  "--console-panel-color": "#172033",
-  "--console-panel-border": "1px solid #d8dee8",
-  "--console-background-color": "#f8fafc",
-  "--console-color": "#172033",
-  "--console-string-color": "#b42318",
-  "--console-number-color": "#175cd3",
-  "--console-error-background-color": "#fef3f2",
-  "--console-error-color": "#912018",
+  "--mr-console-panel-background-color": "#ffffff",
+  "--mr-console-panel-color": "#172033",
+  "--mr-console-panel-border": "1px solid #d8dee8",
+  "--mr-console-background-color": "#f8fafc",
+  "--mr-console-color": "#172033",
+  "--mr-console-string-color": "#b42318",
+  "--mr-console-number-color": "#175cd3",
+  "--mr-console-error-background-color": "#fef3f2",
+  "--mr-console-error-color": "#912018",
 };
 
 export default function CustomTokensExample() {

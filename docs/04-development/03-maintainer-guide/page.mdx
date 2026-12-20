@@ -110,24 +110,19 @@ packages/console/src/components/ConsoleMessage.tsx
 packages/console/src/components/ConsoleValue.tsx
 packages/console/src/components/ConsoleTable.tsx
 packages/console/src/links.tsx
-packages/console/src/utils/browser/
 packages/console/src/utils/console/
-packages/console/src/utils/events/
 packages/console/src/utils/terminal/
-packages/console/src/utils/transport/
+packages/console-core/src/
 ```
 
 Keep component modules focused on React rendering, state, refs, effects, and event wiring. Component-independent helpers belong in domain utility directories:
 
-- `utils/browser/` for browser-platform helpers such as clipboard access
-- `utils/console/` for shared structured-console value/object behavior and console copy formatting
+- `utils/console/` for React-host structured-console value/object inspection
 - `utils/console/contextMenu/` for context-menu geometry and event-position helpers
-- `utils/console/runtime/` for console capture/proxy runtime behavior
 - `utils/console/style/` for console theme variables/types, theme extraction, and renderer CSS-class mapping
 - `utils/console/table/` for `console.table()` normalization, row shaping, column collection, and table-specific types
-- `utils/events/` for the package event emitter and event-routing helpers
 - `utils/terminal/` for ANSI/process-output behavior such as token styling/ranges and structured-output parsing
-- `utils/transport/` for envelope validation, serialization, postMessage, and WebSocket adapters
+- `packages/console-core/src/` for capture, console proxies, event routing, envelope validation, serialization, transport adapters, data controllers, method registry, and copy utilities
 
 Prefer domain subdirectories over leaf modules directly under `utils/`. Add a root-level utility file only when the behavior is genuinely domain-neutral and shared across multiple utility domains.
 
@@ -140,11 +135,7 @@ Avoid aliased function wrappers that merely rename an existing implementation, f
 Utility barrels are published as secondary entry points:
 
 ```ts
-import {
-  normalizeConsoleValue,
-  objectEntries,
-  collectColumns,
-} from "@moyarich/console/utils/console";
+import { objectEntries, collectColumns } from "@moyarich/console/utils/console";
 
 import {
   getAnsiTokenRanges,
@@ -400,7 +391,7 @@ Renaming only a numeric prefix changes order without changing the example `id`. 
 
 `packages/console-core` provides the portable addon SDK: lifecycle, registries, capabilities, shared service and extension-point tokens, and addon-facing contracts.
 
-`packages/console` is the React host implementation and may re-export core APIs.
+`packages/console` is the React host implementation. Import runtime capture, proxies, event emitters, transport adapters, serialization, method registry, data and viewport contracts, and copy helpers from `@moyarich/console-core` directly.
 
 Dependency guidance:
 

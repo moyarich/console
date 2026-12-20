@@ -3,14 +3,14 @@ import {
   CONSOLE_TRANSPORT_TYPE,
   CONSOLE_TRANSPORT_VERSION,
   createConsoleEventEmitter,
-  isConsoleEnvelope,
   deserializeConsoleValue,
+  isConsoleEnvelope,
   listenForConsoleWebSocket,
   serializeConsoleEvent,
   serializeConsoleValue,
   type ConsoleEvent,
   type ConsoleWebSocketLike,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 describe("console transport", () => {
   const event: ConsoleEvent = {

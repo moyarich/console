@@ -3,7 +3,7 @@ import {
   createConsoleServiceToken,
   type ConsoleAddon,
   type ConsoleDataService,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   deserializeConsoleMessage,
   serializeConsoleMessage,
@@ -11,7 +11,7 @@ import {
   deserializeConsoleValue,
   type ConsoleMessageData,
   type ConsoleStdoutEntry,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 export const CONSOLE_SESSION_TYPE = "MOYARICH_CONSOLE_SESSION" as const;
 export const CONSOLE_SESSION_VERSION = 1 as const;

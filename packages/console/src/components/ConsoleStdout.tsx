@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ConsoleVirtualList } from "./ConsoleVirtualList";
-import type { ConsoleOutputEntryDecorator } from "../addons";
+import type { ConsoleOutputEntryDecorator } from "@moyarich/console-core";
 import { decorateConsoleOutputEntry } from "../outputEntryDecorator";
 import { ConsoleValue } from "./ConsoleValue";
 import type { ConsoleValueRenderer } from "../renderers";

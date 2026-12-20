@@ -3,7 +3,7 @@ label: "Console proxy"
 description: "Create a console-compatible producer for sandboxed or evaluated code."
 ---
 
-`createConsoleProxy()` returns a console-compatible object without patching the page's real console. It publishes `message` and `clear` events into the provided `ConsoleEventEmitter`; storage and rendering stay outside the proxy.
+`createConsoleProxy()` from `@moyarich/console-core` returns a console-compatible object without patching the page's real console. It publishes `message` and `clear` events into the provided `ConsoleEventEmitter`; storage and rendering stay outside the proxy.
 
 See [Console proxy events](#/package-console/events/console-proxy).
 

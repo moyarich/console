@@ -65,6 +65,25 @@ const resizableAddonPackage = JSON.parse(
 };
 
 describe("console theme CSS", () => {
+  it("resolves all panel dimensions from public theme inputs", () => {
+    const dimensions = {
+      width: "100%",
+      height: "auto",
+      "min-width": "0",
+      "min-height": "0",
+      "max-width": "100%",
+      "max-height": "none",
+    };
+    for (const [property, fallback] of Object.entries(dimensions)) {
+      expect(styles).toContain(
+        `--_mr-console-panel-${property}: var(--mr-console-panel-${property}, ${fallback});`,
+      );
+      expect(styles).toContain(
+        `${property}: var(--_mr-console-panel-${property});`,
+      );
+    }
+  });
+
   it("disables resize-handle transitions for reduced motion", () => {
     expect(resizableCss).toContain("@media (prefers-reduced-motion: reduce)");
     expect(resizableCss).toMatch(
@@ -86,7 +105,7 @@ describe("console theme CSS", () => {
   });
 
   it("keeps public console custom properties as inputs", () => {
-    const publicAssignments = styles.match(/^\s*--console-[\w-]+\s*:/gm);
+    const publicAssignments = styles.match(/^\s*--mr-console-[\w-]+\s*:/gm);
 
     expect(publicAssignments).toBeNull();
   });

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { resolveConsoleProcessOutput } from "@moyarich/console";
 import {
   consoleExtensionPoints,
-  resolveConsoleProcessOutput,
   type ConsoleProcessControlParser,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 
 describe("consoleExtensionPoints", () => {
   it("exposes the complete generic extension surface", () => {

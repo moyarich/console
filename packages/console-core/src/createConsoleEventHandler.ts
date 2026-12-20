@@ -1,4 +1,4 @@
-import type { ConsoleEvent } from "../../types";
+import type { ConsoleEvent } from "./index";
 import type { ConsoleEventEmitter } from "./createConsoleEventEmitter";
 
 type ConsoleEventHandlers = {

@@ -5,8 +5,8 @@ import {
   Console,
   type ConsoleMessageModeProps,
   type ConsoleTerminalModeProps,
-  type ConsoleAddon,
 } from "@moyarich/console";
+import type { ConsoleAddon } from "@moyarich/console-core";
 
 type LifecycleArgs = Omit<
   ConsoleMessageModeProps,

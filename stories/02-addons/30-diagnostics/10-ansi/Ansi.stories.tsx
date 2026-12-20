@@ -1,10 +1,7 @@
 import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Console,
-  type ConsoleTerminalModeProps,
-  type ConsoleProcessOutputProcessor,
-} from "@moyarich/console";
+import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
+import type { ConsoleProcessOutputProcessor } from "@moyarich/console-core";
 import { createConsoleDiagnosticsAddon } from "@moyarich/console-addon-diagnostics";
 
 const messages = ["Progress 10%\r", "Progress 60%\r", "Progress 100%\n"];

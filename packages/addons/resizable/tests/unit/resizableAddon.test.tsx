@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   consoleExtensionPoints,
   createConsoleAddonManager,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   RESIZABLE_CONSOLE_ADDON_ID,
   createResizableConsoleAddon,

@@ -1,8 +1,5 @@
-import {
-  Console,
-  type ConsoleMessageData,
-  type ConsoleMessageRenderer,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageRenderer } from "@moyarich/console";
+import type { ConsoleMessageData } from "@moyarich/console-core";
 import "@moyarich/console/styles.css";
 
 const messageRenderers: ConsoleMessageRenderer[] = [

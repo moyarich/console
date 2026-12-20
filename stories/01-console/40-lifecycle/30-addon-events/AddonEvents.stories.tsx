@@ -1,11 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  Console,
-  type ConsoleMessageModeProps,
-  type ConsoleAddon,
-  type ConsoleMessageData,
-} from "@moyarich/console";
+import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
+import type { ConsoleAddon, ConsoleMessageData } from "@moyarich/console-core";
 
 const messages: ConsoleMessageData[] = [
   {

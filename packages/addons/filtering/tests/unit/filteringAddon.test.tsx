@@ -4,7 +4,7 @@ import {
   consoleExtensionPoints,
   createConsoleAddonManager,
   type ConsoleMessageData,
-} from "@moyarich/console";
+} from "@moyarich/console-core";
 import {
   CONSOLE_FILTERING_ADDON_ID,
   ConsoleFilteringControls,

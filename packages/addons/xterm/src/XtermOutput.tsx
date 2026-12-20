@@ -1,7 +1,7 @@
 import { resolveAddonMessages, type AddonTranslations } from "./localization";
 import { useEffect, useRef } from "react";
 import { Terminal } from "@xterm/xterm";
-import type { ConsoleStdoutEntry } from "@moyarich/console";
+import type { ConsoleStdoutEntry } from "@moyarich/console-core";
 import "@xterm/xterm/css/xterm.css";
 import "./XtermOutput.css";
 

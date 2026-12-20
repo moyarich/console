@@ -618,20 +618,9 @@ export function createConsoleAddonManager(
 }
 
 /** Structured console message method understood by console hosts. */
-export type ConsoleMethod =
-  | "log"
-  | "debug"
-  | "info"
-  | "warn"
-  | "error"
-  | "assert"
-  | "dir"
-  | "table"
-  | "count"
-  | "timeEnd"
-  | "trace"
-  | "group"
-  | "groupCollapsed";
+export * from "./consoleMethods";
+import type { ConsoleMethod } from "./consoleMethods";
+export * from "./envelope";
 
 /** Rendering/data mode understood by console hosts. */
 export type ConsoleMode = "console" | "terminal";
@@ -723,23 +712,31 @@ export interface ConsoleLinkProvider {
   ): readonly ConsoleLink[] | undefined | void;
 }
 
+/** Immutable process-output state passed from one processor to the next. */
 export interface ConsoleProcessOutput {
+  /** Current ANSI or plain-text data after earlier processors. */
   readonly data: string;
+  /** Optional structured value promoted by a processor. */
   readonly structuredValue?: unknown;
+  /** Link ranges produced by processors for the current text. */
   readonly links?: readonly ConsoleLink[];
+  /** Metadata accumulated from the source entry and earlier processors. */
   readonly metadata: ConsoleProcessOutputMetadata;
 }
 
+/** Semantic event extracted from raw process-control sequences. */
 export interface ConsoleProcessControlEvent {
   readonly type: string;
   readonly data?: Readonly<Record<string, unknown>>;
 }
 
+/** Current printable chunk state passed through raw process-control parsers. */
 export interface ConsoleProcessControlOutput {
   readonly data: string;
   readonly metadata: ConsoleProcessOutputMetadata;
 }
 
+/** Context for one raw process chunk before line normalization. */
 export interface ConsoleProcessControlParserContext {
   readonly output: ConsoleProcessControlOutput;
   readonly entry: ConsoleStdoutEntry | string;
@@ -748,6 +745,7 @@ export interface ConsoleProcessControlParserContext {
   readonly stream?: ConsoleOutputStream;
 }
 
+/** Patch produced by a raw process-control parser. */
 export interface ConsoleProcessControlParserResult {
   data?: string;
   metadata?: Readonly<Record<string, unknown>>;
@@ -755,6 +753,12 @@ export interface ConsoleProcessControlParserResult {
   omit?: boolean;
 }
 
+/**
+ * Stateful parser for semantic process-control sequences.
+ *
+ * Parsers run against raw chunks before carriage-return/newline normalization.
+ * The host calls reset before replaying the retained chunk set.
+ */
 export interface ConsoleProcessControlParser {
   readonly id?: string;
   parse(
@@ -763,23 +767,42 @@ export interface ConsoleProcessControlParser {
   reset?(): void;
 }
 
+/** Context supplied to each process-output processor. */
 export interface ConsoleProcessOutputProcessorContext {
+  /** Current immutable process output after earlier processors. */
   readonly output: ConsoleProcessOutput;
+  /** Logical process-output entry after core CR/newline normalization. */
   readonly entry: ConsoleStdoutEntry | string;
+  /** Zero-based entry index. */
   readonly index: number;
+  /** ANSI-stripped text for the current transformed data. */
   readonly text: string;
+  /** Stable entry id when one was supplied. */
   readonly id?: string;
+  /** stdout/stderr metadata when one was supplied. */
   readonly stream?: ConsoleOutputStream;
 }
 
+/** Patch returned by a process-output processor. */
 export interface ConsoleProcessOutputProcessorResult {
+  /** Replacement ANSI/plain-text data for subsequent processors and rendering. */
   data?: string;
+  /** Structured value to render instead of text. Use an explicit undefined to clear one. */
   structuredValue?: unknown;
+  /** Link ranges for the current processor output text. */
   links?: readonly ConsoleLink[];
+  /** Metadata merged over metadata accumulated by earlier processors. */
   metadata?: Readonly<Record<string, unknown>>;
 }
 
+/**
+ * Ordered plugin that can transform or enrich one process-output entry.
+ *
+ * Processors should return only the fields they want to change. Returning
+ * undefined leaves the current state untouched.
+ */
 export interface ConsoleProcessOutputProcessor {
+  /** Optional identifier useful to hosts for diagnostics and composition. */
   readonly id?: string;
   process(
     context: ConsoleProcessOutputProcessorContext,
@@ -1269,192 +1292,7 @@ export const consoleExtensionPoints = Object.freeze({
   ),
 });
 
-/** Converts rich JavaScript values into a stable JSON-safe representation. */
-export function serializeConsoleValue(
-  value: unknown,
-  options: { maxDepth?: number; maxEntries?: number } = {},
-): unknown {
-  const { maxDepth = 8, maxEntries = 100 } = options;
-  const seen = new WeakSet<object>();
-
-  const normalize = (input: unknown, depth: number): unknown => {
-    if (typeof input === "undefined") {
-      return { __moyarichConsoleType: "undefined" };
-    }
-    if (typeof input === "bigint") {
-      return {
-        __moyarichConsoleType: "bigint",
-        value: input.toString(),
-      };
-    }
-    if (typeof input === "symbol") {
-      return {
-        __moyarichConsoleType: "symbol",
-        description: input.description,
-      };
-    }
-    if (typeof input === "function") {
-      return {
-        __moyarichConsoleType: "function",
-        name: input.name || "anonymous",
-      };
-    }
-    if (typeof input === "number") {
-      if (Number.isNaN(input)) return { __moyarichConsoleType: "nan" };
-      if (input === Infinity) {
-        return { __moyarichConsoleType: "infinity" };
-      }
-      if (input === -Infinity) {
-        return { __moyarichConsoleType: "negative-infinity" };
-      }
-      if (Object.is(input, -0)) {
-        return { __moyarichConsoleType: "negative-zero" };
-      }
-    }
-
-    if (input === null || typeof input !== "object") {
-      return input;
-    }
-
-    if (seen.has(input)) return "[Circular]";
-    if (depth >= maxDepth) {
-      return "[" + (input.constructor?.name || "Object") + "]";
-    }
-
-    seen.add(input);
-
-    try {
-      if (input instanceof Error) {
-        return {
-          __moyarichConsoleType: "error",
-          name: input.name,
-          message: input.message,
-          stack: input.stack,
-        };
-      }
-      if (input instanceof Date) {
-        return {
-          __moyarichConsoleType: "date",
-          value: Number.isNaN(input.getTime()) ? null : input.toISOString(),
-        };
-      }
-      if (input instanceof RegExp) {
-        return {
-          __moyarichConsoleType: "regexp",
-          source: input.source,
-          flags: input.flags,
-        };
-      }
-      if (input instanceof Map) {
-        return {
-          __moyarichConsoleType: "map",
-          entries: Array.from(input.entries())
-            .slice(0, maxEntries)
-            .map(([key, item]) => [
-              normalize(key, depth + 1),
-              normalize(item, depth + 1),
-            ]),
-        };
-      }
-      if (input instanceof Set) {
-        return {
-          __moyarichConsoleType: "set",
-          values: Array.from(input.values())
-            .slice(0, maxEntries)
-            .map((item) => normalize(item, depth + 1)),
-        };
-      }
-      if (input instanceof ArrayBuffer) {
-        return {
-          __moyarichConsoleType: "array-buffer",
-          bytes: Array.from(new Uint8Array(input)).slice(0, maxEntries),
-        };
-      }
-      if (ArrayBuffer.isView(input)) {
-        const bytes = Array.from(
-          new Uint8Array(input.buffer, input.byteOffset, input.byteLength),
-        ).slice(0, maxEntries);
-
-        if (input instanceof DataView) {
-          return {
-            __moyarichConsoleType: "data-view",
-            bytes,
-          };
-        }
-
-        return {
-          __moyarichConsoleType: "typed-array",
-          name: input.constructor.name,
-          values: Array.from(input as unknown as ArrayLike<unknown>)
-            .slice(0, maxEntries)
-            .map((item) => normalize(item, depth + 1)),
-        };
-      }
-
-      const elementCandidate = input as {
-        nodeType?: unknown;
-        outerHTML?: unknown;
-        tagName?: unknown;
-      };
-      if (
-        elementCandidate.nodeType === 1 &&
-        typeof elementCandidate.outerHTML === "string"
-      ) {
-        return {
-          __moyarichConsoleType: "html-element",
-          tagName: elementCandidate.tagName,
-          outerHTML: elementCandidate.outerHTML,
-        };
-      }
-
-      if (
-        input.constructor?.name === "NodeList" &&
-        typeof (input as { length?: unknown }).length === "number"
-      ) {
-        return {
-          __moyarichConsoleType: "node-list",
-          values: Array.from(input as unknown as ArrayLike<unknown>)
-            .slice(0, maxEntries)
-            .map((item) => normalize(item, depth + 1)),
-        };
-      }
-
-      if (Array.isArray(input)) {
-        const items = input
-          .slice(0, maxEntries)
-          .map((item) => normalize(item, depth + 1));
-
-        if (input.length > maxEntries) {
-          items.push("[+" + (input.length - maxEntries) + " more]");
-        }
-
-        return items;
-      }
-
-      const entries = Object.entries(input).slice(0, maxEntries);
-      const result = Object.fromEntries(
-        entries.map(([key, item]) => [key, normalize(item, depth + 1)]),
-      );
-      const total = Object.keys(input).length;
-
-      if (total > maxEntries) {
-        result["…"] = "[+" + (total - maxEntries) + " more]";
-      }
-
-      return result;
-    } catch {
-      try {
-        return String(input);
-      } catch {
-        return "[Unserializable]";
-      }
-    } finally {
-      seen.delete(input);
-    }
-  };
-
-  return normalize(value, 0);
-}
+export * from "./serialization";
 
 /** Normalizes a value for readable object-copy output. */
 export function normalizeConsoleValue(
@@ -1517,3 +1355,14 @@ export async function writeClipboardText(value: string): Promise<void> {
   document.execCommand("copy");
   textarea.remove();
 }
+
+export * from "./createConsoleEventEmitter";
+export * from "./createConsoleEventHandler";
+export * from "./postMessage";
+export * from "./websocket";
+
+export * from "./captureConsole";
+export * from "./createConsoleProxy";
+
+export { createConsoleDataController } from "./data";
+export type { ConsoleDataController } from "./data";

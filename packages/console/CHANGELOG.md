@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0
+
+- **Breaking:** Import addon manager and registry factories, and the addon API version, directly from `@moyarich/console-core`.
+
+- **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
+
+- **Breaking:** Import runtime capture, console proxies, event emitters, transport adapters, and their options directly from `@moyarich/console-core`. The React package and its utility barrel no longer re-export these APIs.
+
+- **Breaking:** Import the method registry, data and viewport contracts, object-copy formatting, and clipboard helpers directly from `@moyarich/console-core`.
+
+- **Breaking:** Import shared message, addon, link, action-context and process-output contracts, extension tokens, capabilities and services directly from `@moyarich/console-core`. React-specific renderer and action types remain available from `@moyarich/console`.
+
+- Expose maximum panel width and height as theme custom properties.
+
+- **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.
+- Remove default minimum output heights for docked editor layouts and support React 18 refs through `forwardRef`.
+
+- Remove default descriptive subtitles; consolidate serialization in console-core.
+
 ## 0.2.0
 
 ### Changed
