@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Align with Console 0.3.0 and retain Console Core 0.3.0 compatibility.
+
 ## 0.2.1
 
 - Use console-core services and serialization directly instead of depending on the React Console package.

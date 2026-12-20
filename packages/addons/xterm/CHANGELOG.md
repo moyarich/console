@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Require Console Core 0.3.0.
+
 - Use console-core terminal types directly instead of depending on the React Console package.
 
 ## 0.2.1
