@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1
+## 0.3.0
 
 - Own the console method registry, event emitter, runtime capture and proxy, and versioned transport adapters independently of React.
 

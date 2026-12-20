@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-- Align with Console 0.3.0 and retain Console Core 0.2.1 compatibility.
+- Align with Console 0.3.0 and retain Console Core 0.3.0 compatibility.
 
 ## 0.2.1
 

@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-- Align with Console 0.3.0 and use Console Core 0.2.1; support Node.js 22 and higher.
+- Align with Console 0.3.0 and use Console Core 0.3.0; support Node.js 22 and higher.
 
 ## 0.2.0
 
