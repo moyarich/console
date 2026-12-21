@@ -74,6 +74,23 @@ const filteringAddon = createConsoleFilteringAddon({
 the addon headlessly. The default registered controls inherit the standard
 `color-scheme` and use `--mr-console-filtering-*` theme inputs.
 
+## Theme and sizing
+
+Set public `--mr-console-filtering-*` variables on the Console or a surrounding theme wrapper. The addon resolves those values into its private component variables. Size, width, wrapping, spacing, buttons, checkboxes and the native popover are independently customizable.
+
+```css
+.my-console {
+  --mr-console-panel-control-size: 40px;
+  --mr-console-filtering-max-width: 32rem;
+  --mr-console-filtering-gap: 8px;
+  --mr-console-filtering-padding: 4px 8px;
+  --mr-console-filtering-popover-min-width: 12rem;
+  --mr-console-filtering-checkbox-size: 18px;
+}
+```
+
+Use the shared panel control size to resize both addons together, or override `--mr-console-filtering-control-size` for the filter only. The level popover retains its viewport constraints and native positioning.
+
 ## Lifecycle
 
 The addon ID is `@moyarich/console-addon-filtering`. Its controller is also

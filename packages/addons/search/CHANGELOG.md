@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Expose public CSS sizing, typography, spacing, and search navigation and option theme inputs with component-private aliases; document the defaults and responsive customization.
+
 ### Fixed
 
 - Align search controls with the filter bar and remove redundant addon padding; expose control size, gap and padding theme inputs.

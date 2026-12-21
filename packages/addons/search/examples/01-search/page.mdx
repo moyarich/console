@@ -30,6 +30,11 @@ Search controls inherit the surrounding Console theme and expose public CSS cust
   --mr-console-search-color: #eef2ff;
   --mr-console-search-border-color: #667085;
   --mr-console-search-focus-color: #a5b4fc;
+  --mr-console-panel-control-size: 40px;
+  --mr-console-search-max-width: 32rem;
+  --mr-console-search-gap: 8px;
+  --mr-console-search-button-size: 30px;
+  --mr-console-search-checkbox-size: 16px;
   --mr-console-search-highlight-background-color: #fde68a;
   --mr-console-search-highlight-color: #312e09;
   --mr-console-search-highlight-active-color: #818cf8;
@@ -37,3 +42,5 @@ Search controls inherit the surrounding Console theme and expose public CSS cust
 ```
 
 Use `color-scheme: dark` or `color-scheme: light` on the theme wrapper to select the built-in search highlight defaults.
+
+Use the shared panel control size to resize the search and filtering controls together, or set `--mr-console-search-control-size` for search alone. The search row, navigation buttons, icon and option checkboxes can be sized independently.

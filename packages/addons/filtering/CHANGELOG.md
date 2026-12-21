@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Expose public CSS sizing, typography, spacing, and level-popover theme inputs with component-private aliases; document the defaults and responsive customization.
+
 ### Fixed
 
 - Match the compact Console control size, reduce filter-bar padding, and wrap filter controls only when the available width requires it.
