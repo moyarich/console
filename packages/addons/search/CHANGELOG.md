@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Align search controls with the filter bar and remove redundant addon padding; expose control size, gap and padding theme inputs.
+
 ## 0.3.0
 
 ### Changed

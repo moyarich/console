@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Match the compact Console control size, reduce filter-bar padding, and wrap filter controls only when the available width requires it.
+
 - Opt level popovers into their native invoker anchor and allow the browser to choose a viewport-safe placement. Keep the native centered popover fallback for browsers without CSS anchor positioning.
 
 ## 0.3.0

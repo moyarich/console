@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Align the Console header title and action controls, allow header groups to wrap, and provide configurable spacing for addon rows in embedded or narrow panels.
+
 ## 0.3.0
 
 ### Added
