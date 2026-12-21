@@ -123,6 +123,16 @@
     var(--_mr-console-accent-color)
   );
 
+  --_mr-console-panel-elements-gap: var(--mr-console-panel-elements-gap, 8px);
+  --_mr-console-panel-elements-padding: var(
+    --mr-console-panel-elements-padding,
+    8px 12px
+  );
+  --_mr-console-panel-element-min-width: var(
+    --mr-console-panel-element-min-width,
+    16rem
+  );
+
   /* Controls and actions */
   --_mr-console-panel-control-size: var(--mr-console-panel-control-size, 34px);
   --_mr-console-panel-control-border-radius: var(
@@ -563,7 +573,8 @@
 .console-panel .console-panel-header-main {
   display: flex;
   min-width: 0;
-  align-items: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
   gap: var(--_mr-console-panel-header-gap);
   padding: var(--_mr-console-panel-header-padding);
   min-height: var(--_mr-console-panel-header-min-height);
@@ -572,11 +583,15 @@
 
 .console-panel .console-panel-header h2 {
   min-width: 0;
-  margin: 0 0 3px;
+  margin: 0;
   overflow-wrap: anywhere;
   color: var(--_mr-console-panel-header-color);
   font-size: var(--_mr-console-panel-header-font-size);
   font-weight: 600;
+}
+
+.console-panel .console-heading-copy:has(p) h2 {
+  margin-block-end: 3px;
 }
 
 .console-panel .console-panel-header p {
@@ -589,9 +604,9 @@
 }
 .console-panel .console-heading {
   display: flex;
-  flex: 1 1 0%;
+  flex: 1 1 10rem;
   min-width: 0;
-  align-items: flex-start;
+  align-items: center;
   gap: 9px;
 }
 
@@ -779,7 +794,7 @@
   flex-wrap: wrap;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--_mr-console-panel-elements-gap);
 }
 
 .console-panel .console-panel-elements-header-start,
@@ -795,7 +810,8 @@
 .console-panel .console-panel-elements-after-output,
 .console-panel .console-panel-elements-footer {
   width: 100%;
-  padding: 10px 12px;
+  align-items: flex-start;
+  padding: var(--_mr-console-panel-elements-padding);
   border-bottom: var(--_mr-console-entry-border-bottom);
   background-color: var(--_mr-console-panel-header-background-color);
 }
@@ -814,7 +830,7 @@
 .console-panel .console-panel-elements-after-output .console-panel-element,
 .console-panel .console-panel-elements-footer .console-panel-element {
   width: 100%;
-  flex: 1 1 20rem;
+  flex: 1 1 var(--_mr-console-panel-element-min-width);
   max-width: 100%;
 }
 

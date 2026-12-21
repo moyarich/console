@@ -17,12 +17,19 @@
     #635bff
   );
 
+  --_mr-console-search-control-size: var(
+    --mr-console-search-control-size,
+    var(--mr-console-panel-control-size, 34px)
+  );
+  --_mr-console-search-gap: var(--mr-console-search-gap, 6px);
+  --_mr-console-search-padding: var(--mr-console-search-padding, 0);
+
   box-sizing: border-box;
   flex: 1 1 22rem;
   min-width: 0;
   display: grid;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--_mr-console-search-gap);
+  padding: var(--_mr-console-search-padding);
   background: var(--_mr-console-search-background-color);
   color: var(--_mr-console-search-color);
   font:
@@ -36,6 +43,7 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
+  min-height: var(--_mr-console-search-control-size);
   padding-inline-end: 4px;
   border: 1px solid var(--_mr-console-search-border-color);
   border-radius: 8px;
@@ -65,7 +73,7 @@
   width: 100%;
   min-width: 0;
   border: 0;
-  padding: 9px 0;
+  padding: 4px 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -90,8 +98,8 @@
 
 .console-search-controls button {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: max(24px, calc(var(--_mr-console-search-control-size) - 6px));
+  height: max(24px, calc(var(--_mr-console-search-control-size) - 6px));
   padding: 0;
   border: 0;
   border-radius: 5px;
@@ -113,7 +121,7 @@
 .console-search-controls-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: var(--_mr-console-search-gap) 12px;
 }
 
 .console-search-controls-options label {

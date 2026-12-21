@@ -51,19 +51,31 @@
     light-dark(rgb(17 24 39 / 0.1), rgb(0 0 0 / 0.48))
   );
 
+  --_mr-console-filtering-control-size: var(
+    --mr-console-filtering-control-size,
+    var(--mr-console-panel-control-size, 34px)
+  );
+  --_mr-console-filtering-gap: var(--mr-console-filtering-gap, 6px);
+  --_mr-console-filtering-padding: var(
+    --mr-console-filtering-padding,
+    2px 4px 2px 8px
+  );
+  --_mr-console-filtering-radius: var(--mr-console-filtering-radius, 8px);
+
   color-scheme: var(--_mr-console-filtering-color-scheme);
   display: flex;
   align-items: center;
   width: 100%;
   min-width: 0;
-  min-height: 48px;
-  gap: 8px;
-  padding: 6px 8px 6px 18px;
+  flex-wrap: wrap;
+  min-height: var(--_mr-console-filtering-control-size);
+  gap: var(--_mr-console-filtering-gap);
+  padding: var(--_mr-console-filtering-padding);
   border: 1px solid var(--_mr-console-filtering-border-color);
-  border-radius: 999px;
+  border-radius: var(--_mr-console-filtering-radius);
   background: var(--_mr-console-filtering-background-color);
   color: var(--_mr-console-filtering-color);
-  box-shadow: 0 8px 28px var(--_mr-console-filtering-shadow-color);
+  box-shadow: none;
   font:
     500 13px/1.35 ui-sans-serif,
     -apple-system,
@@ -81,27 +93,25 @@
     var(--_mr-console-filtering-accent-color) 52%,
     var(--_mr-console-filtering-border-color) 48%
   );
-  box-shadow:
-    0 8px 28px var(--_mr-console-filtering-shadow-color),
-    0 0 0 3px
-      color-mix(
-        in oklab,
-        var(--_mr-console-filtering-accent-color) 18%,
-        transparent
-      );
+  box-shadow: 0 0 0 3px
+    color-mix(
+      in oklab,
+      var(--_mr-console-filtering-accent-color) 18%,
+      transparent
+    );
 }
 
 .console-filtering-search-input {
-  flex: 1 1 auto;
-  min-width: 120px;
-  width: 100%;
-  padding: 8px 0;
+  flex: 1 1 7rem;
+  min-width: 0;
+  width: auto;
+  padding: 4px 0;
   border: 0;
   outline: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 14px;
+  font-size: inherit;
 }
 
 .console-filtering-search-input::placeholder {
@@ -115,10 +125,12 @@
 
 .console-filtering-actions {
   display: flex;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .console-filtering-method-menu {
@@ -129,9 +141,9 @@
 .console-filtering-trigger,
 .console-filtering-source-select,
 .console-filtering-reset {
-  min-height: 34px;
+  min-height: max(24px, calc(var(--_mr-console-filtering-control-size) - 6px));
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: var(--_mr-console-filtering-muted-color);
   font: inherit;
@@ -147,7 +159,7 @@
 
 .console-filtering-trigger {
   gap: 8px;
-  padding: 7px 10px;
+  padding: 3px 8px;
   white-space: nowrap;
 }
 
@@ -183,8 +195,8 @@
 }
 
 .console-filtering-source-select {
-  max-width: 180px;
-  padding: 7px 26px 7px 10px;
+  max-width: min(180px, 100%);
+  padding: 3px 22px 3px 8px;
   cursor: pointer;
   text-overflow: ellipsis;
 }
@@ -252,7 +264,7 @@
 }
 
 .console-filtering-reset {
-  padding: 7px 12px;
+  padding: 3px 8px;
   background: var(--_mr-console-filtering-accent-color);
   color: light-dark(#ffffff, #111113);
   font-weight: 600;
@@ -265,46 +277,4 @@
     var(--_mr-console-filtering-color) 12%
   );
   color: light-dark(#ffffff, #111113);
-}
-
-@media (max-width: 640px) {
-  .console-filtering-controls {
-    flex-wrap: wrap;
-    border-radius: 22px;
-    padding: 8px 10px 10px 14px;
-  }
-
-  .console-filtering-search-input {
-    flex-basis: calc(100% - 12px);
-  }
-
-  .console-filtering-actions {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
-  .console-filtering-method-menu {
-    margin-inline-end: auto;
-  }
-}
-
-@container console (max-width: 640px) {
-  .console-filtering-controls {
-    flex-wrap: wrap;
-    border-radius: 22px;
-    padding: 8px 10px 10px 14px;
-  }
-
-  .console-filtering-search-input {
-    flex-basis: calc(100% - 12px);
-  }
-
-  .console-filtering-actions {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
-  .console-filtering-method-menu {
-    margin-inline-end: auto;
-  }
 }
