@@ -80,6 +80,8 @@ A direct React element replaces all header-owned controls; the callback lets
 you keep the built-in clear/copy commands and addon contributions without
 reimplementing them. Other output and footer slots remain independent.
 
+Try the [custom header example](#/package-console/usage/custom-header) to compose contributions from multiple addons.
+
 Structured mode is `mode="console"` and is also the default. `messages` takes precedence over `output.messages` when both are supplied. `error` appends a synthetic error message. `onMessagesChange` receives the unfiltered source list.
 
 If you are building your own surrounding layout, `ConsoleMessage` renders one message, `ConsoleValue` renders one inspectable value, and `ConsoleTable` renders table data. The full `<Console>` component assembles these surfaces and their panel behavior for you.

@@ -8,6 +8,8 @@ Add persistent addon-owned UI to a generic panel placement without wrapping the 
 
 Supported placements are `header-start`, `header-end`, `before-output`, `after-output`, and `footer`.
 
+Multiple addons can contribute to the same placement. The host renders all contributions in extension resolution order; each contribution must have a unique ID. For custom headers, compose the `start` and `end` nodes from the `header` render callback. See the [custom header example](#/package-console/usage/custom-header).
+
 ## Example
 
 import source from "./example.tsx?raw";

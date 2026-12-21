@@ -29,6 +29,7 @@ afterEach(() => {
 
 describe("runnable example project compilation", () => {
   it.each([
+    "console/examples/90-usage/05-custom-header/example.tsx",
     "addons/annotations/examples/example.tsx",
     "addons/filtering/examples/example.tsx",
     "addons/imperative-scrolling/examples/example.tsx",

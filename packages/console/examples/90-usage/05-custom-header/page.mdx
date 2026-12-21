@@ -1,0 +1,34 @@
+---
+label: "Custom header"
+description: "Compose a custom React header with contributions from multiple Console addons."
+---
+
+import source from "./example.tsx?raw";
+
+<RunnableExample
+  source={source}
+  sourcePath="example.tsx"
+  title="Custom header with multiple addons"
+/>
+
+The host controls the header layout with the `header` slot. In this example, two independent addons register header elements and menu actions:
+
+- The runtime addon contributes a runtime label at `header-start`, an output status at `header-end`, and an Append output command.
+- The session addon contributes a session label at the same `header-end` placement and a Reset session command.
+
+Both addons' contributions appear together. Each placement renders all matching contributions in extension resolution order: higher registration priority first, then registration order for equal priorities. Use unique contribution IDs; a placement is not an exclusive slot owned by one addon.
+
+## Choose the header layout
+
+| `header` value  | Behavior                                                                             |
+| --------------- | ------------------------------------------------------------------------------------ |
+| Omitted         | Displays the built-in heading, all header addon elements, and the actions menu.      |
+| React node      | Replaces all built-in header content.                                                |
+| Render callback | Composes the built-in heading, addon elements, and actions in a host-defined layout. |
+| `null`          | Hides the entire header.                                                             |
+
+The callback receives `heading`, `start`, `end`, and `actions` as React nodes, as well as the title, subtitle, mode, and output state. Render each slot at most once. The `actions` node includes both addons' commands and available built-in commands.
+
+Try Append output and Reset session in the ellipsis menu, then switch between header layouts. Replacing or hiding the header does not deactivate the addons; only their header contributions are omitted.
+
+See [Panel Element](#/package-console/extension-points/panel-element) and [Panel Action](#/package-console/extension-points/panel-action) for the individual extension contracts.
