@@ -62,29 +62,214 @@
   );
   --_mr-console-filtering-radius: var(--mr-console-filtering-radius, 8px);
 
-  color-scheme: var(--_mr-console-filtering-color-scheme);
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  flex-wrap: wrap;
-  min-height: var(--_mr-console-filtering-control-size);
-  gap: var(--_mr-console-filtering-gap);
-  padding: var(--_mr-console-filtering-padding);
-  border: 1px solid var(--_mr-console-filtering-border-color);
-  border-radius: var(--_mr-console-filtering-radius);
-  background: var(--_mr-console-filtering-background-color);
-  color: var(--_mr-console-filtering-color);
-  box-shadow: none;
-  font:
-    500 13px/1.35 ui-sans-serif,
+  --_mr-console-filtering-width: var(--mr-console-filtering-width, 100%);
+  --_mr-console-filtering-min-width: var(--mr-console-filtering-min-width, 0);
+  --_mr-console-filtering-max-width: var(
+    --mr-console-filtering-max-width,
+    100%
+  );
+  --_mr-console-filtering-height: var(--mr-console-filtering-height, auto);
+  --_mr-console-filtering-min-height: var(
+    --mr-console-filtering-min-height,
+    var(--_mr-console-filtering-control-size)
+  );
+  --_mr-console-filtering-max-height: var(
+    --mr-console-filtering-max-height,
+    none
+  );
+  --_mr-console-filtering-wrap: var(--mr-console-filtering-wrap, wrap);
+  --_mr-console-filtering-overflow: var(
+    --mr-console-filtering-overflow,
+    visible
+  );
+  --_mr-console-filtering-border-width: var(
+    --mr-console-filtering-border-width,
+    1px
+  );
+  --_mr-console-filtering-font-size: var(
+    --mr-console-filtering-font-size,
+    13px
+  );
+  --_mr-console-filtering-font-weight: var(
+    --mr-console-filtering-font-weight,
+    500
+  );
+  --_mr-console-filtering-line-height: var(
+    --mr-console-filtering-line-height,
+    1.35
+  );
+  --_mr-console-filtering-font-family: var(
+    --mr-console-filtering-font-family,
+    ui-sans-serif,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
-    sans-serif;
+    sans-serif
+  );
+  --_mr-console-filtering-box-shadow: var(
+    --mr-console-filtering-box-shadow,
+    none
+  );
+  --_mr-console-filtering-focus-ring-size: var(
+    --mr-console-filtering-focus-ring-size,
+    3px
+  );
+  --_mr-console-filtering-input-basis: var(
+    --mr-console-filtering-input-basis,
+    7rem
+  );
+  --_mr-console-filtering-input-min-width: var(
+    --mr-console-filtering-input-min-width,
+    0
+  );
+  --_mr-console-filtering-input-padding: var(
+    --mr-console-filtering-input-padding,
+    4px 0
+  );
+  --_mr-console-filtering-actions-wrap: var(
+    --mr-console-filtering-actions-wrap,
+    wrap
+  );
+  --_mr-console-filtering-actions-gap: var(
+    --mr-console-filtering-actions-gap,
+    4px
+  );
+  --_mr-console-filtering-button-min-height: var(
+    --mr-console-filtering-button-min-height,
+    max(24px, calc(var(--_mr-console-filtering-control-size) - 6px))
+  );
+  --_mr-console-filtering-button-radius: var(
+    --mr-console-filtering-button-radius,
+    6px
+  );
+  --_mr-console-filtering-button-padding: var(
+    --mr-console-filtering-button-padding,
+    3px 8px
+  );
+  --_mr-console-filtering-trigger-gap: var(
+    --mr-console-filtering-trigger-gap,
+    8px
+  );
+  --_mr-console-filtering-chevron-size: var(
+    --mr-console-filtering-chevron-size,
+    7px
+  );
+  --_mr-console-filtering-chevron-stroke-width: var(
+    --mr-console-filtering-chevron-stroke-width,
+    1.5px
+  );
+  --_mr-console-filtering-source-max-width: var(
+    --mr-console-filtering-source-max-width,
+    180px
+  );
+  --_mr-console-filtering-source-padding: var(
+    --mr-console-filtering-source-padding,
+    3px 22px 3px 8px
+  );
+  --_mr-console-filtering-focus-outline-width: var(
+    --mr-console-filtering-focus-outline-width,
+    2px
+  );
+  --_mr-console-filtering-focus-outline-offset: var(
+    --mr-console-filtering-focus-outline-offset,
+    1px
+  );
+  --_mr-console-filtering-popover-width: var(
+    --mr-console-filtering-popover-width,
+    max-content
+  );
+  --_mr-console-filtering-popover-min-width: var(
+    --mr-console-filtering-popover-min-width,
+    160px
+  );
+  --_mr-console-filtering-popover-max-width: var(
+    --mr-console-filtering-popover-max-width,
+    100vw
+  );
+  --_mr-console-filtering-popover-max-height: var(
+    --mr-console-filtering-popover-max-height,
+    100dvh
+  );
+  --_mr-console-filtering-popover-viewport-inset: var(
+    --mr-console-filtering-popover-viewport-inset,
+    12px
+  );
+  --_mr-console-filtering-popover-padding: var(
+    --mr-console-filtering-popover-padding,
+    8px
+  );
+  --_mr-console-filtering-popover-border-width: var(
+    --mr-console-filtering-popover-border-width,
+    1px
+  );
+  --_mr-console-filtering-popover-radius: var(
+    --mr-console-filtering-popover-radius,
+    14px
+  );
+  --_mr-console-filtering-popover-offset: var(
+    --mr-console-filtering-popover-offset,
+    6px
+  );
+  --_mr-console-filtering-popover-gap: var(
+    --mr-console-filtering-popover-gap,
+    2px
+  );
+  --_mr-console-filtering-popover-shadow: var(
+    --mr-console-filtering-popover-shadow,
+    0 14px 36px var(--_mr-console-filtering-shadow-color)
+  );
+  --_mr-console-filtering-option-gap: var(
+    --mr-console-filtering-option-gap,
+    9px
+  );
+  --_mr-console-filtering-option-padding: var(
+    --mr-console-filtering-option-padding,
+    8px 10px
+  );
+  --_mr-console-filtering-option-radius: var(
+    --mr-console-filtering-option-radius,
+    9px
+  );
+  --_mr-console-filtering-checkbox-size: var(
+    --mr-console-filtering-checkbox-size,
+    15px
+  );
+  --_mr-console-filtering-checkbox-margin: var(
+    --mr-console-filtering-checkbox-margin,
+    0
+  );
+  --_mr-console-filtering-reset-padding: var(
+    --mr-console-filtering-reset-padding,
+    var(--_mr-console-filtering-button-padding)
+  );
+
+  color-scheme: var(--_mr-console-filtering-color-scheme);
+  display: flex;
+  align-items: center;
+  width: var(--_mr-console-filtering-width);
+  min-width: var(--_mr-console-filtering-min-width);
+  flex-wrap: var(--_mr-console-filtering-wrap);
+  min-height: var(--_mr-console-filtering-min-height);
+  gap: var(--_mr-console-filtering-gap);
+  padding: var(--_mr-console-filtering-padding);
+  border: var(--_mr-console-filtering-border-width) solid
+    var(--_mr-console-filtering-border-color);
+  border-radius: var(--_mr-console-filtering-radius);
+  background: var(--_mr-console-filtering-background-color);
+  color: var(--_mr-console-filtering-color);
+  box-shadow: var(--_mr-console-filtering-box-shadow);
+  font: var(--_mr-console-filtering-font-weight)
+    var(--_mr-console-filtering-font-size)/var(
+      --_mr-console-filtering-line-height
+    )
+    var(--_mr-console-filtering-font-family);
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
+  max-width: var(--_mr-console-filtering-max-width);
+  height: var(--_mr-console-filtering-height);
+  max-height: var(--_mr-console-filtering-max-height);
+  overflow: var(--_mr-console-filtering-overflow);
 }
 
 .console-filtering-controls:focus-within {
@@ -93,7 +278,7 @@
     var(--_mr-console-filtering-accent-color) 52%,
     var(--_mr-console-filtering-border-color) 48%
   );
-  box-shadow: 0 0 0 3px
+  box-shadow: 0 0 0 var(--_mr-console-filtering-focus-ring-size)
     color-mix(
       in oklab,
       var(--_mr-console-filtering-accent-color) 18%,
@@ -102,10 +287,10 @@
 }
 
 .console-filtering-search-input {
-  flex: 1 1 7rem;
-  min-width: 0;
+  flex: 1 1 var(--_mr-console-filtering-input-basis);
+  min-width: var(--_mr-console-filtering-input-min-width);
   width: auto;
-  padding: 4px 0;
+  padding: var(--_mr-console-filtering-input-padding);
   border: 0;
   outline: 0;
   background: transparent;
@@ -126,9 +311,9 @@
 .console-filtering-actions {
   display: flex;
   flex: 0 1 auto;
-  flex-wrap: wrap;
+  flex-wrap: var(--_mr-console-filtering-actions-wrap);
   align-items: center;
-  gap: 4px;
+  gap: var(--_mr-console-filtering-actions-gap);
   min-width: 0;
   max-width: 100%;
 }
@@ -141,9 +326,9 @@
 .console-filtering-trigger,
 .console-filtering-source-select,
 .console-filtering-reset {
-  min-height: max(24px, calc(var(--_mr-console-filtering-control-size) - 6px));
+  min-height: var(--_mr-console-filtering-button-min-height);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--_mr-console-filtering-button-radius);
   background: transparent;
   color: var(--_mr-console-filtering-muted-color);
   font: inherit;
@@ -158,16 +343,18 @@
 }
 
 .console-filtering-trigger {
-  gap: 8px;
-  padding: 3px 8px;
+  gap: var(--_mr-console-filtering-trigger-gap);
+  padding: var(--_mr-console-filtering-button-padding);
   white-space: nowrap;
 }
 
 .console-filtering-trigger::after {
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
+  width: var(--_mr-console-filtering-chevron-size);
+  height: var(--_mr-console-filtering-chevron-size);
+  border-right: var(--_mr-console-filtering-chevron-stroke-width) solid
+    currentColor;
+  border-bottom: var(--_mr-console-filtering-chevron-stroke-width) solid
+    currentColor;
   content: "";
   transform: translateY(-2px) rotate(45deg);
   transition: transform 120ms ease;
@@ -190,29 +377,50 @@
 .console-filtering-trigger:focus-visible,
 .console-filtering-source-select:focus-visible,
 .console-filtering-reset:focus-visible {
-  outline: 2px solid var(--_mr-console-filtering-accent-color);
-  outline-offset: 1px;
+  outline: var(--_mr-console-filtering-focus-outline-width) solid
+    var(--_mr-console-filtering-accent-color);
+  outline-offset: var(--_mr-console-filtering-focus-outline-offset);
 }
 
 .console-filtering-source-select {
-  max-width: min(180px, 100%);
-  padding: 3px 22px 3px 8px;
+  max-width: min(var(--_mr-console-filtering-source-max-width), 100%);
+  padding: var(--_mr-console-filtering-source-padding);
   cursor: pointer;
   text-overflow: ellipsis;
 }
 
 .console-filtering-method-popover {
-  width: max-content;
-  min-width: min(160px, calc(100vw - 24px));
-  max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 24px);
+  width: var(--_mr-console-filtering-popover-width);
+  min-width: min(
+    var(--_mr-console-filtering-popover-min-width),
+    var(--_mr-console-filtering-popover-max-width),
+    calc(
+      100vw - var(--_mr-console-filtering-popover-viewport-inset) -
+        var(--_mr-console-filtering-popover-viewport-inset)
+    )
+  );
+  max-width: min(
+    var(--_mr-console-filtering-popover-max-width),
+    calc(
+      100vw - var(--_mr-console-filtering-popover-viewport-inset) -
+        var(--_mr-console-filtering-popover-viewport-inset)
+    )
+  );
+  max-height: min(
+    var(--_mr-console-filtering-popover-max-height),
+    calc(
+      100dvh - var(--_mr-console-filtering-popover-viewport-inset) -
+        var(--_mr-console-filtering-popover-viewport-inset)
+    )
+  );
   overflow-y: auto;
-  padding: 8px;
-  border: 1px solid var(--_mr-console-filtering-border-color);
-  border-radius: 14px;
+  padding: var(--_mr-console-filtering-popover-padding);
+  border: var(--_mr-console-filtering-popover-border-width) solid
+    var(--_mr-console-filtering-border-color);
+  border-radius: var(--_mr-console-filtering-popover-radius);
   background: var(--_mr-console-filtering-background-color);
   color: var(--_mr-console-filtering-color);
-  box-shadow: 0 14px 36px var(--_mr-console-filtering-shadow-color);
+  box-shadow: var(--_mr-console-filtering-popover-shadow);
 }
 
 @supports (position-anchor: auto) and (top: anchor(bottom)) {
@@ -223,7 +431,7 @@
     inset: auto;
     top: anchor(bottom);
     right: anchor(right);
-    margin: 6px 0 0;
+    margin: var(--_mr-console-filtering-popover-offset) 0 0;
     position-try-fallbacks:
       flip-block,
       flip-inline,
@@ -234,7 +442,7 @@
 
 .console-filtering-method-popover:popover-open {
   display: grid;
-  gap: 2px;
+  gap: var(--_mr-console-filtering-popover-gap);
 }
 
 .console-filtering-method-popover::backdrop {
@@ -244,9 +452,9 @@
 .console-filtering-method-option {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: var(--_mr-console-filtering-option-gap);
+  padding: var(--_mr-console-filtering-option-padding);
+  border-radius: var(--_mr-console-filtering-option-radius);
   cursor: pointer;
   color: var(--_mr-console-filtering-color);
   text-transform: capitalize;
@@ -257,14 +465,14 @@
 }
 
 .console-filtering-method-option input {
-  width: 15px;
-  height: 15px;
-  margin: 0;
+  width: var(--_mr-console-filtering-checkbox-size);
+  height: var(--_mr-console-filtering-checkbox-size);
+  margin: var(--_mr-console-filtering-checkbox-margin);
   accent-color: var(--_mr-console-filtering-accent-color);
 }
 
 .console-filtering-reset {
-  padding: 3px 8px;
+  padding: var(--_mr-console-filtering-reset-padding);
   background: var(--_mr-console-filtering-accent-color);
   color: light-dark(#ffffff, #111113);
   font-weight: 600;
