@@ -24,6 +24,8 @@ export type { ConsoleMessages, ConsoleTranslations } from "./localization";
 export type {
   ConsoleTerminalModeProps,
   ConsoleHandle,
+  ConsoleHeader,
+  ConsoleHeaderContext,
   ConsoleMessageModeProps,
   ConsoleProps,
 } from "./components/Console";

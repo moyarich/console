@@ -80,6 +80,19 @@
   --_mr-console-panel-max-height: var(--mr-console-panel-max-height, none);
 
   /* Header */
+  --_mr-console-panel-header-padding: var(
+    --mr-console-panel-header-padding,
+    14px 16px
+  );
+  --_mr-console-panel-header-gap: var(--mr-console-panel-header-gap, 12px);
+  --_mr-console-panel-header-min-height: var(
+    --mr-console-panel-header-min-height,
+    0
+  );
+  --_mr-console-panel-header-font-size: var(
+    --mr-console-panel-header-font-size,
+    1rem
+  );
   --_mr-console-panel-header-color: var(
     --mr-console-panel-header-color,
     var(--_mr-console-panel-color)
@@ -111,6 +124,11 @@
   );
 
   /* Controls and actions */
+  --_mr-console-panel-control-size: var(--mr-console-panel-control-size, 34px);
+  --_mr-console-panel-control-border-radius: var(
+    --mr-console-panel-control-border-radius,
+    8px
+  );
   --_mr-console-panel-popover-box-shadow: var(
     --mr-console-panel-popover-box-shadow,
     0 16px 42px
@@ -392,6 +410,11 @@
   --_mr-console-line-height: var(--mr-console-line-height, 1.55);
 
   /* Sizing */
+  --_mr-console-entry-padding-block: var(--mr-console-entry-padding-block, 7px);
+  --_mr-console-entry-padding-inline: var(
+    --mr-console-entry-padding-inline,
+    12px
+  );
   --_mr-console-min-height: var(--mr-console-min-height, 0px);
   --_mr-console-mobile-min-height: var(--mr-console-mobile-min-height, 0px);
 }
@@ -541,8 +564,10 @@
   display: flex;
   min-width: 0;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--_mr-console-panel-header-gap);
+  padding: var(--_mr-console-panel-header-padding);
+  min-height: var(--_mr-console-panel-header-min-height);
+  box-sizing: border-box;
 }
 
 .console-panel .console-panel-header h2 {
@@ -550,7 +575,7 @@
   margin: 0 0 3px;
   overflow-wrap: anywhere;
   color: var(--_mr-console-panel-header-color);
-  font-size: 1rem;
+  font-size: var(--_mr-console-panel-header-font-size);
   font-weight: 600;
 }
 
@@ -591,12 +616,12 @@
 
 .console-panel .console-actions-trigger {
   display: inline-flex;
-  width: 34px;
-  height: 34px;
+  width: var(--_mr-console-panel-control-size);
+  height: var(--_mr-console-panel-control-size);
   align-items: center;
   justify-content: center;
   border: var(--_mr-console-panel-control-border);
-  border-radius: 8px;
+  border-radius: var(--_mr-console-panel-control-border-radius);
   padding: 0;
   background-color: var(--_mr-console-panel-control-background-color);
   color: var(--_mr-console-panel-control-color);
@@ -854,7 +879,8 @@
   min-height: 1.55em;
   margin: 0;
   border-bottom: var(--_mr-console-entry-border-bottom);
-  padding: 7px 12px;
+  padding-block: var(--_mr-console-entry-padding-block);
+  padding-inline: var(--_mr-console-entry-padding-inline);
   color: var(--_mr-console-color);
   font: inherit;
   white-space: pre-wrap;
@@ -898,9 +924,8 @@
   align-items: flex-start;
   gap: 7px;
   border-bottom: var(--_mr-console-entry-border-bottom);
-  padding-top: 7px;
-  padding-inline-end: 12px;
-  padding-bottom: 7px;
+  padding-block: var(--_mr-console-entry-padding-block);
+  padding-inline-end: var(--_mr-console-entry-padding-inline);
 }
 
 .console-panel .console-message[data-method="warn"],

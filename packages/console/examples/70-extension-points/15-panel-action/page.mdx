@@ -12,6 +12,8 @@ import source from "./example.tsx?raw";
 
 <RunnableExample source={source} sourcePath="example.tsx" title="panelAction" />
 
+Multiple addons can contribute commands to the same menu. A custom header can preserve them by rendering the `actions` node from the `header` callback. See the [custom header example](#/package-console/usage/custom-header).
+
 ## Component configuration
 
 The `panelActions` component prop adds descriptor-based commands to the header ellipsis menu. Its context includes `mode` and `hasMessages`. Commands appear before built-in Copy output and Clear. Use `actions` when arbitrary React content is needed.

@@ -67,7 +67,6 @@ test("Console controls display documented defaults", async ({ page }) => {
   for (const [name, value] of [
     ["outputOverflow", '"wrap"'],
     ["autoScroll", "true"],
-    ["showHeader", "true"],
     ["locale", '"en"'],
     ["dir", '"auto"'],
   ] as const) {
