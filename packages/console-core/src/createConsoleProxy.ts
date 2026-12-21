@@ -3,11 +3,7 @@ import {
   getConsoleMessageMethod,
   isDirectConsoleMethod,
 } from "./consoleMethods";
-import type {
-  ConsoleMessageData,
-  ConsoleMethod,
-  DirOptions,
-} from "./index";
+import type { ConsoleMessageData, ConsoleMethod, DirOptions } from "./index";
 import type { ConsoleEventEmitter } from "./createConsoleEventEmitter";
 
 /** Configuration for {@link createConsoleProxy}. */

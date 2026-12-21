@@ -6,8 +6,6 @@
 
 - **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
 
-## 0.2.1
-
 ### Fixed
 
 - Fix `ReferenceError: document is not defined` when importing the addon in Node.js or server-rendered React applications.

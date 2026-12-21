@@ -3,7 +3,10 @@
     --mr-console-feed-border-color,
     color-mix(in oklab, currentColor 20%, transparent)
   );
-  --_mr-console-feed-panel: var(--mr-console-feed-background-color, transparent);
+  --_mr-console-feed-panel: var(
+    --mr-console-feed-background-color,
+    transparent
+  );
   --_mr-console-feed-warning: var(--mr-console-feed-warning-color, #c58b20);
   --_mr-console-feed-error: var(--mr-console-feed-error-color, #db4954);
   display: grid;

@@ -14,7 +14,9 @@
   --mr-sidebar-text-muted: var(--mr-playground-text-muted);
   --mr-sidebar-accent-companion: var(--mr-playground-accent-companion);
   --mr-playground-component-border: var(--mr-playground-border);
-  --mr-playground-component-accent-companion: var(--mr-playground-accent-companion);
+  --mr-playground-component-accent-companion: var(
+    --mr-playground-accent-companion
+  );
   --mr-playground-component-text-subtle: var(--mr-playground-text-subtle);
   --mr-playground-component-accent-strong: var(--mr-playground-accent-strong);
   --mr-runnable-example-border: var(--mr-playground-border);
