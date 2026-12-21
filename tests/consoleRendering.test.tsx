@@ -150,7 +150,9 @@ describe("Console rendering", () => {
       { method: "log", data: ["inside"], depth: 1 },
     ]);
     expect(html).toContain('data-method="group"');
-    expect(html).toContain("padding-inline-start:30px");
+    expect(html).toContain(
+      "padding-inline-start:calc(var(--_mr-console-entry-padding-inline, 12px) + 18px)",
+    );
   });
 
   it("filters visible messages", () => {
@@ -180,12 +182,71 @@ describe("Console rendering", () => {
     const html = renderToStaticMarkup(
       <Console
         messages={[{ method: "log", data: ["hello"], depth: 0 }]}
-        showHeader={false}
+        header={null}
       />,
     );
 
     expect(html).not.toContain("console-panel-header");
     expect(html).toContain("hello");
+  });
+
+  it("replaces the default header with a React element", () => {
+    const html = renderToStaticMarkup(
+      <Console
+        title="Default title"
+        header={<strong>Workspace toolbar</strong>}
+        panelActions={[
+          { id: "export", label: "Export", onSelect: () => undefined },
+        ]}
+      />,
+    );
+
+    expect(html).toContain("<strong>Workspace toolbar</strong>");
+    expect(html).not.toContain("console-heading");
+    expect(html).not.toContain("console-actions-trigger");
+    expect(html).toContain('aria-label="Default title"');
+  });
+
+  it("composes the header slots without the default heading", () => {
+    const html = renderToStaticMarkup(
+      <Console
+        title="Default title"
+        header={({ title, start, end, actions }) => (
+          <>
+            {start}
+            <span>Custom {title}</span>
+            {end}
+            {actions}
+          </>
+        )}
+        panelActions={[
+          { id: "export", label: "Export", onSelect: () => undefined },
+        ]}
+      />,
+    );
+    expect(html).toContain("Custom Default title");
+    expect(html).not.toContain("console-heading");
+    expect(html).toContain("console-actions-trigger");
+    expect(html).toContain("Export");
+  });
+
+  it("keeps terminal copy available in a custom header", () => {
+    const html = renderToStaticMarkup(
+      <Console
+        mode="terminal"
+        messages={["hello"]}
+        header={({ actions }) => actions}
+      />,
+    );
+    expect(html).not.toContain("console-heading");
+    expect(html).toContain("console-copy-output-button");
+    expect(html).toContain("hello");
+  });
+
+  it("does not render an empty header when a custom renderer returns null", () => {
+    const html = renderToStaticMarkup(<Console header={() => null} />);
+    expect(html).not.toContain("console-panel-header");
+    expect(html).toContain('role="log"');
   });
 
   it("can hide the clear button while rendering custom actions", () => {

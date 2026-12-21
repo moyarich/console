@@ -38,13 +38,47 @@ Structured mode also understands metadata produced by the proxy, including group
 | Option                | Default            | What it changes                                                                                        |
 | --------------------- | ------------------ | ------------------------------------------------------------------------------------------------------ |
 | `title`               | `"Console"`        | Panel heading.                                                                                         |
-| `subtitle`            | Mode-specific text | Text beneath the heading.                                                                              |
-| `showHeader`          | `true`             | Show the panel header.                                                                                 |
+| `subtitle`            | Unset              | Text beneath the heading.                                                                              |
+| `header`              | Default header     | Replace the header with a React node or compose its slots with a renderer. Pass `null` to hide it.     |
 | `onClear`             | Unset              | Supply a function that clears your message array; without it the built-in clear action is unavailable. |
 | `showClearButton`     | `true`             | Show the clear command when `onClear` is supplied.                                                     |
 | `autoScroll`          | `true`             | Follow new output while the viewer stays near the bottom.                                              |
 | `emptyMessage`        | Mode-specific text | Text shown when there is no visible output.                                                            |
 | `className` / `style` | Unset              | Application-owned layout and styling.                                                                  |
+
+### Compose the header
+
+Leave `header` unset for the built-in title, addon elements and actions. Pass
+`null` to hide the entire header, or a React element to replace it:
+
+```tsx
+<Console messages={messages} header={null} />
+<Console messages={messages} header={<strong>Build output</strong>} />
+```
+
+A render callback receives a readonly context with the rendered `heading`,
+`start` and `end` addon elements, `actions` menu, and the current mode,
+title, subtitle and output state. Use each slot at most once. For a compact
+workspace toolbar, omit the default heading and retain the other controls:
+
+```tsx
+<Console
+  messages={messages}
+  outputLabel="Build output"
+  header={({ start, end, actions }) => (
+    <>
+      {start}
+      <span>Output</span>
+      {end}
+      {actions}
+    </>
+  )}
+/>
+```
+
+A direct React element replaces all header-owned controls; the callback lets
+you keep the built-in clear/copy commands and addon contributions without
+reimplementing them. Other output and footer slots remain independent.
 
 Structured mode is `mode="console"` and is also the default. `messages` takes precedence over `output.messages` when both are supplied. `error` appends a synthetic error message. `onMessagesChange` receives the unfiltered source list.
 

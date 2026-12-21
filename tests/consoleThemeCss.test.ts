@@ -84,6 +84,28 @@ describe("console theme CSS", () => {
     }
   });
 
+  it("resolves header and entry density from public theme inputs", () => {
+    const tokens = {
+      "panel-header-padding": "14px 16px",
+      "panel-header-gap": "12px",
+      "panel-header-min-height": "0",
+      "panel-header-font-size": "1rem",
+      "panel-control-size": "34px",
+      "panel-control-border-radius": "8px",
+      "entry-padding-block": "7px",
+      "entry-padding-inline": "12px",
+    };
+    for (const [name, fallback] of Object.entries(tokens)) {
+      const normalized = styles.replace(/\s+/g, " ");
+      expect(normalized).toMatch(
+        new RegExp(
+          `--_mr-console-${name}: var\\(\\s*--mr-console-${name},\\s*${fallback}\\s*\\);`,
+        ),
+      );
+      expect(styles).toContain(`var(--_mr-console-${name})`);
+    }
+  });
+
   it("disables resize-handle transitions for reduced motion", () => {
     expect(resizableCss).toContain("@media (prefers-reduced-motion: reduce)");
     expect(resizableCss).toMatch(
