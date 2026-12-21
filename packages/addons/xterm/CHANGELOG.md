@@ -2,17 +2,17 @@
 
 ## 0.3.0
 
-- Support Node.js 22 and higher.
+### Changed
 
-- Require Console Core 0.3.0.
-
-- Use console-core terminal types directly instead of depending on the React Console package.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- Install the xterm addon without the React Console package.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.1
 
 ### Fixed
 
-- Fix `Named export 'Terminal' not found` when importing the addon from a Node.js ES module. Bundle the xterm.js terminal implementation so both ESM imports and CommonJS consumers can load the addon without relying on named exports from xterm.js's CommonJS entry point.
+- Fix `Named export 'Terminal' not found` when importing the addon from a Node.js ES module. The addon can be loaded from both ESM and CommonJS.
 
 ## 0.2.0
 

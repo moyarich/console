@@ -1,5 +1,8 @@
 :where(.layout-content, .site-footer, .playground-shell) {
-  --_mr-playground-component-border: var(--mr-playground-component-border, #d7deea);
+  --_mr-playground-component-border: var(
+    --mr-playground-component-border,
+    #d7deea
+  );
   --_mr-playground-component-accent-companion: var(
     --mr-playground-component-accent-companion,
     #2d9aaa

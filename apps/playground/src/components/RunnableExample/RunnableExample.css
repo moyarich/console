@@ -5,7 +5,10 @@
     #f8fafc
   );
   --_mr-runnable-example-text: var(--mr-runnable-example-text, #172033);
-  --_mr-runnable-example-text-muted: var(--mr-runnable-example-text-muted, #667085);
+  --_mr-runnable-example-text-muted: var(
+    --mr-runnable-example-text-muted,
+    #667085
+  );
   --_mr-runnable-example-border-strong: var(
     --mr-runnable-example-border-strong,
     #aeb9ca
@@ -663,7 +666,10 @@
 }
 
 .source-panel {
-  border-color: light-dark(var(--_mr-runnable-example-border, #d7deea), #2c3545);
+  border-color: light-dark(
+    var(--_mr-runnable-example-border, #d7deea),
+    #2c3545
+  );
   background: light-dark(#ffffff, #151b26);
 }
 
@@ -695,7 +701,10 @@
     var(--_mr-runnable-example-surface-muted, #f1f5f9),
     #252e3d
   );
-  color: light-dark(var(--_mr-runnable-example-text-secondary, #475467), #d6deea);
+  color: light-dark(
+    var(--_mr-runnable-example-text-secondary, #475467),
+    #d6deea
+  );
 }
 
 .source-action-button:hover:not(:disabled) {

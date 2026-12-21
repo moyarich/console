@@ -21,7 +21,10 @@
   --_mr-console-danger-color: light-dark(#b42318, #fb7185);
   --_mr-console-warning-accent-color: light-dark(#b54708, #fbbf24);
   --_mr-console-success-color: light-dark(#009162, #00cb95);
-  --_mr-console-shadow-color: light-dark(rgb(17 24 39 / 0.1), rgb(0 0 0 / 0.46));
+  --_mr-console-shadow-color: light-dark(
+    rgb(17 24 39 / 0.1),
+    rgb(0 0 0 / 0.46)
+  );
   --_mr-console-focus-ring: 0 0 0 3px
     color-mix(in oklab, var(--_mr-console-accent-color) 24%, transparent);
   --_mr-console-scrollbar-width: var(--mr-console-scrollbar-width, thin);
@@ -39,7 +42,10 @@
     --mr-console-panel-background-color,
     var(--_mr-console-base-surface)
   );
-  --_mr-console-panel-color: var(--mr-console-panel-color, var(--_mr-console-base-text));
+  --_mr-console-panel-color: var(
+    --mr-console-panel-color,
+    var(--_mr-console-base-text)
+  );
   --_mr-console-panel-muted-color: var(
     --mr-console-panel-muted-color,
     color-mix(
@@ -57,7 +63,10 @@
         var(--_mr-console-panel-background-color) 86%
       )
   );
-  --_mr-console-panel-border-radius: var(--mr-console-panel-border-radius, 16px);
+  --_mr-console-panel-border-radius: var(
+    --mr-console-panel-border-radius,
+    16px
+  );
   --_mr-console-panel-box-shadow: var(
     --mr-console-panel-box-shadow,
     0 12px 36px
@@ -242,7 +251,8 @@
   );
   --_mr-console-message-action-focus-outline: var(
     --mr-console-message-action-focus-outline,
-    2px solid color-mix(in oklab, var(--_mr-console-accent-color) 72%, transparent)
+    2px solid
+      color-mix(in oklab, var(--_mr-console-accent-color) 72%, transparent)
   );
 
   /* Primitive values */

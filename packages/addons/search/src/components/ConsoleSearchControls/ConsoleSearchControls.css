@@ -12,7 +12,10 @@
     --mr-console-search-border-color,
     color-mix(in srgb, var(--_mr-console-search-color) 16%, transparent)
   );
-  --_mr-console-search-focus-color: var(--mr-console-search-focus-color, #635bff);
+  --_mr-console-search-focus-color: var(
+    --mr-console-search-focus-color,
+    #635bff
+  );
 
   box-sizing: border-box;
   flex: 1 1 22rem;
@@ -100,7 +103,11 @@
 }
 
 .console-search-controls button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--_mr-console-search-color) 9%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--_mr-console-search-color) 9%,
+    transparent
+  );
 }
 
 .console-search-controls-options {

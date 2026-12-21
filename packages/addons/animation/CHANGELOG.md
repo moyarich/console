@@ -2,7 +2,9 @@
 
 ## 0.3.0
 
-- Align with Console 0.3.0 and use Console Core 0.3.0; support Node.js 22 and higher.
+### Changed
+
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
 
 ## 0.2.0
 

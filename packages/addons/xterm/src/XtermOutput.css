@@ -13,7 +13,10 @@
 }
 
 .console-xterm-output {
-  --_mr-console-xterm-background: var(--mr-console-xterm-background, transparent);
+  --_mr-console-xterm-background: var(
+    --mr-console-xterm-background,
+    transparent
+  );
   box-sizing: border-box;
   flex: 1 1 0;
   min-width: 0;

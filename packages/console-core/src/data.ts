@@ -1,5 +1,12 @@
 import EventEmitter from "eventemitter3";
-import type { ConsoleDataService, ConsoleDataSnapshot, ConsoleMessageData, ConsoleMode, ConsoleProcessViewEntry, ConsoleStdoutEntry } from "./index";
+import type {
+  ConsoleDataService,
+  ConsoleDataSnapshot,
+  ConsoleMessageData,
+  ConsoleMode,
+  ConsoleProcessViewEntry,
+  ConsoleStdoutEntry,
+} from "./index";
 /** Internal mutable controller owned by the React console host. */
 export interface ConsoleDataController extends ConsoleDataService {
   setSnapshot(snapshot: ConsoleDataSnapshot): void;

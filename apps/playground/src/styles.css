@@ -81,7 +81,10 @@ h3 {
 hr {
   --_mr-hr-line-offset: var(--mr-hr-line-offset, 10%);
   --_mr-hr-accent: var(--mr-hr-accent, var(--mr-playground-accent));
-  --_mr-hr-companion: var(--mr-hr-companion, var(--mr-playground-accent-companion));
+  --_mr-hr-companion: var(
+    --mr-hr-companion,
+    var(--mr-playground-accent-companion)
+  );
 
   height: 1px;
   border: 0;
@@ -469,7 +472,10 @@ body {
   --mr-playground-danger: light-dark(#b42318, #fb7185);
   --mr-playground-warning: light-dark(#b54708, #fbbf24);
 
-  --mr-playground-shadow-color: light-dark(rgb(17 24 39 / 0.1), rgb(0 0 0 / 0.46));
+  --mr-playground-shadow-color: light-dark(
+    rgb(17 24 39 / 0.1),
+    rgb(0 0 0 / 0.46)
+  );
 }
 
 html,
@@ -482,7 +488,11 @@ body,
 
 .topbar {
   border-bottom-color: var(--mr-playground-border);
-  background: color-mix(in oklab, var(--mr-playground-surface) 92%, transparent);
+  background: color-mix(
+    in oklab,
+    var(--mr-playground-surface) 92%,
+    transparent
+  );
   box-shadow: 0 1px 0
     color-mix(in oklab, var(--mr-playground-text) 4%, transparent);
 }
