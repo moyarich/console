@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
+
+### Added
+
+- Expose public CSS sizing, typography, spacing, and level-popover theme inputs with component-private aliases; document the defaults and responsive customization.
 
 ### Fixed
 
 - Match the compact Console control size, reduce filter-bar padding, and wrap filter controls only when the available width requires it.
-
 - Opt level popovers into their native invoker anchor and allow the browser to choose a viewport-safe placement. Keep the native centered popover fallback for browsers without CSS anchor positioning.
 
 ## 0.3.0

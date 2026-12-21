@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
+
+### Added
+
+- Configure addon row gaps, padding, and minimum group width with public Console theme variables.
 
 ### Fixed
 
-- Align the Console header title and action controls, allow header groups to wrap, and provide configurable spacing for addon rows in embedded or narrow panels.
+- Align the Console header title and action controls and allow header groups to wrap in embedded or narrow panels.
 
 ## 0.3.0
 
