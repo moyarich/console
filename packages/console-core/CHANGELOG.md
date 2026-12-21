@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Support Node.js 22 and higher; align all first-party packages on the 0.3.0 Core API.
+
 - Own the console method registry, event emitter, runtime capture and proxy, and versioned transport adapters independently of React.
 
 - Provide a single shared serialization and deserialization implementation for values, messages and events.

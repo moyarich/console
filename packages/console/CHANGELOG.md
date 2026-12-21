@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Support Node.js 22 and higher; align all first-party packages on the 0.3.0 Core API.
+
 - **Breaking:** Import addon manager and registry factories, and the addon API version, directly from `@moyarich/console-core`.
 
 - **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
