@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-filtering react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.2.0`, `react@>=18`.
+Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`. Requires Node.js 22 or later.
 
 ## Quick start
 
