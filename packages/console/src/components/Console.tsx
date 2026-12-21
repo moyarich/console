@@ -102,6 +102,20 @@ export interface ConsoleHandle {
  */
 export type ConsoleMessageFilter = CoreConsoleMessageFilter;
 
+/** Header content supplied to a host-defined header renderer. Render each slot at most once. */
+export interface ConsoleHeaderContext extends ConsolePanelElementContext {
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly heading: ReactNode;
+  readonly start: ReactNode;
+  readonly end: ReactNode;
+  readonly actions: ReactNode;
+}
+
+/** Header content or a renderer that composes the built-in header slots. */
+export type ConsoleHeader =
+  ReactNode | ((context: ConsoleHeaderContext) => ReactNode);
+
 /** Props shared by structured and terminal console modes. */
 interface ConsoleSharedProps {
   /** BCP 47 locale for built-in console UI strings. @default en */
@@ -158,8 +172,8 @@ interface ConsoleSharedProps {
   outputLabel?: string;
   /** Keep the output pinned to the bottom while the user remains near it. @default true */
   autoScroll?: boolean;
-  /** Whether to render the panel header. @default true */
-  showHeader?: boolean;
+  /** Header slot. Omit for the default header; pass null to hide it. */
+  header?: ConsoleHeader;
   /** Whether to include the built-in clear command when `onClear` is provided. @default true */
   showClearButton?: boolean;
   /** Additional React content rendered in the header actions popover. */
@@ -432,7 +446,7 @@ function ConsoleFrame({
   autoScroll = true,
   announcementMode = "off",
   outputLabel,
-  showHeader = true,
+  header,
   showClearButton = true,
   actions,
   panelActions,
@@ -529,6 +543,150 @@ function ConsoleFrame({
     showCopyButton ||
     (showClearButton && onClear);
 
+  const renderHeader = () => {
+    const wrap = (content: ReactNode) =>
+      content == null || typeof content === "boolean" ? null : (
+        <div className="console-panel-header">
+          <div className="console-panel-header-main">{content}</div>
+        </div>
+      );
+    // A supplied element replaces the default slots without evaluating them.
+    if (header !== undefined && typeof header !== "function")
+      return wrap(header);
+
+    const start = renderConsolePanelElements(
+      panelElements,
+      "header-start",
+      panelElementContext,
+    );
+    const end = renderConsolePanelElements(
+      panelElements,
+      "header-end",
+      panelElementContext,
+    );
+    const heading = (
+      <div className="console-heading">
+        <SquareTerminal
+          className="console-heading-icon"
+          size={19}
+          aria-hidden="true"
+        />
+        <div className="console-heading-copy">
+          <h2>{resolvedTitle}</h2>
+          {subtitle && <p>{subtitle}</p>}
+        </div>
+      </div>
+    );
+    const actionMenu = showActions ? (
+      <div className="console-actions-popover-shell">
+        <button
+          type="button"
+          className="console-actions-trigger"
+          aria-label={strings.actions}
+          aria-haspopup="menu"
+          popoverTarget={actionsPopoverId}
+          title={strings.actions}
+        >
+          <MoreHorizontal size={18} aria-hidden="true" />
+        </button>
+
+        <div
+          id={actionsPopoverId}
+          className="console-actions-popover"
+          popover="auto"
+          aria-label={strings.actions}
+          onClickCapture={(event) => {
+            const target = event.target;
+
+            if (
+              target instanceof Element &&
+              target.closest("button, a, [role='menuitem']")
+            ) {
+              event.currentTarget.hidePopover();
+            }
+          }}
+        >
+          <div className="console-actions">
+            {actions}
+
+            {resolvedPanelActions.map(({ action, disabled }) => (
+              <div className="console-panel-action-entry" key={action.id}>
+                {action.separatorBefore && (
+                  <div
+                    className="console-panel-action-separator"
+                    role="separator"
+                  />
+                )}
+                <button
+                  type="button"
+                  className={
+                    action.variant === "danger"
+                      ? "console-panel-action console-panel-action-danger"
+                      : "console-panel-action"
+                  }
+                  aria-label={action.ariaLabel}
+                  disabled={disabled}
+                  onClick={() => {
+                    void action.onSelect(panelActionContext);
+                  }}
+                >
+                  {action.icon && (
+                    <span className="console-panel-action-icon">
+                      {action.icon}
+                    </span>
+                  )}
+                  <span>{action.label}</span>
+                </button>
+              </div>
+            ))}
+
+            {showCopyButton && (
+              <button
+                type="button"
+                className="console-copy-output-button"
+                disabled={!hasMessages}
+                onClick={copyOutput}
+              >
+                <Copy size={14} aria-hidden="true" /> Copy output
+              </button>
+            )}
+
+            {showClearButton && onClear && (
+              <button
+                type="button"
+                className="console-clear-button"
+                disabled={!hasMessages}
+                onClick={clear}
+              >
+                <Trash2 size={14} aria-hidden="true" /> Clear
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    ) : null;
+    return wrap(
+      typeof header === "function" ? (
+        header({
+          ...panelElementContext,
+          title: resolvedTitle,
+          subtitle,
+          heading,
+          start,
+          end,
+          actions: actionMenu,
+        })
+      ) : (
+        <>
+          {start}
+          {heading}
+          {end}
+          {actionMenu}
+        </>
+      ),
+    );
+  };
+
   const renderDefaultFrame = () => (
     <article
       className={`console console-panel ${className}`.trim()}
@@ -540,126 +698,7 @@ function ConsoleFrame({
       tabIndex={keyboardShortcuts?.length ? 0 : undefined}
       onKeyDown={handleKeyDown}
     >
-      {showHeader && (
-        <div className="console-panel-header">
-          <div className="console-panel-header-main">
-            {renderConsolePanelElements(
-              panelElements,
-              "header-start",
-              panelElementContext,
-            )}
-            <div className="console-heading">
-              <SquareTerminal
-                className="console-heading-icon"
-                size={19}
-                aria-hidden="true"
-              />
-              <div className="console-heading-copy">
-                <h2>{resolvedTitle}</h2>
-                {subtitle && <p>{subtitle}</p>}
-              </div>
-            </div>
-
-            {renderConsolePanelElements(
-              panelElements,
-              "header-end",
-              panelElementContext,
-            )}
-
-            {showActions && (
-              <div className="console-actions-popover-shell">
-                <button
-                  type="button"
-                  className="console-actions-trigger"
-                  aria-label={strings.actions}
-                  aria-haspopup="menu"
-                  popoverTarget={actionsPopoverId}
-                  title={strings.actions}
-                >
-                  <MoreHorizontal size={18} aria-hidden="true" />
-                </button>
-
-                <div
-                  id={actionsPopoverId}
-                  className="console-actions-popover"
-                  popover="auto"
-                  aria-label={strings.actions}
-                  onClickCapture={(event) => {
-                    const target = event.target;
-
-                    if (
-                      target instanceof Element &&
-                      target.closest("button, a, [role='menuitem']")
-                    ) {
-                      event.currentTarget.hidePopover();
-                    }
-                  }}
-                >
-                  <div className="console-actions">
-                    {actions}
-
-                    {resolvedPanelActions.map(({ action, disabled }) => (
-                      <div
-                        className="console-panel-action-entry"
-                        key={action.id}
-                      >
-                        {action.separatorBefore && (
-                          <div
-                            className="console-panel-action-separator"
-                            role="separator"
-                          />
-                        )}
-                        <button
-                          type="button"
-                          className={
-                            action.variant === "danger"
-                              ? "console-panel-action console-panel-action-danger"
-                              : "console-panel-action"
-                          }
-                          aria-label={action.ariaLabel}
-                          disabled={disabled}
-                          onClick={() => {
-                            void action.onSelect(panelActionContext);
-                          }}
-                        >
-                          {action.icon && (
-                            <span className="console-panel-action-icon">
-                              {action.icon}
-                            </span>
-                          )}
-                          <span>{action.label}</span>
-                        </button>
-                      </div>
-                    ))}
-
-                    {showCopyButton && (
-                      <button
-                        type="button"
-                        className="console-copy-output-button"
-                        disabled={!hasMessages}
-                        onClick={copyOutput}
-                      >
-                        <Copy size={14} aria-hidden="true" /> Copy output
-                      </button>
-                    )}
-
-                    {showClearButton && onClear && (
-                      <button
-                        type="button"
-                        className="console-clear-button"
-                        disabled={!hasMessages}
-                        onClick={clear}
-                      >
-                        <Trash2 size={14} aria-hidden="true" /> Clear
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      {renderHeader()}
 
       {renderConsolePanelElements(
         panelElements,

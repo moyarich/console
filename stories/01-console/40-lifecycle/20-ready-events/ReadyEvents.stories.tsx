@@ -60,7 +60,9 @@ function ReadyEventsExample({
         <button
           className="story-button"
           type="button"
-          onClick={() => updateArgs({ showHeader: args.showHeader === false })}
+          onClick={() =>
+            updateArgs({ header: args.header === null ? undefined : null })
+          }
         >
           Toggle presentation
         </button>
@@ -133,7 +135,7 @@ const meta = {
     const [, updateArgs] = useArgs<LifecycleArgs>();
     return <ReadyEventsExample args={args} updateArgs={updateArgs} />;
   },
-  args: { messages: [], terminalMessages: ["hello"], showHeader: true },
+  args: { messages: [], terminalMessages: ["hello"] },
   argTypes: {
     terminalMessages: { control: "object", table: { category: "Data" } },
     disabledAddonIds: { control: false },

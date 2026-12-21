@@ -4,12 +4,14 @@
 
 ### Added
 
-- Configure maximum panel width and height for embedded Console layouts.
+- Configure maximum panel width and height, header spacing, control sizing and output density for embedded Console layouts.
+- Compose a custom Console header while retaining built-in and addon-provided actions.
 
 ### Changed
 
 - Console output fits compact, docked editor panels without a default minimum height.
 - Header descriptions are hidden by default. Pass the `subtitle` prop to display one.
+- **Breaking:** Replace `showHeader={false}` with `header={null}`. Omit `header` for the default, or supply custom React content.
 - **Breaking:** Custom Console and addon themes must use `--mr-console-*` instead of `--console-*`.
 - **Breaking:** Import shared runtime, serialization, transport and addon APIs and types from `@moyarich/console-core` rather than `@moyarich/console`. React components and hooks remain in the React package. Install Core directly if you use its APIs.
 - **Breaking:** Requires Node.js 22+. Upgrade Core and any installed first-party addons to compatible `0.3.x` versions.

@@ -31,9 +31,9 @@ export const consoleArgTypes = {
     control: "boolean",
     table: { category: "Behavior", ...documentedDefault("true") },
   },
-  showHeader: {
-    control: "boolean",
-    table: { category: "Presentation", ...documentedDefault("true") },
+  header: {
+    control: false,
+    table: { category: "Presentation", ...documentedDefault("Default header") },
   },
   showClearButton: {
     control: "boolean",

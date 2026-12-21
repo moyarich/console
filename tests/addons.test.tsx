@@ -295,7 +295,7 @@ describe("console addon API", () => {
             depth: 0,
           },
         ]}
-        showHeader={false}
+        header={null}
         outputRenderers={[
           {
             mode: "console",
@@ -346,7 +346,7 @@ describe("console addon API", () => {
             depth: 0,
           },
         ]}
-        showHeader={false}
+        header={null}
         outputRenderers={[
           {
             mode: "console",
@@ -364,7 +364,7 @@ describe("console addon API", () => {
       <Console
         mode="terminal"
         messages={[]}
-        showHeader={false}
+        header={null}
         outputRenderers={[
           {
             mode: "terminal",
@@ -392,7 +392,7 @@ describe("console addon API", () => {
       <Console
         mode="terminal"
         messages={["hello from stdout"]}
-        showHeader={false}
+        header={null}
         outputRenderers={[
           {
             mode: "terminal",

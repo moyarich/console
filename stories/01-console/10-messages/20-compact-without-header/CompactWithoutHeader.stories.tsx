@@ -31,7 +31,7 @@ export const CompactWithoutHeader: Story = {
         depth: 0,
       },
     ],
-    showHeader: false,
+    header: null,
     style: { height: 180 },
   },
 };

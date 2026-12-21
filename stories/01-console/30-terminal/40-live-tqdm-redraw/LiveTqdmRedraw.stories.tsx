@@ -105,7 +105,6 @@ export const LiveTqdmRedraw: Story = {
   args: {
     title: "Live tqdm-style redraw",
     subtitle: "Each leading carriage return replaces the current logical line",
-    showHeader: true,
     autoScroll: true,
     outputOverflow: "wrap",
     messages: [],

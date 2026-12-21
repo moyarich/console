@@ -88,7 +88,9 @@ function MountCallbackExample({
         <button
           className="story-button"
           type="button"
-          onClick={() => updateArgs({ showHeader: args.showHeader === false })}
+          onClick={() =>
+            updateArgs({ header: args.header === null ? undefined : null })
+          }
         >
           Toggle presentation
         </button>
@@ -122,7 +124,6 @@ const meta = {
   args: {
     messages,
     terminalMessages: ["Console mounted successfully"],
-    showHeader: true,
   },
   argTypes: {
     terminalMessages: { control: "object", table: { category: "Data" } },

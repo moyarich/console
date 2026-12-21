@@ -78,7 +78,9 @@ function DefaultConsoleMessage({
   detectLinks = true,
   linkProviders,
 }: ConsoleMessageProps) {
-  const style = { paddingInlineStart: 14 + message.depth * 16 };
+  const style = {
+    paddingInlineStart: `calc(var(--_mr-console-entry-padding-inline, 12px) + ${2 + message.depth * 16}px)`,
+  };
   const MessageIcon = MESSAGE_ICONS[message.method] ?? Terminal;
   const icon = onExpandAll ? (
     <button

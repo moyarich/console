@@ -42,7 +42,7 @@ function DataEventsExample({
   const { messages, terminalMessages, ...presentationArgs } = args;
   const [mode, setMode] = useState<"console" | "terminal">("console");
   const [events, setEvents] = useState<string[]>([]);
-  const decorated = args.showHeader === false;
+  const decorated = args.header === null;
   const [modeTransitions, setModeTransitions] = useState<string[]>([]);
   const onModeChange = useCallback(
     (next: "console" | "terminal", previous: "console" | "terminal") => {
@@ -75,7 +75,7 @@ function DataEventsExample({
         </button>
         <button
           className="story-button"
-          onClick={() => updateArgs({ showHeader: decorated })}
+          onClick={() => updateArgs({ header: decorated ? undefined : null })}
         >
           Toggle presentation
         </button>
@@ -149,7 +149,6 @@ const meta = {
   args: {
     messages: initialMessages,
     terminalMessages: initialOutput,
-    showHeader: true,
   },
   argTypes: {
     terminalMessages: { control: "object", table: { category: "Data" } },
