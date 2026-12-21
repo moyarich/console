@@ -2,13 +2,19 @@
 
 ## 0.3.0
 
-- Own the console method registry, event emitter, runtime capture and proxy, and versioned transport adapters independently of React.
+### Added
 
-- Provide a single shared serialization and deserialization implementation for values, messages and events.
+- Capture native console calls with `captureConsole`, create independent console-compatible producers with `createConsoleProxy`, and subscribe to emitted messages with `createConsoleEventEmitter` directly from Core, without importing React.
+- Receive versioned Console events over iframe/window messaging or WebSockets using `listenForConsolePostMessages` and `listenForConsoleWebSocket`.
+- Use `createConsoleDataController` for shared structured-message and terminal-output data management in custom hosts, including headless integrations.
+- Discover supported console methods and their message mappings through `CONSOLE_METHOD_REGISTRY` and the associated method helpers.
 
-- Provide shared data controllers and clipboard/copy formatting for React and headless hosts.
+### Changed
 
-- Own the shared process-output contracts and extension types used by both host and addons.
+- Core is now the public entry point for serialization and deserialization of values, messages and events, including configuration through `SerializeConsoleValueOptions`. Use the same helpers when saving sessions, transporting events or exchanging data between hosts.
+- Import shared addon, extension, capability, service, message, viewport, link, action-context and process-output contracts from Core. React-specific rendering and host APIs remain in `@moyarich/console`.
+- Import `formatConsoleObjectForCopy`, `normalizeConsoleValue` and `writeClipboardText` from Core instead of the React package; clipboard access still requires a suitable runtime environment.
+- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported. Upgrade Core, the React host (if used) and installed first-party addons to compatible `0.3.x` releases.
 
 ## 0.2.0
 

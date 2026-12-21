@@ -2,7 +2,11 @@
 
 ## 0.3.0
 
-- Align with Console 0.3.0 and use Console Core 0.3.0; support Node.js 22 and higher.
+### Changed
+
+- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
+- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
+- **Breaking:** Rename custom metadata color and label spacing overrides to `--mr-console-metadata-color` and `--mr-console-metadata-gap`.
 
 ## 0.2.0
 

@@ -2,22 +2,36 @@
 
 ## 0.3.0
 
-- **Breaking:** Import addon manager and registry factories, and the addon API version, directly from `@moyarich/console-core`.
+### Added
 
-- **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
+- Set maximum panel width and height through the new `--mr-console-panel-max-width` and `--mr-console-panel-max-height` theme properties. Together with width, height and the minimum size properties, these let embedded Console panels fit constrained editor layouts.
 
-- **Breaking:** Import runtime capture, console proxies, event emitters, transport adapters, and their options directly from `@moyarich/console-core`. The React package and its utility barrel no longer re-export these APIs.
+### Changed
 
-- **Breaking:** Import the method registry, data and viewport contracts, object-copy formatting, and clipboard helpers directly from `@moyarich/console-core`.
+- **Breaking:** Rename public theme custom properties from `--console-*` to `--mr-console-*` (for example, `--console-panel-background-color` becomes `--mr-console-panel-background-color`). Private component properties now use `--_mr-*` and are not supported theme inputs. Legacy names are not aliased. Update CSS overrides and inline style objects, including addon themes.
+- Console headers no longer show mode-specific descriptive subtitles by default, leaving more space for output. Pass the `subtitle` prop explicitly to display a description; the `title` prop still controls the heading.
+- Structured and terminal output can shrink into compact docked panels without the previous default minimum output heights. Set `--mr-console-panel-min-height` if an application needs a minimum panel height.
+- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported. Upgrade installed first-party addons to compatible `0.3.x` releases.
 
-- **Breaking:** Import shared message, addon, link, action-context and process-output contracts, extension tokens, capabilities and services directly from `@moyarich/console-core`. React-specific renderer and action types remain available from `@moyarich/console`.
+### Fixed
 
-- Expose maximum panel width and height as theme custom properties.
+- Restore imperative `ConsoleHandle` ref support in React 18 through `forwardRef`, while retaining support for React 19.
 
-- **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.
-- Remove default minimum output heights for docked editor layouts and support React 18 refs through `forwardRef`.
+### API migration
 
-- Remove default descriptive subtitles; consolidate serialization in console-core.
+**Breaking:** The React package now exposes React-specific components, hooks and host APIs. Shared contracts and runtime utilities are available exclusively from `@moyarich/console-core`, with no compatibility re-exports from the React entry point or its utility barrel.
+
+Install `@moyarich/console-core@^0.3.0` as a direct dependency if your application imports these APIs, and update imports as follows:
+
+| API                                                                                                                                                            | Import from              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `Console`, `ConsoleProps`, `ConsoleHandle`, `useConsoleMessages`, React renderer and action types                                                              | `@moyarich/console`      |
+| `createConsoleAddonManager`, `createConsoleExtensionRegistry`, `CONSOLE_ADDON_API_VERSION`, `consoleExtensionPoints`, `consoleCapabilities`, `consoleServices` | `@moyarich/console-core` |
+| `captureConsole`, `createConsoleProxy`, `createConsoleEventEmitter`, `CONSOLE_METHODS`                                                                         | `@moyarich/console-core` |
+| `serializeConsoleValue`, `deserializeConsoleValue`, message and event serialization                                                                            | `@moyarich/console-core` |
+| `listenForConsolePostMessages`, `listenForConsoleWebSocket`, transport envelope types and constants                                                            | `@moyarich/console-core` |
+| `createConsoleDataController`, `ConsoleMessageData`, `ConsoleStdoutEntry`, shared addon, link, viewport and process-output contracts                           | `@moyarich/console-core` |
+| `formatConsoleObjectForCopy`, `normalizeConsoleValue`, `writeClipboardText`                                                                                    | `@moyarich/console-core` |
 
 ## 0.2.0
 

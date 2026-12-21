@@ -2,9 +2,12 @@
 
 ## 0.3.0
 
-- Require Console Core 0.3.0.
+### Changed
 
-- Use console-core terminal types directly instead of depending on the React Console package.
+- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
+- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
+- The addon no longer requires the React Console package as a peer dependency; it uses terminal entry types from `@moyarich/console-core`.
+- **Breaking:** Rename terminal background and padding overrides to `--mr-console-xterm-background` and `--mr-console-xterm-padding`.
 
 ## 0.2.1
 
