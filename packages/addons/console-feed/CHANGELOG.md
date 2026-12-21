@@ -4,16 +4,14 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- The addon no longer requires the React Console package as a peer dependency. It uses the shared message contracts from `@moyarich/console-core`.
-- **Breaking:** Rename custom feed theme properties from `--console-feed-*` to `--mr-console-feed-*`, for example `--mr-console-feed-background-color`.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.1
 
 ### Changed
 
-- Use `@moyarich/console-core` directly instead of depending on the React Console package.
+- Install the addon without the React Console package.
 
 ## 0.2.0
 

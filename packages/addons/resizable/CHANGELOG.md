@@ -4,9 +4,8 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- **Breaking:** Rename custom resize-handle theme properties from `--console-resize-*` to `--mr-console-resize-*`, including separator and grip colors. Update inherited Console panel theme properties to `--mr-console-*` as well.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.0
 

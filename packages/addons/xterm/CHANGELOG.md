@@ -4,16 +4,15 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- The addon no longer requires the React Console package as a peer dependency; it uses terminal entry types from `@moyarich/console-core`.
-- **Breaking:** Rename terminal background and padding overrides to `--mr-console-xterm-background` and `--mr-console-xterm-padding`.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- Install the xterm addon without the React Console package.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.1
 
 ### Fixed
 
-- Fix `Named export 'Terminal' not found` when importing the addon from a Node.js ES module. Bundle the xterm.js terminal implementation so both ESM imports and CommonJS consumers can load the addon without relying on named exports from xterm.js's CommonJS entry point.
+- Fix `Named export 'Terminal' not found` when importing the addon from a Node.js ES module. The addon can be loaded from both ESM and CommonJS.
 
 ## 0.2.0
 

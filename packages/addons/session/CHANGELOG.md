@@ -4,15 +4,13 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- Session creation and restoration no longer require the React Console package. The addon uses shared Core services and serialization, so applications can work with session data without importing the React host.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
 
 ## 0.2.1
 
 ### Changed
 
-- Use `@moyarich/console-core` services and serialization directly instead of depending on the React Console package.
+- Save and restore sessions without installing the React Console package.
 
 ## 0.2.0
 

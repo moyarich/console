@@ -4,8 +4,7 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
 
 ## 0.2.0
 

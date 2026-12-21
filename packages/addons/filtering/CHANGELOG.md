@@ -4,9 +4,8 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- **Breaking:** Rename custom filter-control theme properties from `--console-filtering-*` to `--mr-console-filtering-*`, for example `--mr-console-filtering-accent-color`. Update inherited Console theme properties to the new `--mr-console-*` namespace as well.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.0
 

@@ -4,15 +4,13 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- **Breaking:** Update custom Console font and accent overrides to `--mr-console-font-family` and `--mr-console-accent-color` to retain Markdown typography and task-list styling. Markdown's internal styling variables are private and are not supported customization points.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
 
 ## 0.2.1
 
 ### Fixed
 
-- Fix `ReferenceError: document is not defined` when importing the addon in Node.js or server-rendered React applications. Markdown parsing now uses a DOM-independent HTML entity decoder while retaining browser-compatible dependencies.
+- Fix `ReferenceError: document is not defined` when importing the addon in Node.js or server-rendered React applications.
 
 ## 0.2.0
 

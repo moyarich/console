@@ -4,9 +4,8 @@
 
 ### Changed
 
-- **Breaking:** Requires Node.js 22 or later; earlier Node.js versions are no longer supported.
-- Upgrade `@moyarich/console-core` to `0.3.x` (peer dependency `^0.3.0`). If using the React Console, upgrade it to `0.3.x` as well.
-- **Breaking:** Rename custom progress indicator theme properties from `--console-progress-*` to `--mr-console-progress-*`, including the progress color, track, label, spacing, and error/paused colors. Update inherited accent overrides to `--mr-console-color-accent`.
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.0
 
