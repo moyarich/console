@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Support Node.js 22 and higher.
+
 - Align with Console 0.3.0 and retain Console Core 0.3.0 compatibility.
 
 ## 0.2.1

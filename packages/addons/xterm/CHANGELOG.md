@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Support Node.js 22 and higher.
+
 - Require Console Core 0.3.0.
 
 - Use console-core terminal types directly instead of depending on the React Console package.
