@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased
-
-### Fixed
-
-- When using `@moyarich/console-addon-filtering`, the level dropdown anchors to its trigger and flips when it would overflow the viewport, including in embedded and resizable Console panels. Update the filtering addon to receive this fix; no Console host changes are required.
-
 ## 0.3.0
 
 ### Added
