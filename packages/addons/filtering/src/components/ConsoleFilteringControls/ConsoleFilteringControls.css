@@ -191,8 +191,10 @@
 
 .console-filtering-method-popover {
   width: max-content;
-  min-width: 160px;
+  min-width: min(160px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   padding: 8px;
   border: 1px solid var(--_mr-console-filtering-border-color);
   border-radius: 14px;
@@ -201,13 +203,20 @@
   box-shadow: 0 14px 36px var(--_mr-console-filtering-shadow-color);
 }
 
-@supports (top: anchor(bottom)) {
+@supports (position-anchor: auto) and (top: anchor(bottom)) {
   .console-filtering-method-popover {
+    /* Associate anchor() with this popover's native invoker. */
     position: fixed;
+    position-anchor: auto;
     inset: auto;
     top: anchor(bottom);
     right: anchor(right);
-    margin: 8px 0 0;
+    margin: 6px 0 0;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    position-visibility: anchors-visible;
   }
 }
 

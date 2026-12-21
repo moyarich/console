@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Opt level popovers into their native invoker anchor and allow the browser to choose a viewport-safe placement. Keep the native centered popover fallback for browsers without CSS anchor positioning.
+
 ## 0.3.0
 
 ### Changed
