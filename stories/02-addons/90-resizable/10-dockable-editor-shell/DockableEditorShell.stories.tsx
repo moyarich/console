@@ -85,7 +85,8 @@ const darkResizeTheme = {
   "--mr-console-resize-separator-grip-border": "1px solid #3d444d",
   "--mr-console-resize-separator-grip-background-color": "#21262d",
   "--mr-console-resize-separator-grip-border-radius": "999px",
-  "--mr-console-resize-separator-grip-box-shadow": "0 2px 8px rgb(0 0 0 / 0.28)",
+  "--mr-console-resize-separator-grip-box-shadow":
+    "0 2px 8px rgb(0 0 0 / 0.28)",
 } as CSSProperties;
 
 function isHorizontalDock(dock: DockPosition) {

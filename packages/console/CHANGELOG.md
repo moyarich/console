@@ -2,22 +2,21 @@
 
 ## 0.3.0
 
-- **Breaking:** Import addon manager and registry factories, and the addon API version, directly from `@moyarich/console-core`.
+### Added
 
-- **Breaking:** Import serialization helpers and options from `@moyarich/console-core`; the React entry point no longer re-exports them.
+- Configure maximum panel width and height for embedded Console layouts.
 
-- **Breaking:** Import runtime capture, console proxies, event emitters, transport adapters, and their options directly from `@moyarich/console-core`. The React package and its utility barrel no longer re-export these APIs.
+### Changed
 
-- **Breaking:** Import the method registry, data and viewport contracts, object-copy formatting, and clipboard helpers directly from `@moyarich/console-core`.
+- Console output fits compact, docked editor panels without a default minimum height.
+- Header descriptions are hidden by default. Pass the `subtitle` prop to display one.
+- **Breaking:** Custom Console and addon themes must use `--mr-console-*` instead of `--console-*`.
+- **Breaking:** Import shared runtime, serialization, transport and addon APIs and types from `@moyarich/console-core` rather than `@moyarich/console`. React components and hooks remain in the React package. Install Core directly if you use its APIs.
+- **Breaking:** Requires Node.js 22+. Upgrade Core and any installed first-party addons to compatible `0.3.x` versions.
 
-- **Breaking:** Import shared message, addon, link, action-context and process-output contracts, extension tokens, capabilities and services directly from `@moyarich/console-core`. React-specific renderer and action types remain available from `@moyarich/console`.
+### Fixed
 
-- Expose maximum panel width and height as theme custom properties.
-
-- **Breaking:** Rename public CSS custom properties to `--mr-console-*` and private properties to `--_mr-console-*`. No legacy aliases are provided.
-- Remove default minimum output heights for docked editor layouts and support React 18 refs through `forwardRef`.
-
-- Remove default descriptive subtitles; consolidate serialization in console-core.
+- Restore Console ref support in React 18.
 
 ## 0.2.0
 
@@ -25,7 +24,7 @@
 
 - Added public lifecycle callbacks for mount, data changes, committed mode transitions, readiness, and scoped errors.
 - Adopted EventEmitter3-compatible event APIs with isolated event channels for each Console instance.
-- Improved addon activation failure handling and lifecycle cleanup, with Storybook regression coverage.
+- Improved addon activation failure handling and lifecycle cleanup.
 - Support responsive wrapping and scrolling in structured and terminal output.
 - Localize built-in Console controls and let applications switch between supported languages or supply custom translations.
 
@@ -40,7 +39,6 @@
 - Message management, transport, and serialization tools for embedded developer experiences, including iframe and WebSocket integrations.
 - Extensible rendering, links, actions, and utility APIs for application-owned Console interfaces.
 
-### Release preparation
+### Documentation
 
-- Document opt-in large-log virtualization, output viewport behavior, package add-ons, and the embedded playground's runnable examples.
-- Maintain compatibility between the React Console package and its independently released core SDK and addons.
+- Document opt-in large-log virtualization, output viewport behavior, addon usage, and runnable examples.

@@ -12,7 +12,10 @@
 .console-resizable-frame {
   --_mr-console-resize-color-scheme: var(
     --mr-console-resize-color-scheme,
-    var(--mr-console-panel-color-scheme, var(--mr-console-color-scheme, inherit))
+    var(
+      --mr-console-panel-color-scheme,
+      var(--mr-console-color-scheme, inherit)
+    )
   );
   --_mr-console-resize-separator-line-background-color: var(
     --mr-console-resize-separator-line-background-color,

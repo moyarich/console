@@ -1173,11 +1173,10 @@ function ConsoleTerminalMode({
  * Set `mode="terminal"` for terminal-style entries; omit `mode` (or use
  * `"console"`) for structured {@link ConsoleMessageData} messages.
  */
-export const Console = forwardRef<ConsoleHandle, ConsoleProps>(function Console({
-  onMount,
-  onModeChange,
-  ...props
-}, ref) {
+export const Console = forwardRef<ConsoleHandle, ConsoleProps>(function Console(
+  { onMount, onModeChange, ...props },
+  ref,
+) {
   const mode: ConsoleMode = props.mode === "terminal" ? "terminal" : "console";
   const surfaceRef = useRef<HTMLDivElement>(null);
   const viewport = useMemo(

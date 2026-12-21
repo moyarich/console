@@ -2,11 +2,16 @@
 
 ## 0.3.0
 
-- Align with Console 0.3.0 and retain Console Core 0.3.0 compatibility.
+### Changed
+
+- **Breaking:** Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`.
+- **Breaking:** Custom addon themes must use the new `--mr-console-*` property names.
 
 ## 0.2.1
 
-- Use console-core directly instead of depending on the React Console package.
+### Changed
+
+- Install the addon without the React Console package.
 
 ## 0.2.0
 
