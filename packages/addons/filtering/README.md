@@ -99,6 +99,12 @@ Set public `--mr-console-filtering-*` properties on the Console, a surrounding t
 
 Defaults that refer to another theme property follow the resolved value of that property. Existing color theme inputs remain available.
 
+## Custom presentation
+
+Expose a React-free `/headless` entry point for filter state, predicates and controller lifecycle. Support custom panel renderers and placement.
+
+The root entry continues to provide the optional React filtering interface.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

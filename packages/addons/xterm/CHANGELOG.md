@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Allow an application-provided output renderer instead of the built-in React xterm wrapper.
+
+### Changed
+
+- The default terminal output renderer remains available.
+
 ## 0.3.0
 
 ### Changed

@@ -3,7 +3,7 @@ import {
   type AddonTranslations,
 } from "../../localization";
 import { useId, useSyncExternalStore } from "react";
-import type { ConsoleSearchController } from "../../index";
+import type { ConsoleSearchController } from "../../headless";
 import "./ConsoleSearchControls.css";
 
 export function ConsoleSearchControls({

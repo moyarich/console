@@ -22,7 +22,11 @@ export const consoleFeedOutputRenderer: ConsoleOutputRenderer = {
 };
 
 export function createConsoleFeedAddon(
-  options: { locale?: string; translations?: AddonTranslations } = {},
+  options: {
+    locale?: string;
+    translations?: AddonTranslations;
+    render?: ConsoleOutputRenderer["render"];
+  } = {},
 ): ConsoleAddon {
   return {
     id: CONSOLE_FEED_ADDON_ID,
@@ -33,7 +37,14 @@ export function createConsoleFeedAddon(
           ...consoleFeedOutputRenderer,
           render(context) {
             if (context.mode !== "console") return undefined;
-            return <ConsoleFeed messages={context.messages} {...options} />;
+            if (options.render) return options.render(context);
+            return (
+              <ConsoleFeed
+                messages={context.messages}
+                locale={options.locale}
+                translations={options.translations}
+              />
+            );
           },
         },
         {

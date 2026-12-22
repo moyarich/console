@@ -1,0 +1,15 @@
+---
+label: Custom search controls
+title: Build your own search interface
+description: Use the headless search addon with application-owned controls.
+---
+
+# Custom search controls
+
+Import the `/headless` entry point to keep search state, match navigation and inline highlights without installing the default React search panel or badges. The application owns the toolbar and subscribes to the same controller used by the Console.
+
+import source from "./example.tsx?raw";
+
+<RunnableExample source={source} sourcePath="example.tsx" />
+
+The default keyboard commands can be disabled with `keyboardShortcuts: false`. Alternatively, pass `renderControls` or `renderDecoration` to register your own UI in the standard Console extension slots.

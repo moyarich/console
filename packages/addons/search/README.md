@@ -91,6 +91,12 @@ Set public `--mr-console-search-*` properties on the Console, a surrounding them
 
 Defaults that refer to another theme property follow the resolved value of that property. Existing color theme inputs remain available.
 
+## Custom presentation
+
+Use a React-free `/headless` entry point for matching, navigation, inline highlight ranges and controller state. Custom panel and badge renderers, placement and keyboard shortcuts are independently configurable.
+
+The package root still supplies the default controls and badges; use `controls: false` and `decoration: false` to disable them, or import `@moyarich/console-addon-search/headless` to avoid React and CSS entirely.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose sequencing and timing helpers through `/headless`, and allow a custom entry wrapper with access to the addon-owned completion and sequence state.
+
+### Changed
+
+- React and Motion are optional peers for the headless entry; install both when using the default animation wrapper.
+
 ## 0.3.0
 
 ### Changed

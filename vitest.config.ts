@@ -15,6 +15,39 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      "@moyarich/console-addon-animation/headless": fileURLToPath(
+        new URL("./packages/addons/animation/src/headless.ts", import.meta.url),
+      ),
+      "@moyarich/console-addon-annotations/headless": fileURLToPath(
+        new URL(
+          "./packages/addons/annotations/src/headless.ts",
+          import.meta.url,
+        ),
+      ),
+      "@moyarich/console-addon-filtering/headless": fileURLToPath(
+        new URL("./packages/addons/filtering/src/headless.ts", import.meta.url),
+      ),
+      "@moyarich/console-addon-markdown/headless": fileURLToPath(
+        new URL("./packages/addons/markdown/src/headless.ts", import.meta.url),
+      ),
+      "@moyarich/console-addon-metadata/headless": fileURLToPath(
+        new URL("./packages/addons/metadata/src/headless.ts", import.meta.url),
+      ),
+      "@moyarich/console-addon-process-state/headless": fileURLToPath(
+        new URL(
+          "./packages/addons/process-state/src/headless.ts",
+          import.meta.url,
+        ),
+      ),
+      "@moyarich/console-addon-resizable/headless": fileURLToPath(
+        new URL("./packages/addons/resizable/src/headless.ts", import.meta.url),
+      ),
+      "@moyarich/console-addon-search/headless": fileURLToPath(
+        new URL("./packages/addons/search/src/headless.ts", import.meta.url),
+      ),
+      "@moyarich/console-addon-selection/headless": fileURLToPath(
+        new URL("./packages/addons/selection/src/headless.ts", import.meta.url),
+      ),
       "@moyarich/console-addon-animation": fileURLToPath(
         new URL("./packages/addons/animation/src/index.tsx", import.meta.url),
       ),

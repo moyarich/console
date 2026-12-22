@@ -2,12 +2,11 @@
 export const RESIZABLE_CONSOLE_ADDON_ID = "@moyarich/console-addon-resizable";
 
 import { ResizableConsoleFrame } from "./components/ResizableConsoleFrame/ResizableConsoleFrame";
-export { resolveConsoleResizeAxes } from "./components/ResizableConsoleFrame/ResizableConsoleFrame";
+export * from "./headless";
+export { ResizableConsoleFrame };
 export type {
-  ConsoleResizeDirection,
-  ConsoleResizeEdge,
-  ConsoleResizeSize,
   ResizableConsoleAddonOptions,
+  ResizableConsoleFrameProps,
 } from "./components/ResizableConsoleFrame/ResizableConsoleFrame";
 import type { ResizableConsoleAddonOptions } from "./components/ResizableConsoleFrame/ResizableConsoleFrame";
 import type { ReactNode } from "react";
@@ -24,10 +23,13 @@ import {
  * rendering, viewport state, and host layout ownership unchanged.
  */
 export function createResizableConsoleAddon(
-  options: ResizableConsoleAddonOptions = {},
+  options: ResizableConsoleAddonOptions & {
+    renderFrame?: ConsoleFrameDecorator["render"];
+  } = {},
 ): ConsoleAddon {
   const decorator: ConsoleFrameDecorator = {
     render(context) {
+      if (options.renderFrame) return options.renderFrame(context);
       return (
         <ResizableConsoleFrame mode={context.mode} options={options}>
           {context.renderDefault() as ReactNode}

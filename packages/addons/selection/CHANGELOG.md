@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose a React-free `/headless` entry point for message selection, visible ranges and optional declarative actions. Support custom message decorations and placement.
+
+### Changed
+
+- The headless entry registers no default selection UI or action; the React root keeps its existing defaults.
+
 ## 0.3.0
 
 ### Changed

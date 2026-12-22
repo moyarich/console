@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose a React-free `/headless` entry point for annotations, bookmarks and optional declarative actions. Support custom message decorations and placement.
+
+### Changed
+
+- The headless entry registers no default badge or bookmark action; the React root keeps its existing defaults.
+
 ## 0.3.0
 
 ### Changed

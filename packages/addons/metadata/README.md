@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-metadata react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.2.0`, `react@>=18`.
+Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
 
 ## Quick start
 
@@ -29,6 +29,12 @@ const addons = [createConsoleMetadataAddon()];
 For localized timestamps, pass a BCP 47 `locale` in the addon options, such as `createConsoleMetadataAddon({ mode: "relative", locale: "pt-BR" })`. Relative timestamps use `Intl.RelativeTimeFormat`; absolute timestamps use the same locale. The `formatTimestamp` option can override the displayed time.
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
+
+## Custom presentation
+
+Expose metadata formatting and a renderer-injected addon through `/headless`, independently of the default React entry wrapper.
+
+Pass a `render(labels, context)` callback to use a custom wrapper while keeping the existing formatting logic.
 
 ## Learn more
 

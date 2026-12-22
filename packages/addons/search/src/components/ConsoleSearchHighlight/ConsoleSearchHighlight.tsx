@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { ConsoleSearchController } from "../../index";
+import type { ConsoleSearchController } from "../../headless";
 import "./ConsoleSearchHighlight.css";
 
 export function ConsoleSearchHighlight({

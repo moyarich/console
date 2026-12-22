@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose a React-free `/headless` entry point for filter state, predicates and controller lifecycle. Support custom panel renderers and placement.
+
+### Changed
+
+- The root entry continues to provide the optional React filtering interface.
+
 ## 0.3.1
 
 ### Added

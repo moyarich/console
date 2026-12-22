@@ -1,0 +1,382 @@
+import {
+  consoleExtensionPoints,
+  consoleServices,
+  createConsoleServiceToken,
+  serializeConsoleValue,
+  type ConsoleAddon,
+  type ConsoleDataService,
+  type ConsoleMessageData,
+  type ConsoleMessageTextProvider,
+  type ConsoleMessageTextProviderContext,
+  type ConsolePanelElement,
+  type ConsolePanelElementContext,
+  type ConsolePanelElementPlacement,
+  type ConsoleMessageFilter,
+  type ConsoleMessageFilterContext,
+  type ConsoleMethod,
+} from "@moyarich/console-core";
+
+/** Stable package-qualified identity for the filtering addon. */
+export const CONSOLE_FILTERING_ADDON_ID = "@moyarich/console-addon-filtering";
+
+/** Common console methods exposed by the first-party filtering controls. */
+export const CONSOLE_FILTERING_METHODS = [
+  "log",
+  "info",
+  "warn",
+  "error",
+  "debug",
+] as const satisfies readonly ConsoleMethod[];
+
+export type ConsoleFilteringMethod = (typeof CONSOLE_FILTERING_METHODS)[number];
+
+const ALL_CONSOLE_METHODS = [
+  "log",
+  "debug",
+  "info",
+  "warn",
+  "error",
+  "assert",
+  "dir",
+  "table",
+  "count",
+  "timeEnd",
+  "trace",
+  "group",
+  "groupCollapsed",
+] as const satisfies readonly ConsoleMethod[];
+
+export interface ConsoleFilteringState {
+  /** Allowed methods. Null means all methods are visible. */
+  readonly methods: readonly ConsoleMethod[] | null;
+  /** Case-insensitive text query matched against method, source, and values. */
+  readonly text: string;
+  /** Allowed sources. Null means all sources are visible. */
+  readonly sources: readonly string[] | null;
+}
+
+export type ConsoleFilteringStateInput = Partial<ConsoleFilteringState>;
+
+export interface ConsoleFilteringController {
+  getState(): ConsoleFilteringState;
+  subscribe(listener: () => void): () => void;
+  setState(next: ConsoleFilteringStateInput): void;
+  setText(text: string): void;
+  setMethods(methods: readonly ConsoleMethod[] | null): void;
+  setSources(sources: readonly string[] | null): void;
+  setMethodEnabled(method: ConsoleMethod, enabled: boolean): void;
+  reset(): void;
+  matches(message: ConsoleMessageData): boolean;
+}
+
+export interface ConsoleFilteringHeadlessOptions {
+  controller?: ConsoleFilteringController;
+  initialState?: ConsoleFilteringStateInput;
+  controlsPlacement?: ConsolePanelElementPlacement;
+  renderControls?: (
+    controller: ConsoleFilteringController,
+    context: ConsolePanelElementContext,
+    data?: ConsoleDataService,
+  ) => unknown;
+}
+
+export interface ConsoleFilteringAddon extends ConsoleAddon {
+  readonly controller: ConsoleFilteringController;
+}
+
+/** Service token exposed while the filtering addon is active. */
+export const consoleFilteringService =
+  createConsoleServiceToken<ConsoleFilteringController>(
+    `${CONSOLE_FILTERING_ADDON_ID}.controller`,
+  );
+
+function dedupe<T>(values: readonly T[]): readonly T[] {
+  return Object.freeze(Array.from(new Set(values)));
+}
+
+function normalizeState(
+  input: ConsoleFilteringStateInput = {},
+): ConsoleFilteringState {
+  return Object.freeze({
+    methods:
+      input.methods === undefined || input.methods === null
+        ? null
+        : dedupe(input.methods),
+    text: input.text ?? "",
+    sources:
+      input.sources === undefined || input.sources === null
+        ? null
+        : dedupe(input.sources),
+  });
+}
+
+function arraysEqual<T>(
+  left: readonly T[] | null,
+  right: readonly T[] | null,
+): boolean {
+  if (left === right) return true;
+  if (!left || !right || left.length !== right.length) return false;
+  return left.every((value, index) => value === right[index]);
+}
+
+function statesEqual(
+  left: ConsoleFilteringState,
+  right: ConsoleFilteringState,
+): boolean {
+  return (
+    left.text === right.text &&
+    arraysEqual(left.methods, right.methods) &&
+    arraysEqual(left.sources, right.sources)
+  );
+}
+
+function formatFilterValue(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (value instanceof Error) {
+    return [value.name, value.message, value.stack].filter(Boolean).join(" ");
+  }
+
+  try {
+    const serialized = JSON.stringify(serializeConsoleValue(value));
+    return serialized ?? String(value);
+  } catch {
+    try {
+      return String(value);
+    } catch {
+      return "[Unserializable]";
+    }
+  }
+}
+
+/** Returns the searchable text representation used by the text filter. */
+export function getConsoleMessageFilterText(
+  context: ConsoleMessageTextProviderContext,
+  providers: readonly ConsoleMessageTextProvider[] = [],
+): string {
+  const { message } = context;
+  const text = [
+    message.method,
+    message.source ?? "",
+    ...message.data.map(formatFilterValue),
+  ];
+
+  for (const provider of providers) {
+    try {
+      const provided = provider.provideText(context);
+
+      if (typeof provided === "string") {
+        text.push(provided);
+      } else if (provided) {
+        text.push(...provided);
+      }
+    } catch {
+      // One text provider must not prevent filtering from using base text.
+    }
+  }
+
+  return text.join(" ").toLocaleLowerCase();
+}
+
+/** Evaluates one message against a normalized filtering state. */
+export function matchesConsoleMessage(
+  context: ConsoleMessageFilterContext,
+  state: ConsoleFilteringState,
+  providers: readonly ConsoleMessageTextProvider[] = [],
+): boolean {
+  const { message } = context;
+
+  if (state.methods && !state.methods.includes(message.method)) {
+    return false;
+  }
+
+  if (
+    state.sources &&
+    (!message.source || !state.sources.includes(message.source))
+  ) {
+    return false;
+  }
+
+  const query = state.text.trim().toLocaleLowerCase();
+
+  return (
+    !query || getConsoleMessageFilterText(context, providers).includes(query)
+  );
+}
+
+/** Creates a standalone predicate from fixed filtering criteria. */
+export function createConsoleMessageFilter(
+  state: ConsoleFilteringStateInput = {},
+  providers: readonly ConsoleMessageTextProvider[] = [],
+): ConsoleMessageFilter {
+  const normalized = normalizeState(state);
+
+  return (context) => matchesConsoleMessage(context, normalized, providers);
+}
+
+/** Creates a small observable controller for headless or React filter controls. */
+export function createConsoleFilteringController(
+  initialState: ConsoleFilteringStateInput = {},
+): ConsoleFilteringController {
+  const initial = normalizeState(initialState);
+  let state = initial;
+  const listeners = new Set<() => void>();
+
+  const update = (next: ConsoleFilteringState) => {
+    if (statesEqual(state, next)) return;
+    state = next;
+
+    for (const listener of listeners) {
+      listener();
+    }
+  };
+
+  const controller: ConsoleFilteringController = {
+    getState: () => state,
+
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+
+    setState(next) {
+      update(
+        normalizeState({
+          methods: "methods" in next ? next.methods : state.methods,
+          text: "text" in next ? next.text : state.text,
+          sources: "sources" in next ? next.sources : state.sources,
+        }),
+      );
+    },
+
+    setText(text) {
+      controller.setState({ text });
+    },
+
+    setMethods(methods) {
+      controller.setState({ methods });
+    },
+
+    setSources(sources) {
+      controller.setState({ sources });
+    },
+
+    setMethodEnabled(method, enabled) {
+      const currentMethods = state.methods ?? ALL_CONSOLE_METHODS;
+      const next = new Set(currentMethods);
+
+      if (enabled) {
+        next.add(method);
+      } else {
+        next.delete(method);
+      }
+
+      const methods = Array.from(next);
+      const includesEveryMethod =
+        methods.length === ALL_CONSOLE_METHODS.length &&
+        ALL_CONSOLE_METHODS.every((candidate) => next.has(candidate));
+
+      controller.setMethods(includesEveryMethod ? null : methods);
+    },
+
+    reset() {
+      update(initial);
+    },
+
+    matches(message) {
+      return matchesConsoleMessage(
+        { message, index: 0, messages: [message] },
+        state,
+      );
+    },
+  };
+
+  return controller;
+}
+
+function arraysEqualByIdentity<T>(
+  left: readonly T[],
+  right: readonly T[],
+): boolean {
+  return (
+    left.length === right.length &&
+    left.every((value, index) => value === right[index])
+  );
+}
+
+const filterRegistrationId = `${CONSOLE_FILTERING_ADDON_ID}:message-filter`;
+const panelRegistrationId = `${CONSOLE_FILTERING_ADDON_ID}:controls`;
+
+/**
+ * Creates the first-party filtering addon.
+ *
+ * The addon contributes one message predicate and exposes its controller as a
+ * service. Controller changes replace the predicate contribution so mounted
+ * Console hosts immediately recompute their visible-message view.
+ */
+export function createConsoleFilteringAddon(
+  options: ConsoleFilteringHeadlessOptions = {},
+): ConsoleFilteringAddon {
+  const controller =
+    options.controller ??
+    createConsoleFilteringController(options.initialState);
+  const { renderControls } = options;
+
+  return {
+    id: CONSOLE_FILTERING_ADDON_ID,
+    controller,
+
+    activate(host) {
+      host.services.provide(consoleFilteringService, controller);
+
+      let textProviders = host.extensions.getAll(
+        consoleExtensionPoints.messageTextProvider,
+      );
+      let filterRegistration = host.extensions.register(
+        consoleExtensionPoints.messageFilter,
+        createConsoleMessageFilter(controller.getState(), textProviders),
+        { id: filterRegistrationId },
+      );
+
+      const replaceFilter = () => {
+        filterRegistration.dispose();
+        filterRegistration = host.extensions.register(
+          consoleExtensionPoints.messageFilter,
+          createConsoleMessageFilter(controller.getState(), textProviders),
+          { id: filterRegistrationId },
+        );
+      };
+
+      host.scope.defer(controller.subscribe(replaceFilter));
+
+      host.extensions.subscribe(() => {
+        const nextProviders = host.extensions.getAll(
+          consoleExtensionPoints.messageTextProvider,
+        );
+
+        if (arraysEqualByIdentity(textProviders, nextProviders)) return;
+
+        textProviders = nextProviders;
+        replaceFilter();
+      });
+
+      if (renderControls) {
+        const data = host.services.get(consoleServices.data);
+        const panelElement: ConsolePanelElement = {
+          id: panelRegistrationId,
+          placement: options.controlsPlacement ?? "before-output",
+          render(context) {
+            if (context.mode !== "console") return undefined;
+
+            return renderControls(controller, context, data);
+          },
+        };
+
+        host.extensions.register(
+          consoleExtensionPoints.panelElement,
+          panelElement,
+          { id: panelRegistrationId },
+        );
+      }
+    },
+  };
+}
