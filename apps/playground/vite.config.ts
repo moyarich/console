@@ -6,6 +6,8 @@ import rehypeExportToc from "@stefanprobst/rehype-extract-toc/mdx";
 import rehypeSlug from "rehype-slug";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
+import remarkDirective from "remark-directive";
+import { remarkCodePreviewEditor } from "./src/mdx/remark/remarkCodePreviewEditor.ts";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig } from "vite";
 import { sqliteSearchPlugin } from "./vite-sqlite-plugin/index.ts";
@@ -68,6 +70,8 @@ export default defineConfig({
         remarkPlugins: [
           remarkFrontmatter,
           remarkGfm,
+          remarkDirective,
+          remarkCodePreviewEditor,
           search.remark,
           [remarkMdxFrontmatter, { name: "frontmatter" }],
         ],
