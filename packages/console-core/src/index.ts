@@ -1381,3 +1381,5 @@ export * from "./createConsoleProxy";
 
 export { createConsoleDataController, subscribeConsoleDataSelector } from "./data";
 export type { ConsoleDataController } from "./data";
+
+export * from "./messageBuffer";
