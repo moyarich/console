@@ -1,13 +1,15 @@
-import { ConsoleAnnotationBadge } from "./components/ConsoleAnnotationBadge/ConsoleAnnotationBadge";
+import { ConsoleAnnotationBadge, type ConsoleAnnotationBadgeOptions } from "./components/ConsoleAnnotationBadge/ConsoleAnnotationBadge";
 import {
   createConsoleAnnotationsAddon as createHeadlessAddon,
   type ConsoleAnnotationsHeadlessOptions,
 } from "./headless";
 export * from "./headless";
 export { ConsoleAnnotationBadge };
+export type { ConsoleAnnotationBadgeOptions };
 
 export interface ConsoleAnnotationsAddonOptions extends ConsoleAnnotationsHeadlessOptions {
   decoration?: boolean;
+  badge?: ConsoleAnnotationBadgeOptions;
 }
 
 export function createConsoleAnnotationsAddon(
@@ -27,6 +29,7 @@ export function createConsoleAnnotationsAddon(
                 messageId={message.id}
                 locale={options.locale}
                 translations={options.translations}
+                {...options.badge}
               />
             ) : undefined)),
   });
