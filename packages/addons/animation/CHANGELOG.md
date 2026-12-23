@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize animated and typewriter entry wrapper classes and styles.
+
+
 ## 0.4.0
 
 ### Added
