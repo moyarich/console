@@ -38,6 +38,7 @@ export interface CommandInputState {
   readonly running: boolean;
   readonly inputPrompt?: string;
   readonly waitingForInput: boolean;
+  readonly cancelling: boolean;
 }
 
 export interface CommandInputController {
@@ -72,6 +73,7 @@ export function createCommandInputAddon(
     history: restrictHistory(options.initialHistory ?? []),
     running: false,
     waitingForInput: false,
+    cancelling: false,
   };
   let active: AbortController | undefined;
   let pendingInput: { resolve(value: string): void; reject(error: unknown): void } | undefined;
@@ -168,12 +170,19 @@ export function createCommandInputAddon(
           active = undefined;
           pendingInput?.reject(new Error("Command ended before input was supplied."));
           pendingInput = undefined;
-          update({ running: false, waitingForInput: false, inputPrompt: undefined });
+          update({
+            running: false,
+            waitingForInput: false,
+            inputPrompt: undefined,
+            cancelling: false,
+          });
         }
       }
     },
     cancel() {
-      active?.abort();
+      if (!active || active.signal.aborted) return;
+      active.abort();
+      update({ cancelling: true });
       if (pendingInput) {
         const request = pendingInput;
         pendingInput = undefined;

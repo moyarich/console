@@ -45,3 +45,5 @@ The default UI uses `--mr-console-command-*` public CSS variables (gap, padding,
 ## Interactive input
 
 The execution context exposes `readLine(prompt?)`, which returns a promise for the next submitted line, including an empty line. Responses are not recorded in command history. Cancellation rejects a pending input request. This is line-oriented application input, not a PTY or raw terminal stream.
+
+While a command runs, Ctrl+C interrupts it when no input text is selected. Cancellation is cooperative; the controller remains busy until the execution callback settles. The prompt is read-only while running unless the command requests input.

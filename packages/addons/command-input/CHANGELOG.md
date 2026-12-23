@@ -4,6 +4,8 @@
 
 ### Added
 
+- Ctrl+C interruption, cancelling state and dedicated interactive-input labels.
+
 - Interactive line input for running commands through `readLine`, without storing stdin responses in command history.
 
 - Application-owned interactive command submission with asynchronous execution and AbortSignal cancellation.

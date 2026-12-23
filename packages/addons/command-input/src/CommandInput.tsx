@@ -16,6 +16,8 @@ export interface CommandInputProps {
   placeholder?: string;
   submitLabel?: string;
   cancelLabel?: string;
+  cancellingLabel?: string;
+  inputLabel?: string;
   completionLabel?: string;
   /** Ctrl/Cmd+Enter submits; Enter inserts a newline. */
   multiline?: boolean;
@@ -29,6 +31,8 @@ export function CommandInput({
   placeholder = "Enter a command",
   submitLabel = "Run",
   cancelLabel = "Cancel",
+  cancellingLabel = "Cancelling…",
+  inputLabel = "Send",
   completionLabel = "Completions",
   multiline = false,
   className,
@@ -64,6 +68,17 @@ export function CommandInput({
   };
   const onKeyDown = (event: KeyboardEvent<CommandField>) => {
     if (event.nativeEvent.isComposing) return;
+    if (
+      state.running &&
+      event.ctrlKey &&
+      !event.metaKey &&
+      event.key.toLowerCase() === "c" &&
+      event.currentTarget.selectionStart === event.currentTarget.selectionEnd
+    ) {
+      event.preventDefault();
+      controller.cancel();
+      return;
+    }
     if (open && event.key === "Escape") {
       event.preventDefault();
       setDismissedValue(state.value);
@@ -134,7 +149,8 @@ export function CommandInput({
         <textarea
           className="console-command-input__field"
           rows={2}
-          aria-label={placeholder}
+          aria-label={state.waitingForInput ? state.inputPrompt || inputLabel : placeholder}
+          readOnly={state.running && !state.waitingForInput}
           placeholder={placeholder}
           value={state.value}
           onChange={onChange}
@@ -161,7 +177,8 @@ export function CommandInput({
               setFocused(false);
               setActiveIndex(-1);
             }}
-            aria-label={placeholder}
+            aria-label={state.waitingForInput ? state.inputPrompt || inputLabel : placeholder}
+          readOnly={state.running && !state.waitingForInput}
             placeholder={placeholder}
             value={state.value}
             onChange={onChange}
@@ -213,13 +230,13 @@ export function CommandInput({
         </select>
       )}
       {state.running && (
-        <button type="button" onClick={controller.cancel}>
-          {cancelLabel}
+        <button type="button" disabled={state.cancelling} onClick={controller.cancel}>
+          {state.cancelling ? cancellingLabel : cancelLabel}
         </button>
       )}
       {(!state.running || state.waitingForInput) && (
         <button type="submit" disabled={!state.waitingForInput && !state.value.trim()}>
-          {submitLabel}
+          {state.waitingForInput ? inputLabel : submitLabel}
         </button>
       )}
     </form>
