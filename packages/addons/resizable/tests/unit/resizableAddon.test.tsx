@@ -35,6 +35,7 @@ describe("@moyarich/console-addon-resizable", () => {
       renderHandle: ({ axis }) => <span>{axis}</span>,
       handleLabels: { both: "Resize custom frame" },
       keyboardStep: 8,
+      showCornerHandle: true,
     }));
     const decorator = manager.extensions.getAll(consoleExtensionPoints.frameDecorator)[0]!;
     const markup = renderToStaticMarkup(decorator.render({ mode: "console", renderDefault: () => "content" }) as ReactElement);
