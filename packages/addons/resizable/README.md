@@ -34,6 +34,17 @@ Expose resize direction and size-clamping helpers through `/headless`, export th
 
 The default React frame remains available and owns no console message state.
 
+The React frame accepts `renderHandle({ axis, active })` for application-owned grip content, `handleLabels` for accessible names and tooltips, and `keyboardStep` / `keyboardShiftStep` for keyboard resizing. Handle geometry can be styled with public `--mr-console-resize-grip-inline-size`, `--mr-console-resize-grip-block-size`, `--mr-console-resize-line-length`, `--mr-console-resize-line-thickness`, `--mr-console-resize-corner-radius`, `--mr-console-resize-corner-offset`, and `--mr-console-resize-grip-opacity` tokens.
+
+```tsx
+createResizableConsoleAddon({
+  renderHandle: ({ axis }) => <span aria-hidden="true">{axis === "both" ? "↘" : "⋮"}</span>,
+  handleLabels: { both: "Resize console width and height" },
+  keyboardStep: 8,
+  keyboardShiftStep: 40,
+});
+```
+
 ## Headless usage (0.4.0+)
 
 Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.

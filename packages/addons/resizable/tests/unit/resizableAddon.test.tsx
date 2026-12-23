@@ -29,6 +29,21 @@ describe("@moyarich/console-addon-resizable", () => {
     expect(resolveConsoleResizeAxes(direction)).toEqual(expected);
   });
 
+  it("renders custom grip content and accessible handle labels", () => {
+    const manager = createConsoleAddonManager();
+    manager.load(createResizableConsoleAddon({
+      renderHandle: ({ axis }) => <span>{axis}</span>,
+      handleLabels: { both: "Resize custom frame" },
+      keyboardStep: 8,
+    }));
+    const decorator = manager.extensions.getAll(consoleExtensionPoints.frameDecorator)[0]!;
+    const markup = renderToStaticMarkup(decorator.render({ mode: "console", renderDefault: () => "content" }) as ReactElement);
+    expect(markup).toContain("Resize custom frame");
+    expect(markup).toContain(">horizontal</span>");
+    expect(markup).toContain(">vertical</span>");
+    expect(markup).toContain(">both</span>");
+  });
+
   it("contributes one frame decorator and removes it on unload", () => {
     const manager = createConsoleAddonManager();
     manager.load(

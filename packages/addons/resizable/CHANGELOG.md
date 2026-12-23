@@ -8,6 +8,7 @@
 
 ### Changed
 
+- Make resize grip rendering, handle labels, and keyboard increments configurable; expose additional grip geometry through public CSS properties.
 - The default React frame remains available and owns no console message state.
 
 ## 0.3.0
