@@ -64,11 +64,17 @@
   min-width: 0;
 }
 
-.mr-page-navigation-label,
-.mr-page-navigation-section {
+.mr-page-navigation-label {
   color: var(--_mr-page-nav-muted);
   font-size: var(--mr-page-nav-label-size, 12px);
   line-height: 1.4;
+}
+
+.mr-page-navigation-section {
+  color: var(--mr-page-nav-section-color, light-dark(#71717a, #a1a1aa));
+  font-size: var(--mr-page-nav-section-size, 11px);
+  font-weight: var(--mr-page-nav-section-weight, 400);
+  line-height: 1.3;
 }
 
 .mr-page-navigation-title {
