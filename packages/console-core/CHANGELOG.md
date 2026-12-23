@@ -10,7 +10,6 @@
 
 ### Fixed
 
-- Reject conflicting composition contracts for the same registered extension point identifier.
 
 - Honor explicit null postMessage sources and avoid stateful origin regex matching.
 - Complete addon and resource cleanup even when a disposal callback throws.
