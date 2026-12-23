@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- Require Console Core 0.4.0.
+
+## Unreleased
+
 ### Added
 
 - Customize or hide built-in frame icons and compose header controls using clear and copy-output callbacks.
