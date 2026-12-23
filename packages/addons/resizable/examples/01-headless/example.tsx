@@ -4,10 +4,10 @@ import "./example.css";
 
 export default function Example() {
   const [controller] = useState(() => createConsoleResizeController({
-    defaultWidth: 420,
-    defaultHeight: 220,
-    minWidth: 160,
-    minHeight: 120,
+    defaultWidth: 480,
+    defaultHeight: 240,
+    minWidth: 220,
+    minHeight: 160,
     maxHeight: 400,
   }));
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
@@ -65,16 +65,41 @@ export default function Example() {
   }
 
   return (
-    <div className="mr-resize-demo">
-      <output>{state.width} × {state.height} px</output>
-      <div ref={frame} className="mr-resize-demo-frame" style={{ width: state.width, height: state.height }}>
-        <div className="mr-resize-demo-content">
-          <p>Application-owned content</p>
-          <pre>console.log("Headless resize");</pre>
+    <section className="mr-resize-demo" aria-label="Headless resize playground">
+      <header className="mr-resize-demo-toolbar">
+        <div>
+          <strong>Resize playground</strong>
+          <small>Drag the edges or use the arrow keys.</small>
         </div>
-        {handle("horizontal", "Resize width", "mr-resize-demo-width")}
-        {handle("vertical", "Resize height", "mr-resize-demo-height")}
+        <div className="mr-resize-demo-actions">
+          <output aria-label="Frame dimensions">{state.width} × {state.height} px</output>
+          <button type="button" className="mr-resize-demo-reset" onClick={() => {
+            const bounds = measure();
+            if (bounds) controller.resizeBy({ width: 480 - bounds.width, height: 240 - bounds.height }, bounds);
+          }}>Reset</button>
+        </div>
+      </header>
+      <div className="mr-resize-demo-stage">
+        <div ref={frame} className="mr-resize-demo-frame" style={{ width: state.width, height: state.height }}>
+          <div className="mr-resize-demo-content">
+            <header className="mr-resize-demo-panel-header">
+              <strong>Console</strong>
+              <span>3 messages</span>
+            </header>
+            <div className="mr-resize-demo-logs">
+              <div><span className="mr-resize-demo-level">LOG</span><code>Application initialized</code></div>
+              <div><span className="mr-resize-demo-level">INFO</span><code>Resize controller ready</code></div>
+              <div><span className="mr-resize-demo-level mr-resize-demo-warn">WARN</span><code>Preview mode enabled</code></div>
+            </div>
+          </div>
+          {handle("horizontal", "Resize width", "mr-resize-demo-width")}
+          {handle("vertical", "Resize height", "mr-resize-demo-height")}
+        </div>
       </div>
-    </div>
+      <footer className="mr-resize-demo-footer">
+        <span>{state.activeAxis ? "Resizing…" : "Ready to resize"}</span>
+        <span><kbd>Shift</kbd> + arrow for larger steps</span>
+      </footer>
+    </section>
   );
 }

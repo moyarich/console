@@ -1,22 +1,119 @@
 .mr-resize-demo {
-  --_mr-demo-border: var(--mr-resize-demo-border, color-mix(in srgb, currentColor 25%, transparent));
-  --_mr-demo-grip: var(--mr-resize-demo-grip, currentColor);
+  --_mr-demo-border: var(--mr-resize-demo-border, light-dark(#e4e4e7, #303036));
+  --_mr-demo-surface: var(--mr-resize-demo-surface, light-dark(#fff, #18181b));
+  --_mr-demo-stage: var(--mr-resize-demo-stage, light-dark(#fafafa, #101012));
+  --_mr-demo-text: var(--mr-resize-demo-text, light-dark(#18181b, #fafafa));
+  --_mr-demo-muted: var(--mr-resize-demo-muted, light-dark(#71717a, #a1a1aa));
+  --_mr-demo-grip: var(--mr-resize-demo-grip, light-dark(#a1a1aa, #71717a));
   --_mr-demo-gutter: var(--mr-resize-demo-gutter, 16px);
-  display: grid;
-  gap: 12px;
+  --_mr-demo-radius: var(--mr-resize-demo-radius, 10px);
+  color: var(--_mr-demo-text);
+  background: var(--_mr-demo-surface);
+  border: 1px solid var(--_mr-demo-border);
+  border-radius: var(--_mr-demo-radius);
+  font: 13px/1.5 system-ui, sans-serif;
   min-width: 0;
+}
+.mr-resize-demo *, .mr-resize-demo *::before {
+  box-sizing: border-box;
+}
+.mr-resize-demo-toolbar, .mr-resize-demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+}
+.mr-resize-demo-toolbar strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.mr-resize-demo-toolbar small {
+  display: block;
+  color: var(--_mr-demo-muted);
+}
+.mr-resize-demo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mr-resize-demo-actions output {
+  font-variant-numeric: tabular-nums;
+  color: var(--_mr-demo-muted);
+  white-space: nowrap;
+}
+.mr-resize-demo-reset {
+  border: 1px solid var(--_mr-demo-border);
+  background: var(--_mr-demo-surface);
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.mr-resize-demo-reset:hover {
+  background: var(--_mr-demo-stage);
+}
+.mr-resize-demo-stage {
+  min-width: 0;
+  min-height: 280px;
+  padding: 20px;
+  border-block: 1px solid var(--_mr-demo-border);
+  background-color: var(--_mr-demo-stage);
+  background-image: radial-gradient(var(--_mr-demo-border) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 .mr-resize-demo-frame {
   position: relative;
-  box-sizing: border-box;
   max-width: 100%;
   padding: 0 var(--_mr-demo-gutter) var(--_mr-demo-gutter) 0;
 }
+.mr-resize-demo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--_mr-demo-gutter) / 2) calc(var(--_mr-demo-gutter) / 2) 0;
+  background: var(--_mr-demo-surface);
+  border: 1px solid var(--_mr-demo-border);
+  border-radius: var(--_mr-demo-radius);
+  pointer-events: none;
+}
 .mr-resize-demo-content {
+  position: relative;
   height: 100%;
   overflow: auto;
-  border: 1px solid var(--_mr-demo-border);
-  border-radius: 8px;
+  border-radius: var(--_mr-demo-radius);
+}
+.mr-resize-demo-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--_mr-demo-border);
+}
+.mr-resize-demo-panel-header span {
+  color: var(--_mr-demo-muted);
+  font-size: 11px;
+}
+.mr-resize-demo-logs > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--_mr-demo-border);
+}
+.mr-resize-demo-logs code {
+  font: 12px/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.mr-resize-demo-level {
+  flex: 0 0 34px;
+  font: 10px/1.5 ui-monospace, monospace;
+  color: var(--_mr-demo-muted);
+}
+.mr-resize-demo-warn {
+  color: light-dark(#a16207, #facc15);
 }
 .mr-resize-demo-handle {
   position: absolute;
@@ -32,7 +129,6 @@
   content: "";
   background: var(--_mr-demo-grip);
   border-radius: 999px;
-  opacity: 0.5;
 }
 .mr-resize-demo-width {
   right: 0;
@@ -59,9 +155,20 @@
 .mr-resize-demo-handle:hover::before,
 .mr-resize-demo-handle:focus-visible::before,
 .mr-resize-demo-active::before {
-  opacity: 1;
+  background: var(--_mr-demo-text);
 }
-.mr-resize-demo-handle:focus-visible {
+.mr-resize-demo-handle:focus-visible,
+.mr-resize-demo-reset:focus-visible {
   outline: 2px solid Highlight;
   outline-offset: -2px;
+}
+.mr-resize-demo-footer {
+  color: var(--_mr-demo-muted);
+  font-size: 11px;
+}
+.mr-resize-demo-footer kbd {
+  font: inherit;
+  border: 1px solid var(--_mr-demo-border);
+  border-radius: 4px;
+  padding: 1px 4px;
 }
