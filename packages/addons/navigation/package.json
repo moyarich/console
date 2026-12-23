@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-navigation",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "First-party stable-ID message navigation for @moyarich/console hosts.",
   "license": "MIT",
   "type": "module",

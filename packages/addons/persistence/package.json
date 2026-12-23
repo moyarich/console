@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-persistence",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Destination-agnostic Console persistence adapters and event pipeline",
   "license": "MIT",
   "type": "module",
