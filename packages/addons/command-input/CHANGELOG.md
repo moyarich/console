@@ -4,6 +4,8 @@
 
 ### Added
 
+- Streaming stdout/stderr callbacks and optional command echoing.
+
 - Ctrl+C interruption, cancelling state and dedicated interactive-input labels.
 
 - Interactive line input for running commands through `readLine`, without storing stdin responses in command history.
