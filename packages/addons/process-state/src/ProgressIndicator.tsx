@@ -66,7 +66,7 @@ export function ConsoleProgressIndicator({
         : (format?.(value, progress.state) ?? `${label}: ${value}%`);
   return (
     <div
-      className={["console-progress-indicator", className]
+      className={["console-progress-indicator", `console-progress-indicator--state-${progress.state}`, className]
         .filter(Boolean)
         .join(" ")}
       data-state={progress.state}
