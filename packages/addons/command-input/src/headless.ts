@@ -2,6 +2,7 @@ import {
   consoleExtensionPoints,
   createConsoleServiceToken,
   type ConsoleAddon,
+  type ConsoleStdoutEntry,
   type ConsolePanelElementContext,
   type ConsolePanelElementPlacement,
 } from "@moyarich/console-core";
@@ -10,12 +11,16 @@ export interface CommandContext {
   readonly signal: AbortSignal;
   /** Request a line of interactive input from the user. */
   readLine(prompt?: string): Promise<string>;
+  /** Forward process output while this command is active. */
+  write(entry: ConsoleStdoutEntry): void;
 }
 
 export interface CommandInputOptions {
   /** Application-owned execution callback. The addon never evaluates commands. */
   onSubmit: (command: string, context: CommandContext) => void | Promise<void>;
   onError?: (error: unknown) => void;
+  onOutput?: (entry: ConsoleStdoutEntry) => void;
+  echo?: boolean | ((command: string) => ConsoleStdoutEntry);
   /** Maximum number of stored commands. Set to zero to disable history. */
   historyLimit?: number;
   initialHistory?: readonly string[];
@@ -148,8 +153,20 @@ export function createCommandInputAddon(
       draft = "";
       try {
         update({ value: "", history, running: true });
+        if (options.echo) {
+          options.onOutput?.(
+            typeof options.echo === "function"
+              ? options.echo(command)
+              : { data: command + "\n", stream: "stdout" },
+          );
+        }
         await options.onSubmit(command, {
           signal: execution.signal,
+          write(entry) {
+            if (active === execution && !execution.signal.aborted) {
+              options.onOutput?.(entry);
+            }
+          },
           readLine(prompt = "") {
             if (execution.signal.aborted || active !== execution) {
               return Promise.reject(new Error("Command is no longer active."));
