@@ -9,8 +9,9 @@ description: "Configure and try a resizable Console with visible resize handles.
 Add resizing to a React Console by passing a `createResizableConsoleAddon` instance to its `addons` prop. The example defines its own messages, sizing constraints, direction control, and handle theme.
 
 import source from "./example.tsx?raw";
+import styles from "./example.css?raw";
 
-<RunnableExample source={source} sourcePath="example.tsx" />
+<RunnableExample source={source} sourcePath="example.tsx" files={{ "example.css": styles }} />
 
 The default React frame delegates resize state and calculations to the headless controller and owns DOM pointer interactions. The addon controls resize directions, size constraints, resize-edge placement, visible grips, and the public resize theme variables.
 
@@ -54,6 +55,10 @@ renderHandle: ({ axis, active }) => {
 ```
 
 Return decorative, non-interactive content. Use the headless controller for complete ownership of the interactive target.
+
+## Migration from 0.3.x
+
+The diagonal handle is opt-in. Set `showCornerHandle: true` to restore it. Replace old line length/thickness theme tokens with grip block/inline sizes, and use `renderHandle` for custom icons. The frame now reserves space for handles inside its configured dimensions.
 
 ## Setup and options
 

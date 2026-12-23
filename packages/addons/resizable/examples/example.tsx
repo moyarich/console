@@ -8,6 +8,7 @@ import {
 } from "@moyarich/console-addon-resizable";
 
 import "@moyarich/console/styles.css";
+import "./example.css";
 
 const directions: ConsoleResizeDirection[] = [
   "vertical",
@@ -70,15 +71,8 @@ export default function ResizableConsoleExample() {
   );
 
   return (
-    <div style={{ width: "100%", minWidth: 0 }}>
-      <label
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 8,
-          marginBottom: 12,
-        }}
-      >
+    <div className="mr-resize-overview">
+      <label className="mr-resize-overview-control">
         Resize direction
         <select
           value={direction}
@@ -94,11 +88,12 @@ export default function ResizableConsoleExample() {
         </select>
       </label>
 
-      <label style={{ display: "block", marginBottom: 12 }}>
+      <label className="mr-resize-overview-control">
         <input type="checkbox" checked={customHandles} onChange={(event) => setCustomHandles(event.currentTarget.checked)} />{" "}
         Custom icon handles
       </label>
 
+      <div style={{ width: "100%", minWidth: 0 }}>
       <Console
         messages={messages}
         addons={[resizableAddon]}
@@ -106,6 +101,7 @@ export default function ResizableConsoleExample() {
         title="Resizable console"
         subtitle="Resize handles inherit the playground color scheme."
       />
+      </div>
     </div>
   );
 }

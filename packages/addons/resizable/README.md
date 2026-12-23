@@ -30,14 +30,15 @@ The addon is optional and can be combined with other Console addons. The host ap
 
 ## Custom presentation
 
-Expose resize direction and size-clamping helpers through `/headless`, export the default frame component, and accept a custom frame renderer.
+Use the framework-independent resize controller through `/headless`, or customize the exported React frame and its handles.
 
 The default React frame remains available and owns no console message state.
 
-The React frame accepts `renderHandle({ axis, active })` for application-owned grip content, `handleLabels` for accessible names and tooltips, and `keyboardStep` / `keyboardShiftStep` for keyboard resizing. Handle geometry can be styled with public `--mr-console-resize-grip-inline-size`, `--mr-console-resize-grip-block-size`, `--mr-console-resize-line-length`, `--mr-console-resize-line-thickness`, `--mr-console-resize-corner-radius`, `--mr-console-resize-corner-offset`, and `--mr-console-resize-grip-opacity` tokens.
+The React frame accepts `renderHandle({ axis, active })` for application-owned grip content, `handleLabels` for accessible names and tooltips, and `keyboardStep` / `keyboardShiftStep` for keyboard resizing. Handle geometry can be styled with public `--mr-console-resize-grip-inline-size`, `--mr-console-resize-grip-block-size`, `--mr-console-resize-handle-size`, `--mr-console-resize-corner-radius`, `--mr-console-resize-corner-offset`, and `--mr-console-resize-grip-opacity` tokens.
 
 ```tsx
 createResizableConsoleAddon({
+  showCornerHandle: true,
   renderHandle: ({ axis }) => <span aria-hidden="true">{axis === "both" ? "↘" : "⋮"}</span>,
   handleLabels: { both: "Resize console width and height" },
   keyboardStep: 8,
@@ -73,9 +74,15 @@ const axes = resolveConsoleResizeAxes("both");
 const width = clampConsoleResizeSize(500, 200, 400);
 ```
 
-The headless entry exports pure resize helpers, not a frame component or addon factory.
+The headless entry exports the controller and pure resize helpers, not a frame component or addon factory.
 
 Use the package root for the built-in React presentation.
+
+## Migrating to 0.4.0
+
+- Enable `showCornerHandle: true` to restore diagonal resizing.
+- Replace `--mr-console-resize-line-length` and `--mr-console-resize-line-thickness` with `--mr-console-resize-grip-block-size` and `--mr-console-resize-grip-inline-size` respectively. Use `renderHandle` for custom icons.
+- Use `--mr-console-resize-frame-border` and `--mr-console-resize-frame-radius` for the outer perimeter. Resize dimensions include the reserved handle gutters.
 
 ## Learn more
 
