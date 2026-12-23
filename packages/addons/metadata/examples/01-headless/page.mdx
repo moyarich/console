@@ -8,5 +8,7 @@ description: Use the shared metadata formatter with your own decorator. Change t
 
 Use the shared metadata formatter with your own decorator. Change timestamp formatting and source visibility without replacing the original output content.
 
-:::code-preview-editor{src="./example.tsx"}
-:::
+import source from "./example.tsx?raw";
+import styles from "./example.css?raw";
+
+<RunnableExample source={source} sourcePath="example.tsx" files={{ "example.css": styles }} />
