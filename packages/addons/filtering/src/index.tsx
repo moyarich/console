@@ -24,6 +24,10 @@ export interface ConsoleFilteringControlsOptions {
   className?: string;
   /** Inline styles and theme custom-property overrides for the controls. */
   style?: CSSProperties;
+  showTextFilter?: boolean;
+  showMethodFilter?: boolean;
+  showSourceFilter?: boolean;
+  showReset?: boolean;
 }
 
 export interface ConsoleFilteringControlsProps extends ConsoleFilteringControlsOptions {
