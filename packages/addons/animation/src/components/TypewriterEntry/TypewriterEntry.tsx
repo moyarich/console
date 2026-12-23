@@ -9,6 +9,7 @@ import {
 import { AnimationSequence } from "../../AnimationSequence";
 import { getConsoleAnimationDelay } from "../../getConsoleAnimationDelay";
 import type { ConsoleAnimationOptions } from "../../types";
+import type { ConsoleAnimationPresentationOptions } from "../../index";
 
 /**
  * Types into the existing text nodes rather than replacing the rendered React tree.
@@ -26,7 +27,7 @@ export function TypewriterEntry({
   index: number;
   completed: Set<string>;
   sequence: AnimationSequence;
-  options: ConsoleAnimationOptions;
+  options: ConsoleAnimationOptions & ConsoleAnimationPresentationOptions;
   children: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -120,7 +121,11 @@ export function TypewriterEntry({
 
   return createElement("div", {
     ref: root,
-    style: { visibility: options.sequence && !ready ? "hidden" : undefined },
+    className: options.className,
+    style: {
+      ...options.style,
+      visibility: options.sequence && !ready ? "hidden" : undefined,
+    },
     children,
   });
 }
