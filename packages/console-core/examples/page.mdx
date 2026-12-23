@@ -29,6 +29,10 @@ import {
 
 Core is a capability boundary, not a restriction on addon design. Addons that only need shared contracts should prefer `@moyarich/console-core`; addons that intentionally use React-host-specific APIs may also depend on `@moyarich/console`.
 
+## Runtime ingestion
+
+[External runtime ingestion and retention](#/package-console-core/addon-sdk/runtime-ingestion) demonstrates validated events, bounded message history, and batched notifications.
+
 ## Callback convention
 
 Extension contributions use one immutable context object. The primary value is part of that context instead of being passed as a separate positional argument.
