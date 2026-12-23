@@ -44,7 +44,11 @@ export function CommandInput({
   const [focused, setFocused] = useState(false);
   const [dismissedValue, setDismissedValue] = useState<string>();
   const [activeIndex, setActiveIndex] = useState(-1);
-  const open = !multiline && focused && dismissedValue !== state.value && completions.length > 0;
+  const open =
+    !multiline &&
+    focused &&
+    dismissedValue !== state.value &&
+    completions.length > 0;
   const selectedIndex = activeIndex < completions.length ? activeIndex : -1;
 
   function accept(candidate: string) {
@@ -64,12 +68,18 @@ export function CommandInput({
       event.preventDefault();
       setDismissedValue(state.value);
       setActiveIndex(-1);
-    } else if (open && !event.altKey && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+    } else if (
+      open &&
+      !event.altKey &&
+      (event.key === "ArrowDown" || event.key === "ArrowUp")
+    ) {
       event.preventDefault();
       setActiveIndex((index) =>
         event.key === "ArrowDown"
           ? (index + 1) % completions.length
-          : index <= 0 ? completions.length - 1 : index - 1,
+          : index <= 0
+            ? completions.length - 1
+            : index - 1,
       );
     } else if (open && event.key === "Enter" && selectedIndex >= 0) {
       const candidate = completions[selectedIndex];
@@ -77,7 +87,11 @@ export function CommandInput({
         event.preventDefault();
         accept(candidate);
       }
-    } else if (event.key === "Tab" && !event.shiftKey && completions.length === 1) {
+    } else if (
+      event.key === "Tab" &&
+      !event.shiftKey &&
+      completions.length === 1
+    ) {
       const candidate = completions[0];
       if (candidate !== undefined) {
         event.preventDefault();
@@ -95,6 +109,8 @@ export function CommandInput({
       (event.key === "ArrowUp" || event.key === "ArrowDown")
     ) {
       event.preventDefault();
+      setActiveIndex(-1);
+      setDismissedValue(undefined);
       if (event.key === "ArrowUp") controller.previous();
       else controller.next();
     }
@@ -106,6 +122,8 @@ export function CommandInput({
       style={style}
       onSubmit={(event) => {
         event.preventDefault();
+        setActiveIndex(-1);
+        setDismissedValue("");
         void controller.submit();
       }}
     >
@@ -124,30 +142,57 @@ export function CommandInput({
         />
       ) : (
         <div className="console-command-input__field-wrap">
-        <input
-          className="console-command-input__field"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-expanded={open}
-          aria-controls={open ? listId : undefined}
-          aria-activedescendant={open && selectedIndex >= 0 ? `${listId}-${selectedIndex}` : undefined}
-          onFocus={() => { setFocused(true); setDismissedValue(undefined); }}
-          onBlur={() => { setFocused(false); setActiveIndex(-1); }}
-          aria-label={placeholder}
-          placeholder={placeholder}
-          value={state.value}
-          onChange={onChange}
-          onKeyDown={onKeyDown}
-        />
-        {open && (
-          <ul id={listId} role="listbox" aria-label={completionLabel} className="console-command-input__suggestions">
-            {completions.map((candidate, index) => (
-              <li key={candidate} id={`${listId}-${index}`} role="option" aria-selected={index === selectedIndex} className={index === selectedIndex ? "console-command-input__suggestion console-command-input__suggestion--active" : "console-command-input__suggestion"} onPointerDown={(event) => event.preventDefault()} onClick={() => accept(candidate)}>
-                {candidate}
-              </li>
-            ))}
-          </ul>
-        )}
+          <input
+            className="console-command-input__field"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={open}
+            aria-controls={open ? listId : undefined}
+            aria-activedescendant={
+              open && selectedIndex >= 0
+                ? `${listId}-${selectedIndex}`
+                : undefined
+            }
+            onFocus={() => {
+              setFocused(true);
+              setDismissedValue(undefined);
+            }}
+            onBlur={() => {
+              setFocused(false);
+              setActiveIndex(-1);
+            }}
+            aria-label={placeholder}
+            placeholder={placeholder}
+            value={state.value}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+          />
+          {open && (
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label={completionLabel}
+              className="console-command-input__suggestions"
+            >
+              {completions.map((candidate, index) => (
+                <li
+                  key={candidate}
+                  id={`${listId}-${index}`}
+                  role="option"
+                  aria-selected={index === selectedIndex}
+                  className={
+                    index === selectedIndex
+                      ? "console-command-input__suggestion console-command-input__suggestion--active"
+                      : "console-command-input__suggestion"
+                  }
+                  onPointerDown={(event) => event.preventDefault()}
+                  onClick={() => accept(candidate)}
+                >
+                  {candidate}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
       {multiline && completions.length > 1 && (
