@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-metadata",
-  "version": "0.5.0",
+  "version": "0.4.0",
   "description": "Optional source and timestamp presentation for Console messages and process output",
   "license": "MIT",
   "type": "module",
