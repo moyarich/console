@@ -1379,5 +1379,5 @@ export * from "./websocket";
 export * from "./captureConsole";
 export * from "./createConsoleProxy";
 
-export { createConsoleDataController } from "./data";
+export { createConsoleDataController, subscribeConsoleDataSelector } from "./data";
 export type { ConsoleDataController } from "./data";
