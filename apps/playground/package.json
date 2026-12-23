@@ -22,6 +22,7 @@
     "@moyarich/console": "*",
     "@moyarich/console-addon-animation": "*",
     "@moyarich/console-addon-annotations": "*",
+    "@moyarich/console-addon-command-input": "*",
     "@moyarich/console-addon-console-feed": "*",
     "@moyarich/console-addon-data-export": "*",
     "@moyarich/console-addon-diagnostics": "*",
