@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 ### Added
 
@@ -9,6 +9,8 @@
 - Selective subscriptions to console data snapshots with configurable equality.
 
 ### Fixed
+
+- Reject conflicting composition contracts for the same registered extension point identifier.
 
 - Honor explicit null postMessage sources and avoid stateful origin regex matching.
 - Complete addon and resource cleanup even when a disposal callback throws.
