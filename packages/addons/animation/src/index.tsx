@@ -1,4 +1,4 @@
-import { createElement, type ReactNode } from "react";
+import { createElement, type ReactNode, type CSSProperties } from "react";
 import {
   consoleExtensionPoints,
   type ConsoleAddon,
@@ -11,12 +11,16 @@ import type { ConsoleAnimationOptions } from "./types";
 
 export * from "./headless";
 export { AnimatedEntry };
+export interface ConsoleAnimationPresentationOptions {
+  className?: string;
+  style?: CSSProperties;
+}
 
 export const CONSOLE_ANIMATION_ADDON_ID = "@moyarich/console-addon-animation";
 
 /** Registers opt-in entry animations without replacing links, ANSI, or value renderers. */
 export function createConsoleAnimationAddon(
-  options: ConsoleAnimationOptions & {
+  options: ConsoleAnimationOptions & ConsoleAnimationPresentationOptions & {
     renderEntry?: (
       context: ConsoleOutputEntryDecoratorContext<ReactNode>,
       state: {
