@@ -1,3 +1,4 @@
+import "./example.css";
 import { useState, useSyncExternalStore } from "react";
 import { Console } from "@moyarich/console";
 import { createConsoleFilteringAddon } from "@moyarich/console-addon-filtering/headless";
@@ -19,7 +20,7 @@ export default function Example() {
     controller.getState,
   );
   return (
-    <div style={{ display: "grid", gap: 8 }}>
+    <div className="mr-example">
       <div
         style={{
           display: "flex",
@@ -28,14 +29,14 @@ export default function Example() {
           gap: 8,
         }}
       >
-        <input
+        <input className="mr-example-control"
           aria-label="Filter messages"
           type="search"
           placeholder="Filter messages"
           value={state.text}
           onChange={(event) => controller.setText(event.currentTarget.value)}
         />
-        <button
+        <button className="mr-example-control"
           aria-pressed={
             state.methods?.length === 1 && state.methods[0] === "error"
           }
@@ -43,9 +44,9 @@ export default function Example() {
         >
           Errors only
         </button>
-        <button onClick={() => controller.setMethods(null)}>All levels</button>
-        <button onClick={() => controller.reset()}>Reset</button>
-        <span role="status">
+        <button className="mr-example-control" onClick={() => controller.setMethods(null)}>All levels</button>
+        <button className="mr-example-control" onClick={() => controller.reset()}>Reset</button>
+        <span className="mr-example-status" role="status">
           {messages.filter((message) => controller.matches(message)).length}{" "}
           visible
         </span>

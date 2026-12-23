@@ -1,3 +1,4 @@
+import "./example.css";
 import { useState, useSyncExternalStore } from "react";
 import { Console } from "@moyarich/console";
 import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations/headless";
@@ -28,7 +29,7 @@ export default function Example() {
   );
   const marked = annotations.some((annotation) => annotation.id === "review");
   return (
-    <div style={{ display: "grid", gap: 8 }}>
+    <div className="mr-example">
       <div
         style={{
           display: "flex",
@@ -37,7 +38,7 @@ export default function Example() {
           alignItems: "center",
         }}
       >
-        <button
+        <button className="mr-example-control"
           aria-pressed={marked}
           onClick={() =>
             controller.toggleAnnotation("warning", {
@@ -48,8 +49,8 @@ export default function Example() {
         >
           {marked ? "Remove review flag" : "Flag warning for review"}
         </button>
-        <button onClick={() => controller.clear()}>Clear annotations</button>
-        <span role="status">{annotations.length} annotations on warning</span>
+        <button className="mr-example-control" onClick={() => controller.clear()}>Clear annotations</button>
+        <span className="mr-example-status" role="status">{annotations.length} annotations on warning</span>
       </div>
       <Console messages={messages} addons={[addon]} />
     </div>
