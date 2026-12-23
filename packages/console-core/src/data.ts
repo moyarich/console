@@ -64,3 +64,20 @@ export function createConsoleDataController(
     },
   };
 }
+
+/** Subscribe to a selected snapshot value without notifying on unrelated changes. */
+export function subscribeConsoleDataSelector<T>(
+  service: ConsoleDataService,
+  select: (snapshot: ConsoleDataSnapshot) => T,
+  listener: (value: T, previous: T) => void,
+  equals: (left: T, right: T) => boolean = Object.is,
+) {
+  let current = select(service.getSnapshot());
+  return service.subscribe(() => {
+    const next = select(service.getSnapshot());
+    if (equals(current, next)) return;
+    const previous = current;
+    current = next;
+    listener(next, previous);
+  });
+}
