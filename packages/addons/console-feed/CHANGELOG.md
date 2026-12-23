@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize feed entries, severity labels, values, styling and indentation.
+
 ## 0.4.0
 
 ### Added
