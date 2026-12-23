@@ -161,7 +161,7 @@ export function ResizableConsoleFrame({
       controller.endResize();
       restoreBodyStyles();
     },
-    [restoreBodyStyles],
+    [controller, restoreBodyStyles],
   );
 
   useEffect(() => {
