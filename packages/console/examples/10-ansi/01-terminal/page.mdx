@@ -1,5 +1,5 @@
 ---
-label: "Terminal"
+label: "ANSI formatting"
 description: "Append ANSI process output to one terminal session, including styles, stdout/stderr metadata, and expandable strict JSON."
 ---
 
@@ -9,7 +9,7 @@ import source from "./example.tsx?raw";
 
 ## ANSI process entries
 
-See the [API reference](#/package-console/ansi) for the contract and options.
+See the [process-output overview](#/package-console/ansi) for guidance on choosing a rendering mode.
 
 ```tsx
 const entries = [
@@ -24,7 +24,7 @@ const entries = [
 <Console mode="terminal" messages={entries} />;
 ```
 
-### ANSI process-output mode
+### Supported formatting
 
 Use `mode="terminal"` for text written by a process or CLI.
 
@@ -32,7 +32,7 @@ ANSI rendering uses `anser` and supports standard and bright colors, 256-color, 
 
 `stream` is process-channel metadata. A `stderr` entry is **not** converted to `console.error()`.
 
-ANSI mode is intentionally a process-output viewer, not a PTY or VT terminal emulator. It does not emulate cursor movement, shell input, alternate buffers, Vim/tmux behavior, or other terminal state.
+Terminal mode is intentionally a process-output viewer, not a PTY or VT terminal emulator. It does not emulate cursor movement, shell input, alternate buffers, Vim/tmux behavior, or other terminal state.
 
 ## Options used with process output
 
