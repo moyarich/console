@@ -187,6 +187,19 @@ function isDisposable(value: unknown): value is ConsoleDisposable {
   );
 }
 
+function disposeAll(disposables: Iterable<ConsoleDisposable>): void {
+  const errors: unknown[] = [];
+  for (const disposable of disposables) {
+    try {
+      disposable.dispose();
+    } catch (error) {
+      errors.push(error);
+    }
+  }
+  if (errors.length === 1) throw errors[0];
+  if (errors.length > 1) throw new AggregateError(errors, "Console cleanup failed.");
+}
+
 class DisposableScope implements ConsoleDisposableScope {
   private readonly disposables = new Set<ConsoleDisposable>();
   private disposed = false;
@@ -212,9 +225,7 @@ class DisposableScope implements ConsoleDisposableScope {
     const disposables = Array.from(this.disposables).reverse();
     this.disposables.clear();
 
-    for (const disposable of disposables) {
-      disposable.dispose();
-    }
+    disposeAll(disposables);
   }
 }
 
@@ -582,14 +593,18 @@ export function createConsoleAddonManager(
       try {
         addCleanup(scope, addon.activate(host));
       } catch (error) {
-        scope.dispose();
+        try {
+          scope.dispose();
+        } catch (cleanupError) {
+          throw new AggregateError([error, cleanupError], "Console addon activation and cleanup failed.");
+        }
         throw error;
       }
 
       loaded.set(id, { addon, scope });
 
       return createDisposable(() => {
-        unloadAddon(id, addon);
+        if (loaded.get(id)?.scope === scope) unloadAddon(id, addon);
       });
     },
     unload(id) {
@@ -605,12 +620,12 @@ export function createConsoleAddonManager(
       const records = Array.from(loaded.values()).reverse();
       loaded.clear();
 
-      for (const record of records) {
-        record.scope.dispose();
+      try {
+        disposeAll(records.map((record) => record.scope));
+      } finally {
+        extensions.clear();
+        services.clear();
       }
-
-      extensions.clear();
-      services.clear();
     },
   };
 
