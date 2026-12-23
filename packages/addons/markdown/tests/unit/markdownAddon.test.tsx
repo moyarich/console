@@ -45,7 +45,7 @@ describe("@moyarich/console-addon-markdown", () => {
 
     expect(markup).toContain("<h2>Release dry run</h2>");
     expect(markup).toContain("<table>");
-    expect(markup).toContain("<code>0.1.0</code>");
+    expect(markup).toMatch(/<code(?:\s[^>]*)?>0\.1\.0<\/code>/);
   });
 
   it("registers one string value renderer through the addon API", () => {
