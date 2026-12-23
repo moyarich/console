@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize Markdown component mappings, container styling and code highlighting.
+
 ## 0.4.0
 
 ### Added
