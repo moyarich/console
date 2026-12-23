@@ -4,12 +4,21 @@
 
 ### Added
 
-- Expose resize direction and size-clamping helpers through `/headless`, export the default frame component, and accept a custom frame renderer.
+- Export framework-independent `resolveConsoleResizeAxes` and `clampConsoleResizeSize` helpers through `/headless`.
+- Export `ResizableConsoleFrame` and support `renderFrame` for application-owned frame presentation.
+- Add `renderHandle({ axis, active })` to replace the default grip content without reimplementing pointer or keyboard interactions.
+- Add `handleLabels` to override accessible handle names and tooltips by axis.
+- Add `keyboardStep` and `keyboardShiftStep` to configure keyboard resize increments (defaults: 10 and 50 pixels).
+- Add public CSS custom properties for resize handle presentation:
+  - `--mr-console-resize-grip-inline-size` and `--mr-console-resize-grip-block-size`
+  - `--mr-console-resize-line-length` and `--mr-console-resize-line-thickness`
+  - `--mr-console-resize-corner-radius` and `--mr-console-resize-corner-offset`
+  - `--mr-console-resize-grip-opacity`
 
 ### Changed
 
-- Make resize grip rendering, handle labels, and keyboard increments configurable; expose additional grip geometry through public CSS properties.
-- The default React frame remains available and owns no console message state.
+- Resolve the new public theme properties through component-private `--_mr-*` variables while preserving existing default grip geometry and appearance.
+- Keep the default React frame available without making it responsible for console message state.
 
 ## 0.3.0
 
