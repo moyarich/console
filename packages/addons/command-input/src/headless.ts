@@ -115,7 +115,9 @@ export function createCommandInputAddon(
       }
     },
     getCompletions() {
-      return options.complete?.(state.value) ?? [];
+      return [...new Set(options.complete?.(state.value) ?? [])].filter(
+        (candidate) => candidate.length > 0 && candidate !== state.value,
+      );
     },
     async submit() {
       const command = state.value;
@@ -125,8 +127,8 @@ export function createCommandInputAddon(
       const history = restrictHistory([...state.history, command]);
       cursor = history.length;
       draft = "";
-      update({ value: "", history, running: true });
       try {
+        update({ value: "", history, running: true });
         await options.onSubmit(command, { signal: execution.signal });
       } catch (error) {
         if (!execution.signal.aborted) options.onError?.(error);
