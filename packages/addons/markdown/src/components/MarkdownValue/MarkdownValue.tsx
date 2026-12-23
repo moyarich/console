@@ -7,7 +7,7 @@ import {
 } from "react";
 import type { HighlighterCore } from "shiki";
 import { useMDXComponents } from "@mdx-js/react";
-import type { MDXComponents } from "mdx/types";
+
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import remarkGfm from "remark-gfm";
@@ -126,7 +126,7 @@ function MarkdownCode({
   return (
     <code
       {...props}
-      className={className}
+      className={[className, tokens && "console-markdown-highlighted"].filter(Boolean).join(" ")}
       data-language={language}
       data-highlighted={tokens ? "true" : undefined}
     >
@@ -150,7 +150,7 @@ function MarkdownCode({
 export interface MarkdownValueOptions {
   className?: string;
   style?: CSSProperties;
-  components?: MDXComponents;
+  components?: Parameters<typeof useMDXComponents>[0];
   highlightCode?: boolean;
 }
 
