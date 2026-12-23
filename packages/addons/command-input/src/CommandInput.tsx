@@ -1,4 +1,6 @@
 import {
+  useId,
+  useState,
   useSyncExternalStore,
   type ChangeEvent,
   type CSSProperties,
@@ -38,17 +40,48 @@ export function CommandInput({
     controller.getState,
   );
   const completions = controller.getCompletions();
+  const listId = useId();
+  const [focused, setFocused] = useState(false);
+  const [dismissedValue, setDismissedValue] = useState<string>();
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const open = !multiline && focused && dismissedValue !== state.value && completions.length > 0;
+  const selectedIndex = activeIndex < completions.length ? activeIndex : -1;
+
+  function accept(candidate: string) {
+    controller.setValue(candidate);
+    setDismissedValue(candidate);
+    setActiveIndex(-1);
+  }
 
   const onChange = (event: ChangeEvent<CommandField>) => {
+    setDismissedValue(undefined);
+    setActiveIndex(-1);
     controller.setValue(event.target.value);
   };
   const onKeyDown = (event: KeyboardEvent<CommandField>) => {
     if (event.nativeEvent.isComposing) return;
-    if (event.key === "Tab" && completions.length === 1) {
+    if (open && event.key === "Escape") {
+      event.preventDefault();
+      setDismissedValue(state.value);
+      setActiveIndex(-1);
+    } else if (open && !event.altKey && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      setActiveIndex((index) =>
+        event.key === "ArrowDown"
+          ? (index + 1) % completions.length
+          : index <= 0 ? completions.length - 1 : index - 1,
+      );
+    } else if (open && event.key === "Enter" && selectedIndex >= 0) {
+      const candidate = completions[selectedIndex];
+      if (candidate !== undefined) {
+        event.preventDefault();
+        accept(candidate);
+      }
+    } else if (event.key === "Tab" && !event.shiftKey && completions.length === 1) {
       const candidate = completions[0];
       if (candidate !== undefined) {
         event.preventDefault();
-        controller.setValue(candidate);
+        accept(candidate);
       }
     } else if (
       multiline &&
@@ -90,16 +123,34 @@ export function CommandInput({
           onKeyDown={onKeyDown}
         />
       ) : (
+        <div className="console-command-input__field-wrap">
         <input
           className="console-command-input__field"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
+          aria-activedescendant={open && selectedIndex >= 0 ? `${listId}-${selectedIndex}` : undefined}
+          onFocus={() => { setFocused(true); setDismissedValue(undefined); }}
+          onBlur={() => { setFocused(false); setActiveIndex(-1); }}
           aria-label={placeholder}
           placeholder={placeholder}
           value={state.value}
           onChange={onChange}
           onKeyDown={onKeyDown}
         />
+        {open && (
+          <ul id={listId} role="listbox" aria-label={completionLabel} className="console-command-input__suggestions">
+            {completions.map((candidate, index) => (
+              <li key={candidate} id={`${listId}-${index}`} role="option" aria-selected={index === selectedIndex} className={index === selectedIndex ? "console-command-input__suggestion console-command-input__suggestion--active" : "console-command-input__suggestion"} onPointerDown={(event) => event.preventDefault()} onClick={() => accept(candidate)}>
+                {candidate}
+              </li>
+            ))}
+          </ul>
+        )}
+        </div>
       )}
-      {completions.length > 1 && (
+      {multiline && completions.length > 1 && (
         <select
           className="console-command-input__completions"
           aria-label={completionLabel}

@@ -54,3 +54,43 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+.console-command-input__field-wrap {
+  position: relative;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.console-command-input__field-wrap .console-command-input__field {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.console-command-input__suggestions {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + var(--_mr-console-command-gap));
+  z-index: var(--mr-console-command-suggestions-z-index, 10);
+  max-height: var(--mr-console-command-suggestions-max-height, 12rem);
+  overflow: auto;
+  margin: 0;
+  padding: var(--mr-console-command-suggestions-padding, 0.25rem);
+  list-style: none;
+  background: var(--mr-console-command-suggestions-background, Canvas);
+  color: var(--mr-console-command-suggestions-color, CanvasText);
+  border: 1px solid var(--_mr-console-command-border-color);
+  border-radius: var(--_mr-console-command-radius);
+}
+
+.console-command-input__suggestion {
+  padding: var(--mr-console-command-control-padding, 0.375rem 0.625rem);
+  border-radius: var(--_mr-console-command-radius);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.console-command-input__suggestion:hover,
+.console-command-input__suggestion--active {
+  background: var(--mr-console-command-suggestion-active-background, Highlight);
+  color: var(--mr-console-command-suggestion-active-color, HighlightText);
+}
