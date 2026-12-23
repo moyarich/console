@@ -22,7 +22,7 @@ const addon = createCommandInputAddon({
 
 The `onSubmit` callback can return a Promise. `cancel()` aborts its signal, but the application handler must cooperate with cancellation. Rejected commands are forwarded to `onError` unless cancelled.
 
-Use `input: { multiline: true }` for textarea input. Press Ctrl/Cmd+Enter to submit; use Alt+Up/Down for command history. The single-line input uses Enter to submit and Up/Down for history. Tab accepts a unique completion; multiple completions appear in a selection control.
+Use `input: { multiline: true }` for textarea input. Press Ctrl/Cmd+Enter to submit; use Alt+Up/Down for command history. The single-line input uses Enter to submit and Up/Down for history when suggestions are closed. When suggestions are open, Up/Down selects a suggestion, Enter accepts it, Escape dismisses the popup, and Alt+Up/Down recalls history. Tab accepts a unique completion. Multiline input retains a native completion selection control.
 
 ## Headless
 
