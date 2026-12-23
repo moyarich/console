@@ -1,0 +1,67 @@
+.mr-resize-demo {
+  --_mr-demo-border: var(--mr-resize-demo-border, color-mix(in srgb, currentColor 25%, transparent));
+  --_mr-demo-grip: var(--mr-resize-demo-grip, currentColor);
+  --_mr-demo-gutter: var(--mr-resize-demo-gutter, 16px);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.mr-resize-demo-frame {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 var(--_mr-demo-gutter) var(--_mr-demo-gutter) 0;
+}
+.mr-resize-demo-content {
+  height: 100%;
+  overflow: auto;
+  border: 1px solid var(--_mr-demo-border);
+  border-radius: 8px;
+}
+.mr-resize-demo-handle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  touch-action: none;
+}
+.mr-resize-demo-handle::before {
+  content: "";
+  background: var(--_mr-demo-grip);
+  border-radius: 999px;
+  opacity: 0.5;
+}
+.mr-resize-demo-width {
+  right: 0;
+  top: 0;
+  bottom: var(--_mr-demo-gutter);
+  width: var(--_mr-demo-gutter);
+  cursor: col-resize;
+}
+.mr-resize-demo-width::before {
+  width: 6px;
+  height: 28px;
+}
+.mr-resize-demo-height {
+  bottom: 0;
+  left: 0;
+  right: var(--_mr-demo-gutter);
+  height: var(--_mr-demo-gutter);
+  cursor: row-resize;
+}
+.mr-resize-demo-height::before {
+  width: 28px;
+  height: 6px;
+}
+.mr-resize-demo-handle:hover::before,
+.mr-resize-demo-handle:focus-visible::before,
+.mr-resize-demo-active::before {
+  opacity: 1;
+}
+.mr-resize-demo-handle:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: -2px;
+}
