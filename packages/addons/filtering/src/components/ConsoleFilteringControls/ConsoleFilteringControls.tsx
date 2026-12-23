@@ -47,6 +47,10 @@ export function ConsoleFilteringControls({
   style,
   locale = "en",
   translations,
+  showTextFilter = true,
+  showMethodFilter = true,
+  showSourceFilter = true,
+  showReset = true,
 }: ConsoleFilteringControlsProps) {
   const state = useFilteringState(controller);
   const t = resolveAddonMessages(locale, translations);
@@ -85,56 +89,60 @@ export function ConsoleFilteringControls({
       aria-label={t.filters}
       style={style}
     >
-      <input
-        className="console-filtering-search-input"
-        type="search"
-        aria-label={t.filterOutput}
-        value={state.text}
-        placeholder={t.filterOutput}
-        onChange={(event) => controller.setText(event.currentTarget.value)}
-      />
+      {showTextFilter && (
+        <input
+          className="console-filtering-search-input"
+          type="search"
+          aria-label={t.filterOutput}
+          value={state.text}
+          placeholder={t.filterOutput}
+          onChange={(event) => controller.setText(event.currentTarget.value)}
+        />
+      )}
 
       <div className="console-filtering-actions">
-        <div className="console-filtering-method-menu">
-          <button
-            type="button"
-            className="console-filtering-trigger"
-            popoverTarget={methodPopoverId}
-            aria-controls={methodPopoverId}
-          >
-            {methodLabel}
-          </button>
-          <div
-            id={methodPopoverId}
-            className="console-filtering-method-popover"
-            popover="auto"
-            role="group"
-            aria-label={t.messageLevels}
-          >
-            {CONSOLE_FILTERING_METHODS.map((method) => {
-              const enabled =
-                state.methods === null || state.methods.includes(method);
-
-              return (
-                <label key={method} className="console-filtering-method-option">
-                  <input
-                    type="checkbox"
-                    checked={enabled}
-                    onChange={(event) =>
-                      controller.setMethodEnabled(
-                        method,
-                        event.currentTarget.checked,
-                      )
-                    }
-                  />
-                  <span>{method}</span>
-                </label>
-              );
-            })}
+        {showMethodFilter && (
+          <div className="console-filtering-method-menu">
+            <button
+              type="button"
+              className="console-filtering-trigger"
+              popoverTarget={methodPopoverId}
+              aria-controls={methodPopoverId}
+            >
+              {methodLabel}
+            </button>
+            <div
+              id={methodPopoverId}
+              className="console-filtering-method-popover"
+              popover="auto"
+              role="group"
+              aria-label={t.messageLevels}
+            >
+              {CONSOLE_FILTERING_METHODS.map((method) => {
+                const enabled =
+                  state.methods === null || state.methods.includes(method);
+  
+                return (
+                  <label key={method} className="console-filtering-method-option">
+                    <input
+                      type="checkbox"
+                      checked={enabled}
+                      onChange={(event) =>
+                        controller.setMethodEnabled(
+                          method,
+                          event.currentTarget.checked,
+                        )
+                      }
+                    />
+                    <span>{method}</span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
-        {availableSources.length > 0 && (
+        {showSourceFilter && availableSources.length > 0 && (
           <select
             className="console-filtering-source-select"
             aria-label={t.filterSource}
@@ -159,7 +167,7 @@ export function ConsoleFilteringControls({
           </select>
         )}
 
-        {active && (
+        {showReset && active && (
           <button
             type="button"
             className="console-filtering-reset"
