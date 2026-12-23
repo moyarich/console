@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-process-state",
-  "version": "0.5.0",
+  "version": "0.4.0",
   "description": "Observable process state from OSC terminal control sequences",
   "license": "MIT",
   "type": "module",

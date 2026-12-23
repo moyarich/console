@@ -1,12 +1,11 @@
 # Changelog
 
-## 0.5.0
+## 0.4.0
 
 ### Changed
 
 - **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
 
-## 0.4.0
 
 ### Added
 
