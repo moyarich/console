@@ -58,6 +58,8 @@ export interface ResizableConsoleAddonOptions extends ConsoleResizeControllerOpt
   renderHandle?: (context: { axis: "horizontal" | "vertical" | "both"; active: boolean }) => ReactNode;
   /** Optional accessible label overrides for the handles. */
   handleLabels?: Partial<Record<"horizontal" | "vertical" | "both", string>>;
+  handleClassNames?: Partial<Record<ConsoleResizeAxis, string>>;
+  handleStyles?: Partial<Record<ConsoleResizeAxis, CSSProperties>>;
   /** Arrow-key resize increment in px. @default 10 */
   keyboardStep?: number;
   /** Shift-arrow resize increment in px. @default 50 */
@@ -110,6 +112,8 @@ export function ResizableConsoleFrame({
     renderHandle,
     showCornerHandle = false,
     handleLabels,
+    handleClassNames,
+    handleStyles,
   } = options;
   const labels = resolveAddonMessages(locale, translations);
   const axes = resolveConsoleResizeAxes(direction);
@@ -236,7 +240,7 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className={`console-resize-handle console-resize-handle-horizontal${activeAxis === "horizontal" ? " console-resize-active" : ""}`}
+        className={`console-resize-handle console-resize-handle-horizontal${activeAxis === "horizontal" ? " console-resize-active" : ""} ${handleClassNames?.horizontal ?? ""}`.trim()}
         role="separator"
         aria-orientation="vertical"
         aria-valuemin={minWidth}
@@ -246,6 +250,7 @@ export function ResizableConsoleFrame({
         title={handleLabels?.horizontal ?? labels.horizontalTitle}
         tabIndex={0}
         data-console-resize-axis="horizontal"
+        style={handleStyles?.horizontal}
         onKeyDown={(event) => resizeWithKeyboard(event, "horizontal")}
         data-active={activeAxis === "horizontal" || undefined}
         onPointerDown={(event) => startResize(event, "horizontal")}
@@ -270,7 +275,7 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className={`console-resize-handle console-resize-handle-vertical${activeAxis === "vertical" ? " console-resize-active" : ""}`}
+        className={`console-resize-handle console-resize-handle-vertical${activeAxis === "vertical" ? " console-resize-active" : ""} ${handleClassNames?.vertical ?? ""}`.trim()}
         role="separator"
         aria-orientation="horizontal"
         aria-valuemin={minHeight}
@@ -280,6 +285,7 @@ export function ResizableConsoleFrame({
         title={handleLabels?.vertical ?? labels.verticalTitle}
         tabIndex={0}
         data-console-resize-axis="vertical"
+        style={handleStyles?.vertical}
         onKeyDown={(event) => resizeWithKeyboard(event, "vertical")}
         data-active={activeAxis === "vertical" || undefined}
         onPointerDown={(event) => startResize(event, "vertical")}
@@ -304,12 +310,13 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className={`console-resize-corner-handle${activeAxis === "both" ? " console-resize-active" : ""}`}
+        className={`console-resize-corner-handle${activeAxis === "both" ? " console-resize-active" : ""} ${handleClassNames?.both ?? ""}`.trim()}
         role="separator"
         aria-label={handleLabels?.both ?? labels.both}
         title={handleLabels?.both ?? labels.bothTitle}
         tabIndex={0}
         data-console-resize-axis="both"
+        style={handleStyles?.both}
         onKeyDown={(event) => resizeWithKeyboard(event, "both")}
         data-active={activeAxis === "both" || undefined}
         onPointerDown={(event) => startResize(event, "both")}

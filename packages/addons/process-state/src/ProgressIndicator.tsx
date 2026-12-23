@@ -2,7 +2,7 @@ import {
   resolveProcessStateMessages,
   type ProcessStateTranslations,
 } from "./localization";
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { ProcessStateController } from "./headless";
 import "./ProgressIndicator.css";
 
@@ -15,6 +15,10 @@ export interface ConsoleProgressIndicatorOptions {
   format?: (percentage: number, state: number) => string;
   /** Keep the progress strip visible after a clear command. */
   showCleared?: boolean;
+  showLabel?: boolean;
+  showTrack?: boolean;
+  renderLabel?: (description: string, state: number) => ReactNode;
+  renderFill?: (value: number, state: number) => ReactNode;
 }
 
 export interface ConsoleProgressIndicatorProps extends ConsoleProgressIndicatorOptions {
@@ -28,6 +32,10 @@ export function ConsoleProgressIndicator({
   style,
   format,
   showCleared = false,
+  showLabel = true,
+  showTrack = true,
+  renderLabel,
+  renderFill,
   locale = "en",
   translations,
 }: ConsoleProgressIndicatorProps) {
@@ -58,7 +66,7 @@ export function ConsoleProgressIndicator({
         : (format?.(value, progress.state) ?? `${label}: ${value}%`);
   return (
     <div
-      className={["console-progress-indicator", className]
+      className={["console-progress-indicator", `console-progress-indicator--state-${progress.state}`, className]
         .filter(Boolean)
         .join(" ")}
       data-state={progress.state}
@@ -67,8 +75,12 @@ export function ConsoleProgressIndicator({
       aria-live="polite"
       aria-label={description}
     >
-      <span className="console-progress-indicator__label">{description}</span>
-      {progress.state !== 0 && (
+      {showLabel && (
+        <span className="console-progress-indicator__label">
+          {renderLabel ? renderLabel(description, progress.state) : description}
+        </span>
+      )}
+      {showTrack && progress.state !== 0 && (
         <div
           className="console-progress-indicator__track"
           role="progressbar"
@@ -77,10 +89,14 @@ export function ConsoleProgressIndicator({
           aria-valuemax={100}
           aria-valuenow={progress.state === 3 ? undefined : value}
         >
-          <div
-            className="console-progress-indicator__fill"
-            style={{ width: `${progress.state === 3 ? 30 : value}%` }}
-          />
+          {renderFill ? (
+            renderFill(value, progress.state)
+          ) : (
+            <div
+              className="console-progress-indicator__fill"
+              style={{ width: progress.state === 3 ? "var(--mr-console-progress-indeterminate-width, 30%)" : `${value}%` }}
+            />
+          )}
         </div>
       )}
     </div>

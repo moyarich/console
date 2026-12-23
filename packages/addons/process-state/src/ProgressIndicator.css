@@ -27,12 +27,12 @@
 }
 .console-progress-indicator__label {
   flex: none;
-  font-size: 0.8em;
+  font-size: var(--mr-console-progress-label-font-size, 0.8em);
 }
 .console-progress-indicator__track {
   flex: 1;
-  height: 0.35rem;
-  border-radius: 999px;
+  height: var(--mr-console-progress-track-height, 0.35rem);
+  border-radius: var(--mr-console-progress-track-radius, 999px);
   background: var(--_mr-progress-track);
   overflow: hidden;
 }
@@ -41,13 +41,13 @@
   background: var(--_mr-progress-fg);
   transition: width 120ms linear;
 }
-.console-progress-indicator[data-state="2"] .console-progress-indicator__fill {
+.console-progress-indicator--state-2 .console-progress-indicator__fill {
   background: var(--mr-console-progress-error, #b42318);
 }
-.console-progress-indicator[data-state="4"] .console-progress-indicator__fill {
+.console-progress-indicator--state-4 .console-progress-indicator__fill {
   background: var(--mr-console-progress-paused, #a46b00);
 }
-.console-progress-indicator[data-state="3"] .console-progress-indicator__fill {
+.console-progress-indicator--state-3 .console-progress-indicator__fill {
   animation: console-progress-motion 1.5s ease-in-out infinite alternate;
 }
 @keyframes console-progress-motion {

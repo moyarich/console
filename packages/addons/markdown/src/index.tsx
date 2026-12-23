@@ -1,4 +1,4 @@
-import { MarkdownValue } from "./components/MarkdownValue/MarkdownValue";
+import { MarkdownValue, type MarkdownValueOptions } from "./components/MarkdownValue/MarkdownValue";
 import {
   createConsoleMarkdownAddon as createHeadlessAddon,
   createConsoleMarkdownValueRenderer,
@@ -6,6 +6,7 @@ import {
 } from "./headless";
 export * from "./headless";
 export { MarkdownValue };
+export type { MarkdownValueOptions };
 
 const renderMarkdown: ConsoleMarkdownHeadlessOptions["render"] = (text) => (
   <MarkdownValue text={text} />
@@ -15,7 +16,10 @@ export const markdownValueRenderer = createConsoleMarkdownValueRenderer({
 });
 
 export function createConsoleMarkdownAddon(
-  options: Partial<ConsoleMarkdownHeadlessOptions> = {},
+  options: Partial<ConsoleMarkdownHeadlessOptions> & MarkdownValueOptions = {},
 ) {
-  return createHeadlessAddon({ render: options.render ?? renderMarkdown });
+  const { render, ...presentation } = options;
+  return createHeadlessAddon({
+    render: render ?? ((text) => <MarkdownValue text={text} {...presentation} />),
+  });
 }

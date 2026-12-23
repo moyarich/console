@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Configure text, method, source and reset control visibility independently.
+
 ## 0.4.0
 
 ### Added

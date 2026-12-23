@@ -96,7 +96,7 @@
 }
 .console-markdown-value :not(pre) > code {
   padding: 0.1em 0.35em;
-  border-radius: 4px;
+  border-radius: var(--mr-console-markdown-inline-code-radius, 4px);
   background: var(--_mr-markdown-surface);
   overflow-wrap: anywhere;
 }
@@ -106,7 +106,7 @@
   padding: 0.85em 1em;
   overflow: auto;
   border: 1px solid var(--_mr-markdown-border);
-  border-radius: 6px;
+  border-radius: var(--mr-console-markdown-code-radius, 6px);
   background: var(--_mr-markdown-surface);
   line-height: 1.5;
   tab-size: 2;
@@ -164,8 +164,8 @@
   text-decoration-thickness: 2px;
 }
 .console-markdown-value :is(a, input):focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: var(--mr-console-markdown-focus-outline, 2px solid currentColor);
+  outline-offset: var(--mr-console-markdown-focus-offset, 3px);
 }
 .console-markdown-value hr {
   border: 0;
@@ -185,7 +185,7 @@
 }
 
 /* Shiki's github-dark token colors need a dark code surface in every host theme. */
-.console-markdown-value pre:has(code[data-highlighted="true"]) {
+.console-markdown-value pre:has(code.console-markdown-highlighted) {
   background: #0d1117;
   color: #e6edf3;
   border-color: #30363d;

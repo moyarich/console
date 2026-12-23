@@ -2,10 +2,12 @@ import {
   useEffect,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import type { HighlighterCore } from "shiki";
 import { useMDXComponents } from "@mdx-js/react";
+
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import remarkGfm from "remark-gfm";
@@ -124,7 +126,7 @@ function MarkdownCode({
   return (
     <code
       {...props}
-      className={className}
+      className={[className, tokens && "console-markdown-highlighted"].filter(Boolean).join(" ")}
       data-language={language}
       data-highlighted={tokens ? "true" : undefined}
     >
@@ -145,12 +147,25 @@ function MarkdownCode({
 }
 
 /** Renders one Markdown string using the same GFM dialect used for detection. */
-export function MarkdownValue({ text }: { text: string }): ReactNode {
+export interface MarkdownValueOptions {
+  className?: string;
+  style?: CSSProperties;
+  components?: Parameters<typeof useMDXComponents>[0];
+  highlightCode?: boolean;
+}
+
+export function MarkdownValue({
+  text,
+  className = "",
+  style,
+  components,
+  highlightCode = true,
+}: MarkdownValueOptions & { text: string }): ReactNode {
   const tree = markdownRenderer.runSync(markdownRenderer.parse(text));
-  const mdxComponents = useMDXComponents();
+  const mdxComponents = useMDXComponents(components);
 
   return (
-    <div className="console-markdown-value">
+    <div className={`console-markdown-value ${className}`.trim()} style={style}>
       {toJsxRuntime(tree, {
         Fragment,
         jsx,
@@ -166,7 +181,7 @@ export function MarkdownValue({ text }: { text: string }): ReactNode {
               />
             );
           },
-          code: mdxComponents.code ?? MarkdownCode,
+          code: mdxComponents.code ?? (highlightCode ? MarkdownCode : "code"),
         },
       })}
     </div>

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize progress label and fill rendering, visibility and indeterminate width.
+
 ## 0.4.0
 
 ### Added

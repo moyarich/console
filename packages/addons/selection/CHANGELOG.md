@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize selection indicator icons and styling.
+
 ## 0.4.0
 
 ### Added

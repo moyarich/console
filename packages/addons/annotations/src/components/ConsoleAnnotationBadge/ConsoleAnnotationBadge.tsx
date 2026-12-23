@@ -2,7 +2,7 @@ import {
   resolveAddonMessages,
   type AddonTranslations,
 } from "../../localization";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type {
   ConsoleAnnotation,
   ConsoleAnnotationsController,
@@ -19,17 +19,28 @@ function useAnnotations(
   );
 }
 
+export interface ConsoleAnnotationBadgeOptions {
+  locale?: string;
+  translations?: AddonTranslations;
+  className?: string;
+  style?: CSSProperties;
+  icon?: ReactNode;
+  showCount?: boolean;
+}
+
 /** Default bookmark/annotation badge rendered through messageDecoration. */
 export function ConsoleAnnotationBadge({
   controller,
   messageId,
   locale = "en",
   translations,
-}: {
+  className,
+  style,
+  icon = "★",
+  showCount = true,
+}: ConsoleAnnotationBadgeOptions & {
   controller: ConsoleAnnotationsController;
   messageId: string;
-  locale?: string;
-  translations?: AddonTranslations;
 }) {
   const annotations = useAnnotations(controller, messageId);
   const labels = resolveAddonMessages(locale, translations);
@@ -47,16 +58,18 @@ export function ConsoleAnnotationBadge({
     <span
       aria-label={`${labels.annotations}: ${label}`}
       title={label}
+      className={className}
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 4,
-        fontSize: 12,
-        lineHeight: 1,
+        gap: "var(--mr-console-annotation-gap, 4px)",
+        fontSize: "var(--mr-console-annotation-font-size, 12px)",
+        lineHeight: "var(--mr-console-annotation-line-height, 1)",
+        ...style,
       }}
     >
-      <span aria-hidden="true">★</span>
-      {annotations.length > 1 ? (
+      <span aria-hidden="true">{icon}</span>
+      {showCount && annotations.length > 1 ? (
         <span aria-hidden="true">{annotations.length}</span>
       ) : null}
     </span>

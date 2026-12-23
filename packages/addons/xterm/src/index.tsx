@@ -1,4 +1,3 @@
-import type { AddonTranslations } from "./localization";
 export { resolveAddonMessages } from "./localization";
 export type { AddonTranslations } from "./localization";
 import {
@@ -6,7 +5,7 @@ import {
   type ConsoleAddon,
   type ConsoleOutputRenderer,
 } from "@moyarich/console-core";
-import { XtermOutput } from "./XtermOutput";
+import { XtermOutput, type XtermOutputOptions } from "./XtermOutput";
 
 export const CONSOLE_XTERM_ADDON_ID = "@moyarich/console-addon-xterm";
 
@@ -19,9 +18,7 @@ export const xtermOutputRenderer: ConsoleOutputRenderer = {
 };
 
 export function createConsoleXtermAddon(
-  options: {
-    locale?: string;
-    translations?: AddonTranslations;
+  options: XtermOutputOptions & {
     render?: ConsoleOutputRenderer["render"];
   } = {},
 ): ConsoleAddon {
@@ -38,8 +35,7 @@ export function createConsoleXtermAddon(
             return (
               <XtermOutput
                 entries={context.entries}
-                locale={options.locale}
-                translations={options.translations}
+                {...options}
               />
             );
           },
@@ -52,4 +48,6 @@ export function createConsoleXtermAddon(
   };
 }
 
-export { XtermOutput, isAppendOnly } from "./XtermOutput";
+export { XtermOutput } from "./XtermOutput";
+export type { XtermOutputOptions } from "./XtermOutput";
+export { isAppendOnly, observeTerminalSize, synchronizeTerminalOutput } from "./terminalOutput";

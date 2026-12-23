@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize search icons, control styling, match counter visibility and search options.
+
 ## 0.4.0
 
 ### Added

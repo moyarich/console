@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Expose terminal synchronization and sizing utilities through the headless package entrypoint.
+
+### Added
+
+- Configure terminal creation options, container styling, automatic resizing and terminal readiness.
+- Reuse terminal sizing and output synchronization independently of React rendering.
+
+
 ## 0.4.0
 
 ### Added

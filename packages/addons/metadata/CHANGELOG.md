@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Expose a reusable metadata entry with custom source and timestamp renderers and styling.
+
 ## 0.4.0
 
 ### Added

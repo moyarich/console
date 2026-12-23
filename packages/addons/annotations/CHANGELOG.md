@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize annotation badge icons, count visibility and styling.
+
 ## 0.4.0
 
 ### Added
