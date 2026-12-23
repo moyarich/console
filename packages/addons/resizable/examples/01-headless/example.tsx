@@ -23,8 +23,11 @@ export default function Example() {
 
   function handle(axis: ConsoleResizeAxis, label: string, className: string) {
     return (
-      <button
-        type="button"
+      <div
+        role="separator"
+        tabIndex={0}
+        aria-orientation={axis === "horizontal" ? "vertical" : "horizontal"}
+        aria-valuenow={Number(axis === "horizontal" ? state.width : state.height)}
         className={`mr-resize-demo-handle ${className}${state.activeAxis === axis ? " mr-resize-demo-active" : ""}`}
         aria-label={label}
         onPointerDown={(event) => {
@@ -32,6 +35,8 @@ export default function Example() {
           if (!bounds || event.button !== 0 || pointer.current !== null) return;
           if (controller.startResize(axis, { x: event.clientX, y: event.clientY }, bounds)) {
             pointer.current = event.pointerId;
+            event.preventDefault();
+            event.currentTarget.focus();
             event.currentTarget.setPointerCapture(event.pointerId);
           }
         }}
@@ -87,9 +92,9 @@ export default function Example() {
               <span>3 messages</span>
             </header>
             <div className="mr-resize-demo-logs">
-              <div><span className="mr-resize-demo-level">LOG</span><code>Application initialized</code></div>
-              <div><span className="mr-resize-demo-level">INFO</span><code>Resize controller ready</code></div>
-              <div><span className="mr-resize-demo-level mr-resize-demo-warn">WARN</span><code>Preview mode enabled</code></div>
+              <div><span className="mr-resize-demo-level">LOG</span><span className="mr-resize-demo-message">Application initialized</span></div>
+              <div><span className="mr-resize-demo-level">INFO</span><span className="mr-resize-demo-message">Resize controller ready</span></div>
+              <div><span className="mr-resize-demo-level mr-resize-demo-warn">WARN</span><span className="mr-resize-demo-message">Preview mode enabled</span></div>
             </div>
           </div>
           {handle("horizontal", "Resize width", "mr-resize-demo-width")}
