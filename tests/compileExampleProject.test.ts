@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   compileExampleProject,
@@ -55,7 +55,12 @@ describe("runnable example project compilation", () => {
         new URL(`../packages/${path}`, import.meta.url),
         "utf8",
       );
-      const runtime = await compile("example.tsx", { "example.tsx": source });
+      const cssUrl = new URL(`../packages/${path.replace(/example\\.tsx$/, "example.css")}`, import.meta.url);
+      const files: Record<string, string> = { "example.tsx": source };
+      if (existsSync(cssUrl)) {
+        files["example.css"] = readFileSync(cssUrl, "utf8");
+      }
+      const runtime = await compile("example.tsx", files);
       expect(runtime.Component).toBeTypeOf("function");
     },
   );
