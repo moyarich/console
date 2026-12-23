@@ -2,27 +2,27 @@
 
 ## 0.4.0
 
-### Added
-
-- Export the framework-independent `createConsoleResizeController`, axis resolution and size clamping from `/headless`.
-- Provide observable resize state, drag lifecycle, keyboard resizing, programmatic resizing and host-measured constraints.
-- Export `ResizableConsoleFrame` and support custom `renderFrame`, `renderHandle`, accessible handle labels and keyboard increments.
-- Add public frame border, radius, background, grip geometry, drag target, edge inset and focus theme properties.
-- Document the controller with a runnable custom UI and editable CSS.
-
 ### Breaking changes
 
-- The diagonal corner handle is now opt-in; set `showCornerHandle: true` to restore it.
-- Replace separator line length and thickness tokens with `--mr-console-resize-grip-block-size` and `--mr-console-resize-grip-inline-size`. Use `renderHandle` for custom corner icons.
-- Frame dimensions include reserved handle gutters; use the frame border and radius tokens to style the single perimeter.
+- Diagonal resizing is now opt-in.
+- Existing separator line and corner icon theme overrides require migration to the new grip styling API.
+- Configured frame dimensions now include reserved resize handle space.
+
+### Added
+
+- Framework-independent resize controller for custom interfaces.
+- Custom resize handles, accessible labels, and configurable keyboard increments.
+- Customizable frame borders, grip appearance, and interaction targets.
 
 ### Changed
 
-- Render custom `renderHandle` content directly inside the accessible interaction target, without the default pill wrapper, geometry, background or clipping. Preserve keyboard focus indication for custom handles.
-- Delegate resize state and calculations in the React frame to the headless controller; keep DOM measurement, pointer capture and presentation in the host.
-- Use a single perimeter with CSS-only pill grips centered on the border and reserved drag gutters.
-- Use class-based selectors and public `--mr-*` / private `--_mr-*` CSS properties.
-- Respect parent widths smaller than the configured minimum.
+- Resize handles align with the frame border without covering console content.
+- Custom handles no longer inherit the default grip geometry or background.
+
+### Fixed
+
+- Respect available parent width even when it is smaller than the configured minimum.
+
 
 ## 0.3.0
 
