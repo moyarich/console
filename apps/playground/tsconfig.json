@@ -3,7 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "paths": {
       "@moyarich/console-addon-animation/headless": [
         "../../packages/addons/animation/src/headless.ts"
@@ -32,10 +34,18 @@
       "@moyarich/console-addon-selection/headless": [
         "../../packages/addons/selection/src/headless.ts"
       ],
-      "@moyarich/console": ["../../packages/console/src/index.ts"],
-      "@moyarich/console/styles.css": ["../../packages/console/src/styles.css"],
-      "@moyarich/console-core": ["../../packages/console-core/src/index.ts"],
-      "@src/*": ["./src/*"],
+      "@moyarich/console": [
+        "../../packages/console/src/index.ts"
+      ],
+      "@moyarich/console/styles.css": [
+        "../../packages/console/src/styles.css"
+      ],
+      "@moyarich/console-core": [
+        "../../packages/console-core/src/index.ts"
+      ],
+      "@src/*": [
+        "./src/*"
+      ],
       "@moyarich/console-addon-animation": [
         "../../packages/addons/animation/src/index.tsx"
       ],
@@ -92,9 +102,20 @@
       ],
       "@moyarich/console-addon-resizable/styles.css": [
         "../../packages/addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css"
+      ],
+      "@moyarich/console-addon-command-input/headless": [
+        "../../packages/addons/command-input/src/headless.ts"
+      ],
+      "@moyarich/console-addon-command-input/styles.css": [
+        "../../packages/addons/command-input/src/CommandInput.css"
+      ],
+      "@moyarich/console-addon-command-input": [
+        "../../packages/addons/command-input/src/index.ts"
       ]
     },
-    "customConditions": ["development"]
+    "customConditions": [
+      "development"
+    ]
   },
   "include": [
     "src",

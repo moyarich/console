@@ -62,6 +62,15 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-command-input/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/command-input/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
             find: "@moyarich/console-addon-annotations/headless",
             replacement: fileURLToPath(
               new URL(
@@ -207,6 +216,24 @@ const config: StorybookConfig = {
             replacement: fileURLToPath(
               new URL(
                 "../packages/addons/annotations/src/index.tsx",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-command-input/styles.css",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/command-input/src/CommandInput.css",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-command-input",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/command-input/src/index.ts",
                 import.meta.url,
               ),
             ),
