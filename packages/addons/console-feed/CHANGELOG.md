@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expose a React-free formatter through the headless package entrypoint.
+
 ### Added
 
 - Customize feed entries, severity labels, values, styling and indentation.
