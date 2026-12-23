@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-diagnostics",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "First-party console pipeline diagnostics addon for @moyarich/console hosts.",
   "license": "MIT",
   "type": "module",
