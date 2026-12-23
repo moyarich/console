@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expose terminal synchronization and sizing utilities through the headless package entrypoint.
+
 ### Added
 
 - Configure terminal creation options, container styling, automatic resizing and terminal readiness.
