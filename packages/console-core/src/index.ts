@@ -599,7 +599,7 @@ export function createConsoleAddonManager(
           throw new AggregateError(
             [error, cleanupError],
             "Console addon activation and cleanup failed.",
-            { cause: error },
+            { cause: cleanupError },
           );
         }
         throw error;
