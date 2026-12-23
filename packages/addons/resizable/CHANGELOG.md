@@ -12,6 +12,7 @@
 
 ### Changed
 
+- Render custom `renderHandle` content directly inside the accessible interaction target, without the default pill wrapper, geometry, background or clipping. Preserve keyboard focus indication for custom handles.
 - Delegate resize state and calculations in the React frame to the headless controller; keep DOM measurement, pointer capture and presentation in the host.
 - Use a single perimeter with CSS-only pill grips centered on the border and reserved drag gutters.
 - Use class-based selectors and public `--mr-*` / private `--_mr-*` CSS properties.

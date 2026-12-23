@@ -42,6 +42,19 @@ The default grips are CSS-only pills centered on the perimeter. The corner grip 
 --mr-console-resize-grip-block-size: 28px;
 ```
 
+## Custom handle content
+
+Toggle **Custom icon handles** in the example to replace the CSS pills with Lucide icons. The callback replaces the default grip markup entirely; no pill background or geometry overrides are required. The frame retains pointer capture, keyboard behavior, focus indication and accessible labels.
+
+```tsx
+renderHandle: ({ axis, active }) => {
+  const Icon = axis === "horizontal" ? GripVertical : axis === "vertical" ? GripHorizontal : MoveDiagonal2;
+  return <Icon size={14} opacity={active ? 1 : 0.65} aria-hidden="true" />;
+}
+```
+
+Return decorative, non-interactive content. Use the headless controller for complete ownership of the interactive target.
+
 ## Setup and options
 
 Create the addon with `useMemo` so React renders keep the same instance until its configuration changes. The Console activates the addon and cleans it up when it is removed or unmounted. Import the Console stylesheet; importing the addon loads its resize stylesheet automatically.

@@ -238,8 +238,14 @@
   cursor: nesw-resize;
 }
 
-.console-resize-handle:focus-visible > .console-resize-grip,
-.console-resize-corner-handle:focus-visible {
+.console-resize-handle:focus-visible > .console-resize-grip {
   outline: var(--_mr-console-resize-focus-outline);
   outline-offset: var(--_mr-console-resize-focus-offset);
+}
+
+/* Custom handle content is not constrained by the default pill geometry. */
+.console-resize-handle:focus-visible,
+.console-resize-corner-handle:focus-visible {
+  outline: var(--_mr-console-resize-focus-outline);
+  outline-offset: calc(-1 * var(--_mr-console-resize-focus-offset));
 }

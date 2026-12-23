@@ -54,7 +54,7 @@ export interface ResizableConsoleAddonOptions extends ConsoleResizeControllerOpt
   style?: CSSProperties;
   /** Show the diagonal corner grip when both axes are enabled. @default false */
   showCornerHandle?: boolean;
-  /** Render application-owned grip content for any resize handle. */
+  /** Replace default grip markup and styling. The outer accessible drag target remains owned by the frame. Return decorative, non-interactive content. */
   renderHandle?: (context: { axis: "horizontal" | "vertical" | "both"; active: boolean }) => ReactNode;
   /** Optional accessible label overrides for the handles. */
   handleLabels?: Partial<Record<"horizontal" | "vertical" | "both", string>>;
@@ -254,9 +254,11 @@ export function ResizableConsoleFrame({
         onPointerCancel={stopResize}
         onLostPointerCapture={stopResize}
       >
-        <span className="console-resize-grip" aria-hidden="true">
-          {renderHandle ? renderHandle({ axis: "horizontal", active: activeAxis === "horizontal" }) : null}
-        </span>
+        {renderHandle ? (
+          renderHandle({ axis: "horizontal", active: activeAxis === "horizontal" })
+        ) : (
+          <span className="console-resize-grip" aria-hidden="true" />
+        )}
       </div>
     );
   };
@@ -286,9 +288,11 @@ export function ResizableConsoleFrame({
         onPointerCancel={stopResize}
         onLostPointerCapture={stopResize}
       >
-        <span className="console-resize-grip" aria-hidden="true">
-          {renderHandle ? renderHandle({ axis: "vertical", active: activeAxis === "vertical" }) : null}
-        </span>
+        {renderHandle ? (
+          renderHandle({ axis: "vertical", active: activeAxis === "vertical" })
+        ) : (
+          <span className="console-resize-grip" aria-hidden="true" />
+        )}
       </div>
     );
   };

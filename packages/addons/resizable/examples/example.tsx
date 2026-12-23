@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
+import { GripVertical, GripHorizontal, MoveDiagonal2 } from "lucide-react";
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
 import {
@@ -47,6 +48,8 @@ const resizeTheme = {
 export default function ResizableConsoleExample() {
   const [direction, setDirection] = useState<ConsoleResizeDirection>("both");
 
+  const [customHandles, setCustomHandles] = useState(false);
+
   const resizableAddon = useMemo(
     () =>
       createResizableConsoleAddon({
@@ -57,8 +60,13 @@ export default function ResizableConsoleExample() {
         minHeight: 180,
         maxHeight: 600,
         style: resizeTheme,
+        showCornerHandle: customHandles,
+        renderHandle: customHandles ? ({ axis, active }) => {
+          const Icon = axis === "horizontal" ? GripVertical : axis === "vertical" ? GripHorizontal : MoveDiagonal2;
+          return <Icon size={14} opacity={active ? 1 : 0.65} aria-hidden="true" />;
+        } : undefined,
       }),
-    [direction],
+    [direction, customHandles],
   );
 
   return (
@@ -84,6 +92,11 @@ export default function ResizableConsoleExample() {
             </option>
           ))}
         </select>
+      </label>
+
+      <label style={{ display: "block", marginBottom: 12 }}>
+        <input type="checkbox" checked={customHandles} onChange={(event) => setCustomHandles(event.currentTarget.checked)} />{" "}
+        Custom icon handles
       </label>
 
       <Console
