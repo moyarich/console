@@ -60,8 +60,8 @@
   --_mr-console-resize-corner-size: var(--mr-console-resize-corner-size, var(--_mr-console-resize-handle-size));
   --_mr-console-resize-grip-inline-size: var(--mr-console-resize-grip-inline-size, 6px);
   --_mr-console-resize-grip-block-size: var(--mr-console-resize-grip-block-size, 24px);
-  --_mr-console-resize-line-length: var(--mr-console-resize-line-length, 90%);
-  --_mr-console-resize-line-thickness: var(--mr-console-resize-line-thickness, 2px);
+  --_mr-console-resize-line-length: var(--mr-console-resize-line-length, 100%);
+  --_mr-console-resize-line-thickness: var(--mr-console-resize-line-thickness, 1px);
   --_mr-console-resize-corner-radius: var(--mr-console-resize-corner-radius, 8px);
   --_mr-console-resize-corner-offset: var(--mr-console-resize-corner-offset, 0px);
   --_mr-console-resize-grip-opacity: var(--mr-console-resize-grip-opacity, 1);
@@ -160,7 +160,7 @@
   pointer-events: none;
   transition: background 120ms ease;
   border-radius: 6px;
-  opacity: 0;
+  opacity: 1;
 }
 
 .console-resize-handle[data-console-resize-axis="horizontal"]::before {
@@ -349,4 +349,19 @@
 .console-resize-corner-handle > svg {
   max-width: 100%;
   max-height: 100%;
+}
+
+/* The separator and grip share the centerline of the reserved gutter. */
+.console-resize-handle::before {
+  inset: auto;
+  border-radius: 0;
+}
+.console-resize-handle > .console-resize-grip {
+  align-self: center;
+  margin: 0;
+  border-color: var(--_mr-console-resize-separator-line-background-color);
+  background: var(--_mr-console-resize-separator-grip-background-color);
+}
+.console-resize-handle:focus-visible > .console-resize-grip {
+  outline-offset: -1px;
 }
