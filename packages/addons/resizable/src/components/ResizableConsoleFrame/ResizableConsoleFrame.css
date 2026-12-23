@@ -66,7 +66,9 @@
   --_mr-console-resize-corner-offset: var(--mr-console-resize-corner-offset, 0px);
   --_mr-console-resize-grip-opacity: var(--mr-console-resize-grip-opacity, 1);
 
-  --_mr-console-resize-edge-inset: var(--mr-console-resize-edge-inset, 0px);
+  --_mr-console-resize-edge-inset: max(0px, var(--mr-console-resize-edge-inset, 0px));
+  --_mr-console-resize-centerline: calc(var(--_mr-console-resize-edge-inset) + var(--_mr-console-resize-handle-size) / 2);
+  --_mr-console-resize-corner-icon-size: var(--mr-console-resize-corner-icon-size, 8px);
   --_mr-console-resize-focus-outline: var(--mr-console-resize-focus-outline, 2px solid Highlight);
   --_mr-console-resize-focus-offset: var(--mr-console-resize-focus-offset, 2px);
 
@@ -257,22 +259,22 @@
 
 .console-resizable-frame[data-console-resize-horizontal-edge="end"]
   > .console-resize-corner-handle {
-  right: var(--_mr-console-resize-corner-offset);
+  right: max(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)));
 }
 
 .console-resizable-frame[data-console-resize-horizontal-edge="start"]
   > .console-resize-corner-handle {
-  left: var(--_mr-console-resize-corner-offset);
+  left: max(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)));
 }
 
 .console-resizable-frame[data-console-resize-vertical-edge="end"]
   > .console-resize-corner-handle {
-  bottom: var(--_mr-console-resize-corner-offset);
+  bottom: max(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)));
 }
 
 .console-resizable-frame[data-console-resize-vertical-edge="start"]
   > .console-resize-corner-handle {
-  top: var(--_mr-console-resize-corner-offset);
+  top: max(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)));
 }
 
 .console-resizable-frame[data-console-resize-horizontal-edge="end"][data-console-resize-vertical-edge="end"]
@@ -292,9 +294,7 @@
 .console-resize-corner-handle:hover,
 .console-resize-corner-handle:focus-visible,
 .console-resize-corner-handle[data-active="true"] {
-  border: var(--_mr-console-resize-separator-grip-border);
-  background: var(--_mr-console-resize-separator-grip-background-color);
-  box-shadow: var(--_mr-console-resize-separator-grip-box-shadow);
+  color: var(--_mr-console-resize-separator-active-grip-color);
   opacity: 1;
 }
 
@@ -364,4 +364,41 @@
 }
 .console-resize-handle:focus-visible > .console-resize-grip {
   outline-offset: -1px;
+}
+
+/* Join the two separator centerlines at the corner, without crossing them. */
+.console-resize-gutter-top > .console-resize-handle[data-console-resize-axis="horizontal"] {
+  top: var(--_mr-console-resize-centerline);
+  height: auto;
+}
+.console-resize-gutter-bottom > .console-resize-handle[data-console-resize-axis="horizontal"] {
+  bottom: var(--_mr-console-resize-centerline);
+  height: auto;
+}
+.console-resize-gutter-top:not(.console-resize-gutter-bottom) > .console-resize-handle[data-console-resize-axis="horizontal"] {
+  bottom: 0;
+}
+.console-resize-gutter-left > .console-resize-handle[data-console-resize-axis="vertical"] {
+  left: var(--_mr-console-resize-centerline);
+  width: auto;
+}
+.console-resize-gutter-right > .console-resize-handle[data-console-resize-axis="vertical"] {
+  right: var(--_mr-console-resize-centerline);
+  width: auto;
+}
+.console-resize-gutter-left:not(.console-resize-gutter-right) > .console-resize-handle[data-console-resize-axis="vertical"] {
+  right: 0;
+}
+.console-resize-corner-handle {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.console-resize-corner-handle > svg {
+  width: var(--_mr-console-resize-corner-icon-size);
+  height: var(--_mr-console-resize-corner-icon-size);
+  flex-shrink: 0;
+}
+.console-resize-corner-handle:focus-visible {
+  outline-offset: calc(-1 * var(--_mr-console-resize-focus-offset));
 }
