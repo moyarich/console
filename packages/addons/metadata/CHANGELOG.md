@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose metadata formatting and a renderer-injected addon through `/headless`, independently of the default React entry wrapper.
+
+### Changed
+
+- Pass a `render(labels, context)` callback to use a custom wrapper while keeping the existing formatting logic.
+
 ## 0.3.0
 
 ### Changed

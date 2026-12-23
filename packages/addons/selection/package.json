@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-selection",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "First-party semantic output selection for @moyarich/console hosts.",
   "license": "MIT",
   "type": "module",
@@ -16,6 +16,16 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./headless": {
+      "import": {
+        "types": "./dist/headless.d.ts",
+        "default": "./dist/headless.js"
+      },
+      "require": {
+        "types": "./dist/headless.d.cts",
+        "default": "./dist/headless.cjs"
       }
     }
   },
@@ -60,5 +70,10 @@
   "engines": {
     "node": ">=22"
   },
-  "private": false
+  "private": false,
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
 }

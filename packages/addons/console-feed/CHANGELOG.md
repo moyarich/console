@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Allow an application-provided output renderer instead of the built-in React feed.
+
+### Changed
+
+- The default structured feed renderer remains available.
+
 ## 0.3.0
 
 ### Changed

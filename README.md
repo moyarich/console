@@ -96,6 +96,16 @@ Console is a family of independently installable packages. Start with `@moyarich
 | `@moyarich/console-addon-session`              | Serialize console sessions                                  |
 | `@moyarich/console-addon-xterm`                | Render output with xterm.js                                 |
 
+For custom application interfaces, controller-based addons provide a `/headless` entry point that does not import React or styles. Use the package root for the default React UI or supply your own renderer through the addon options.
+
+```ts
+import { createConsoleSearchAddon } from "@moyarich/console-addon-search/headless";
+
+const search = createConsoleSearchAddon();
+search.controller.setQuery("error");
+// Load search in a Console addon host; render controls in your own UI.
+```
+
 Core console features work without optional addons. Each addon is installed separately. See the [interactive documentation](https://moyarich.github.io/console/) for usage examples and integration guidance.
 
 ## License

@@ -6,7 +6,10 @@ import { defineConfig } from "vite";
 import { injectCssIntoJs } from "./vite-plugin/inject-css.ts";
 
 const require = createRequire(import.meta.url);
-const entry = fileURLToPath(new URL("./src/index.tsx", import.meta.url));
+const entry = {
+  index: fileURLToPath(new URL("./src/index.tsx", import.meta.url)),
+  headless: fileURLToPath(new URL("./src/headless.ts", import.meta.url)),
+};
 
 export default defineConfig({
   plugins: [injectCssIntoJs()],
@@ -26,10 +29,15 @@ export default defineConfig({
     lib: {
       entry,
       formats: ["es", "cjs"],
-      fileName: (format) => (format === "es" ? "index.js" : "index.cjs"),
+      fileName: (format, name) => `${name}.${format === "es" ? "js" : "cjs"}`,
     },
     rollupOptions: {
-      external: ["@moyarich/console-core", "react", "react/jsx-runtime"],
+      external: [
+        "@moyarich/console-core",
+        "@mdx-js/react",
+        "react",
+        "react/jsx-runtime",
+      ],
     },
   },
 });

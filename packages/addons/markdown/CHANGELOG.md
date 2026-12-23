@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose Markdown detection and a custom-renderer addon through `/headless`, without importing React or MDX UI.
+
+### Changed
+
+- **Breaking:** `@mdx-js/react` is now an optional peer dependency. Install it alongside React when using the default React Markdown renderer. Custom headless renderers need neither.
+
 ## 0.3.0
 
 ### Changed

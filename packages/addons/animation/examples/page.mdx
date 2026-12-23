@@ -28,3 +28,5 @@ Use `createConsoleAnimationAddon({ effect: "fade-slide", duration: 0.3, stagger:
 ## Reusing the React components
 
 The `TypewriterEntry` component types text character by character into the existing rendered DOM text nodes, retaining link, ANSI and custom-renderer elements. To reuse it in another React app, copy `src/components/TypewriterEntry/` and its imports from `AnimationSequence`, `getConsoleAnimationDelay`, and `types`. It uses React and `motion/react`; no global CSS is required. These shared helper dependencies currently need to be copied or replaced for standalone use.
+
+For a custom interface using the framework-independent entry point, see the [headless example](#/package-addons-animation/headless).

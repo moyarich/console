@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/console-addon-resizable",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "First-party resizable frame addon for @moyarich/console hosts.",
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,17 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./headless": {
+      "import": {
+        "types": "./dist/headless.d.ts",
+        "default": "./dist/headless.js"
+      },
+      "require": {
+        "types": "./dist/headless.d.cts",
+        "default": "./dist/headless.cjs"
+      }
+    }
   },
   "files": [
     "dist"
@@ -71,5 +81,10 @@
   "engines": {
     "node": ">=22"
   },
-  "private": false
+  "private": false,
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
 }

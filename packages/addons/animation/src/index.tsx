@@ -3,19 +3,29 @@ import {
   consoleExtensionPoints,
   type ConsoleAddon,
   type ConsoleOutputEntryDecorator,
+  type ConsoleOutputEntryDecoratorContext,
 } from "@moyarich/console-core";
 import { AnimatedEntry } from "./components/AnimatedEntry/AnimatedEntry";
 import { AnimationSequence } from "./AnimationSequence";
 import type { ConsoleAnimationOptions } from "./types";
 
-export type { ConsoleAnimationEffect, ConsoleAnimationOptions } from "./types";
-export { getConsoleAnimationDelay } from "./getConsoleAnimationDelay";
+export * from "./headless";
+export { AnimatedEntry };
 
 export const CONSOLE_ANIMATION_ADDON_ID = "@moyarich/console-addon-animation";
 
 /** Registers opt-in entry animations without replacing links, ANSI, or value renderers. */
 export function createConsoleAnimationAddon(
-  options: ConsoleAnimationOptions = {},
+  options: ConsoleAnimationOptions & {
+    renderEntry?: (
+      context: ConsoleOutputEntryDecoratorContext<ReactNode>,
+      state: {
+        id?: string;
+        completed: Set<string>;
+        sequence: AnimationSequence;
+      },
+    ) => ReactNode;
+  } = {},
 ): ConsoleAddon {
   return {
     id: CONSOLE_ANIMATION_ADDON_ID,
@@ -28,6 +38,8 @@ export function createConsoleAnimationAddon(
             context.id === undefined
               ? undefined
               : context.mode + ":" + context.id;
+          if (options.renderEntry)
+            return options.renderEntry(context, { id, completed, sequence });
           return createElement(AnimatedEntry, {
             key: id ?? context.mode + ":" + context.index,
             id,

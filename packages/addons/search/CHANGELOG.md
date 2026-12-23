@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Use a React-free `/headless` entry point for matching, navigation, inline highlight ranges and controller state. Custom panel and badge renderers, placement and keyboard shortcuts are independently configurable.
+
+### Changed
+
+- The package root still supplies the default controls and badges; use `controls: false` and `decoration: false` to disable them, or import `@moyarich/console-addon-search/headless` to avoid React and CSS entirely.
+
+### Fixed
+
+- Evaluate a query configured before addon activation, and start reverse navigation at the final match when no match is active.
+
 ## 0.3.1
 
 ### Added

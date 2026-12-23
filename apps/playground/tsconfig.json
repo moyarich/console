@@ -5,6 +5,33 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client"],
     "paths": {
+      "@moyarich/console-addon-animation/headless": [
+        "../../packages/addons/animation/src/headless.ts"
+      ],
+      "@moyarich/console-addon-annotations/headless": [
+        "../../packages/addons/annotations/src/headless.ts"
+      ],
+      "@moyarich/console-addon-filtering/headless": [
+        "../../packages/addons/filtering/src/headless.ts"
+      ],
+      "@moyarich/console-addon-markdown/headless": [
+        "../../packages/addons/markdown/src/headless.ts"
+      ],
+      "@moyarich/console-addon-metadata/headless": [
+        "../../packages/addons/metadata/src/headless.ts"
+      ],
+      "@moyarich/console-addon-process-state/headless": [
+        "../../packages/addons/process-state/src/headless.ts"
+      ],
+      "@moyarich/console-addon-resizable/headless": [
+        "../../packages/addons/resizable/src/headless.ts"
+      ],
+      "@moyarich/console-addon-search/headless": [
+        "../../packages/addons/search/src/headless.ts"
+      ],
+      "@moyarich/console-addon-selection/headless": [
+        "../../packages/addons/selection/src/headless.ts"
+      ],
       "@moyarich/console": ["../../packages/console/src/index.ts"],
       "@moyarich/console/styles.css": ["../../packages/console/src/styles.css"],
       "@moyarich/console-core": ["../../packages/console-core/src/index.ts"],

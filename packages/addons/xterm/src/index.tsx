@@ -19,7 +19,11 @@ export const xtermOutputRenderer: ConsoleOutputRenderer = {
 };
 
 export function createConsoleXtermAddon(
-  options: { locale?: string; translations?: AddonTranslations } = {},
+  options: {
+    locale?: string;
+    translations?: AddonTranslations;
+    render?: ConsoleOutputRenderer["render"];
+  } = {},
 ): ConsoleAddon {
   return {
     id: CONSOLE_XTERM_ADDON_ID,
@@ -30,7 +34,14 @@ export function createConsoleXtermAddon(
           ...xtermOutputRenderer,
           render(context) {
             if (context.mode !== "terminal") return undefined;
-            return <XtermOutput entries={context.entries} {...options} />;
+            if (options.render) return options.render(context);
+            return (
+              <XtermOutput
+                entries={context.entries}
+                locale={options.locale}
+                translations={options.translations}
+              />
+            );
           },
         },
         {

@@ -6,6 +6,8 @@ import rehypeExportToc from "@stefanprobst/rehype-extract-toc/mdx";
 import rehypeSlug from "rehype-slug";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
+import remarkDirective from "remark-directive";
+import { remarkCodePreviewEditor } from "./src/mdx/remark/remarkCodePreviewEditor.ts";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig } from "vite";
 import { sqliteSearchPlugin } from "./vite-sqlite-plugin/index.ts";
@@ -68,6 +70,8 @@ export default defineConfig({
         remarkPlugins: [
           remarkFrontmatter,
           remarkGfm,
+          remarkDirective,
+          remarkCodePreviewEditor,
           search.remark,
           [remarkMdxFrontmatter, { name: "frontmatter" }],
         ],
@@ -81,6 +85,42 @@ export default defineConfig({
     conditions: ["module", "browser", "development|production", "development"],
     dedupe: ["vscode"],
     alias: [
+      {
+        find: /^@moyarich\/console-addon-animation\/headless$/,
+        replacement: workspaceSource("addons/animation/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-annotations\/headless$/,
+        replacement: workspaceSource("addons/annotations/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-filtering\/headless$/,
+        replacement: workspaceSource("addons/filtering/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-markdown\/headless$/,
+        replacement: workspaceSource("addons/markdown/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-metadata\/headless$/,
+        replacement: workspaceSource("addons/metadata/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-process-state\/headless$/,
+        replacement: workspaceSource("addons/process-state/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-resizable\/headless$/,
+        replacement: workspaceSource("addons/resizable/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-search\/headless$/,
+        replacement: workspaceSource("addons/search/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-selection\/headless$/,
+        replacement: workspaceSource("addons/selection/src/headless.ts"),
+      },
       {
         find: "@src",
         replacement: fileURLToPath(new URL("./src", import.meta.url)),

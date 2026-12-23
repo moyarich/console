@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose resize direction and size-clamping helpers through `/headless`, export the default frame component, and accept a custom frame renderer.
+
+### Changed
+
+- The default React frame remains available and owns no console message state.
+
 ## 0.3.0
 
 ### Changed

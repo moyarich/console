@@ -3,7 +3,7 @@ import {
   type ProcessStateTranslations,
 } from "./localization";
 import { useSyncExternalStore, type CSSProperties } from "react";
-import type { ProcessStateController } from "./index";
+import type { ProcessStateController } from "./headless";
 import "./ProgressIndicator.css";
 
 export interface ConsoleProgressIndicatorOptions {

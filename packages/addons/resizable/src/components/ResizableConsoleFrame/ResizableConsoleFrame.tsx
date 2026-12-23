@@ -16,16 +16,15 @@ import {
 } from "react";
 import type { ConsoleMode } from "@moyarich/console-core";
 
-export type ConsoleResizeDirection =
-  "vertical" | "horizontal" | "both" | "block" | "inline";
-
-export type ConsoleResizeEdge = "start" | "end";
-
-export interface ConsoleResizeSize {
-  width: number;
-  height: number;
-}
-
+import {
+  resolveConsoleResizeAxes,
+  clampConsoleResizeSize,
+  type ConsoleResizeDirection,
+  type ConsoleResizeEdge,
+  type ConsoleResizeSize,
+} from "../../headless";
+export { resolveConsoleResizeAxes };
+export type { ConsoleResizeDirection, ConsoleResizeEdge, ConsoleResizeSize };
 export interface ResizableConsoleAddonOptions {
   locale?: string;
   translations?: AddonTranslations;
@@ -57,11 +56,6 @@ export interface ResizableConsoleAddonOptions {
 
 type ResizeAxis = "horizontal" | "vertical" | "both";
 
-interface ResizeAxes {
-  horizontal: boolean;
-  vertical: boolean;
-}
-
 interface ResizeDrag {
   axis: ResizeAxis;
   pointerId: number;
@@ -74,27 +68,10 @@ interface ResizeDrag {
   maxHeight: number;
 }
 
-interface ResizableConsoleFrameProps {
+export interface ResizableConsoleFrameProps {
   mode: ConsoleMode;
   options: ResizableConsoleAddonOptions;
   children: ReactNode;
-}
-
-export function resolveConsoleResizeAxes(
-  direction: ConsoleResizeDirection,
-): ResizeAxes {
-  return {
-    horizontal:
-      direction === "horizontal" ||
-      direction === "both" ||
-      direction === "inline",
-    vertical:
-      direction === "vertical" || direction === "both" || direction === "block",
-  };
-}
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(Math.max(value, min), Math.max(min, max));
 }
 
 function getCornerCursor(
@@ -247,7 +224,7 @@ export function ResizableConsoleFrame({
 
     if (drag.axis === "horizontal" || drag.axis === "both") {
       const directionMultiplier = horizontalEdge === "end" ? 1 : -1;
-      nextWidth = clamp(
+      nextWidth = clampConsoleResizeSize(
         drag.startWidth + (event.clientX - drag.startX) * directionMultiplier,
         minWidth,
         drag.maxWidth,
@@ -257,7 +234,7 @@ export function ResizableConsoleFrame({
 
     if (drag.axis === "vertical" || drag.axis === "both") {
       const directionMultiplier = verticalEdge === "end" ? 1 : -1;
-      nextHeight = clamp(
+      nextHeight = clampConsoleResizeSize(
         drag.startHeight + (event.clientY - drag.startY) * directionMultiplier,
         minHeight,
         drag.maxHeight,
@@ -295,7 +272,7 @@ export function ResizableConsoleFrame({
       const sign =
         (event.key === "ArrowRight" ? 1 : -1) *
         (horizontalEdge === "end" ? 1 : -1);
-      nextWidth = clamp(
+      nextWidth = clampConsoleResizeSize(
         bounds.width + sign * step,
         minWidth,
         Math.min(maxWidth ?? parentWidth, parentWidth),
@@ -306,7 +283,7 @@ export function ResizableConsoleFrame({
       const sign =
         (event.key === "ArrowDown" ? 1 : -1) *
         (verticalEdge === "end" ? 1 : -1);
-      nextHeight = clamp(
+      nextHeight = clampConsoleResizeSize(
         bounds.height + sign * step,
         minHeight,
         maxHeight ?? Infinity,

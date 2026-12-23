@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-xterm react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.2.0`, `@moyarich/console@^0.2.0`, `react@>=18`.
+Required peer dependencies: `@moyarich/console-core@^0.3.0`, `@moyarich/console@^0.3.0`, `react@>=18`.
 
 ## Quick start
 
@@ -27,6 +27,12 @@ const addons = [createConsoleXtermAddon()];
 ```
 
 The addon is optional and can be combined with other Console addons. Use terminal mode when passing process output.
+
+## Custom presentation
+
+Allow an application-provided output renderer instead of the built-in React xterm wrapper.
+
+The default terminal output renderer remains available.
 
 ## Learn more
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Expose a React-free `/headless` entry point for state controllers and process-control parsing. Support custom indicators and placement.
+
+### Changed
+
+- The root entry preserves the existing optional React progress indicator.
+
 ## 0.3.0
 
 ### Changed

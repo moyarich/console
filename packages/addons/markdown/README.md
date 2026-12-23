@@ -7,12 +7,12 @@ Render Markdown in Console values. Render detected GitHub Flavored Markdown insi
 ## Install
 
 ```bash
-npm install @moyarich/console @moyarich/console-addon-markdown react
+npm install @moyarich/console @moyarich/console-addon-markdown react @mdx-js/react
 ```
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.2.0`, `react@>=18`.
+Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`, `@mdx-js/react@^3.1.1` (for the default React renderer).
 
 ## Quick start
 
@@ -53,6 +53,12 @@ import { MDXProvider } from "@mdx-js/react";
 ```
 
 This is a **GFM Markdown renderer** using MDX's React component mapping, not an MDX evaluator. It does not execute arbitrary JSX in console messages.
+
+## Custom presentation
+
+Expose Markdown detection and a custom-renderer addon through `/headless`, without importing React or MDX UI.
+
+**Breaking:** `@mdx-js/react` is now an optional peer dependency. Install it alongside React when using the default React Markdown renderer. Custom headless renderers need neither.
 
 ## Learn more
 

@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 import type {
   ConsoleAnnotation,
   ConsoleAnnotationsController,
-} from "../../index";
+} from "../../headless";
 
 function useAnnotations(
   controller: ConsoleAnnotationsController,

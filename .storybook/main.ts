@@ -53,6 +53,87 @@ const config: StorybookConfig = {
         dedupe: ["vscode"],
         alias: [
           {
+            find: "@moyarich/console-addon-animation/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/animation/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-annotations/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/annotations/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-filtering/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/filtering/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-markdown/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/markdown/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-metadata/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/metadata/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-process-state/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/process-state/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-resizable/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/resizable/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-search/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/search/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
+            find: "@moyarich/console-addon-selection/headless",
+            replacement: fileURLToPath(
+              new URL(
+                "../packages/addons/selection/src/headless.ts",
+                import.meta.url,
+              ),
+            ),
+          },
+          {
             find: "@moyarich/console-addon-animation",
             replacement: fileURLToPath(
               new URL(

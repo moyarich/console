@@ -1,3 +1,12 @@
+import * as AnimationHeadless from "@moyarich/console-addon-animation/headless";
+import * as AnnotationsHeadless from "@moyarich/console-addon-annotations/headless";
+import * as FilteringHeadless from "@moyarich/console-addon-filtering/headless";
+import * as MarkdownHeadless from "@moyarich/console-addon-markdown/headless";
+import * as MetadataHeadless from "@moyarich/console-addon-metadata/headless";
+import * as ProcessStateHeadless from "@moyarich/console-addon-process-state/headless";
+import * as ResizableHeadless from "@moyarich/console-addon-resizable/headless";
+import * as SearchHeadless from "@moyarich/console-addon-search/headless";
+import * as SelectionHeadless from "@moyarich/console-addon-selection/headless";
 import * as MetadataAddonPackage from "@moyarich/console-addon-metadata";
 import * as ProcessStateAddonPackage from "@moyarich/console-addon-process-state";
 import * as AnnotationsAddonPackage from "@moyarich/console-addon-annotations";
@@ -23,6 +32,15 @@ import * as JSXRuntime from "react/jsx-runtime";
 
 /** Built-in dependencies available to all runnable playground examples. */
 export const DEFAULT_RUNTIME_MODULES: Readonly<Record<string, unknown>> = {
+  "@moyarich/console-addon-animation/headless": AnimationHeadless,
+  "@moyarich/console-addon-annotations/headless": AnnotationsHeadless,
+  "@moyarich/console-addon-filtering/headless": FilteringHeadless,
+  "@moyarich/console-addon-markdown/headless": MarkdownHeadless,
+  "@moyarich/console-addon-metadata/headless": MetadataHeadless,
+  "@moyarich/console-addon-process-state/headless": ProcessStateHeadless,
+  "@moyarich/console-addon-resizable/headless": ResizableHeadless,
+  "@moyarich/console-addon-search/headless": SearchHeadless,
+  "@moyarich/console-addon-selection/headless": SelectionHeadless,
   "@moyarich/console-addon-metadata": MetadataAddonPackage,
   "@moyarich/console-addon-process-state": ProcessStateAddonPackage,
   "@moyarich/console-addon-annotations": AnnotationsAddonPackage,
