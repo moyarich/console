@@ -2,6 +2,8 @@ import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ChevronDown } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { PageNavigation } from "../components/ui/PageNavigation/PageNavigation";
+import type { getAdjacentPages } from "../utils/getAdjacentPages";
 import { EditPageLink } from "../components/ui/EditPageLink";
 import type {
   MdxSection,
@@ -19,6 +21,7 @@ interface MdxPageProps {
   page: MdxSectionPage;
   activeOutlineId?: string;
   children: ReactNode;
+  adjacentPages?: ReturnType<typeof getAdjacentPages>;
 }
 
 interface MdxPageTocProps {
@@ -196,6 +199,7 @@ export function MdxPage({
   page,
   activeOutlineId,
   children,
+  adjacentPages,
 }: MdxPageProps) {
   const groups = findGroupPath(section.items, page.id) ?? [];
   const title = page.meta.title ?? page.label;
@@ -264,6 +268,7 @@ export function MdxPage({
           <EditPageLink repository="moyarich/console" path={page.sourcePath} />
         </footer>
       )}
+      {adjacentPages && <PageNavigation {...adjacentPages} />}
     </article>
   );
 }
