@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 ### Changed
 
-- Require Console Core 0.4.0.
+- **Breaking:** Requires Console Core 0.4.x.
 
 ## Unreleased
 
