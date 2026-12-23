@@ -136,3 +136,21 @@ describe("playground MDX sections", () => {
     expect(addons.group.items[1]?.type).toBe("group");
   });
 });
+
+it("retains source metadata for root and nested documentation pages", () => {
+  const section = createMdxSection({
+    id: "docs",
+    label: "Docs",
+    modules: {
+      "./page.mdx": { ...module("Overview"), sourcePath: "docs/page.mdx" },
+      "./01-guide/02-example/page.mdx": {
+        ...module("Example"),
+        sourcePath: "docs/01-guide/02-example/page.mdx",
+      },
+    },
+  });
+  expect(section.getPage("overview")?.sourcePath).toBe("docs/page.mdx");
+  expect(section.getPage("guide/example")?.sourcePath).toBe(
+    "docs/01-guide/02-example/page.mdx",
+  );
+});
