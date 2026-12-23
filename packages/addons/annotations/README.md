@@ -34,6 +34,21 @@ Expose a React-free `/headless` entry point for annotations, bookmarks and optio
 
 The headless entry registers no default badge or bookmark action; the React root keeps its existing defaults.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations/headless";
+
+const addon = createConsoleAnnotationsAddon();
+addon.controller.addAnnotation("message-1", { id: "bookmark" });
+```
+
+No default badge or bookmark action is registered. Supply renderDecoration or enable bookmarkAction when needed.
+
+Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

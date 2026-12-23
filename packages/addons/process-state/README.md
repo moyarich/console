@@ -34,6 +34,24 @@ Expose a React-free `/headless` entry point for state controllers and process-co
 
 The root entry preserves the existing optional React progress indicator.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state/headless";
+
+const addon = createConsoleProcessStateAddon();
+const unsubscribe = addon.controller.subscribe(() => {
+  console.log(addon.controller.getState());
+});
+// Call unsubscribe() when the consumer is disposed.
+```
+
+Supply renderIndicator for a custom progress indicator.
+
+Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

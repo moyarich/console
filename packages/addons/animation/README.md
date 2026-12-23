@@ -34,6 +34,20 @@ Expose sequencing and timing helpers through `/headless`, and allow a custom ent
 
 React and Motion are optional peers for the headless entry; install both when using the default animation wrapper.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { getConsoleAnimationDelay } from "@moyarich/console-addon-animation/headless";
+
+const delay = getConsoleAnimationDelay(2, { wait: 100, stagger: 50 });
+```
+
+The headless entry exports timing and sequencing helpers, not the React addon factory.
+
+Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

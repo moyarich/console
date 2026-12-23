@@ -105,6 +105,21 @@ Expose a React-free `/headless` entry point for filter state, predicates and con
 
 The root entry continues to provide the optional React filtering interface.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { createConsoleFilteringAddon } from "@moyarich/console-addon-filtering/headless";
+
+const addon = createConsoleFilteringAddon({ initialState: { methods: ["error"] } });
+addon.controller.setText("network");
+```
+
+Supply renderControls to provide your own controls; the controller works without a React panel.
+
+Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

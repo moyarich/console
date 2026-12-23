@@ -34,6 +34,21 @@ Expose a React-free `/headless` entry point for message selection, visible range
 
 The headless entry registers no default selection UI or action; the React root keeps its existing defaults.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection/headless";
+
+const addon = createConsoleSelectionAddon();
+addon.controller.select("message-1");
+```
+
+No default selection decoration or action is registered. Supply renderDecoration or enable messageAction when needed. Range selection uses active host data.
+
+Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

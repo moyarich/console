@@ -60,6 +60,22 @@ Expose Markdown detection and a custom-renderer addon through `/headless`, witho
 
 **Breaking:** `@mdx-js/react` is now an optional peer dependency. Install it alongside React when using the default React Markdown renderer. Custom headless renderers need neither.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown/headless";
+
+const addon = createConsoleMarkdownAddon({
+  render: (text) => text,
+});
+```
+
+The callback is a plain-text placeholder; replace it with your host's Markdown renderer and sanitize untrusted content. React and MDX are not needed for this entry.
+
+Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

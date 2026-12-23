@@ -34,6 +34,21 @@ Expose resize direction and size-clamping helpers through `/headless`, export th
 
 The default React frame remains available and owns no console message state.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { resolveConsoleResizeAxes, clampConsoleResizeSize } from "@moyarich/console-addon-resizable/headless";
+
+const axes = resolveConsoleResizeAxes("both");
+const width = clampConsoleResizeSize(500, 200, 400);
+```
+
+The headless entry exports pure resize helpers, not a frame component or addon factory.
+
+Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.

@@ -97,6 +97,22 @@ Use a React-free `/headless` entry point for matching, navigation, inline highli
 
 The package root still supplies the default controls and badges; use `controls: false` and `decoration: false` to disable them, or import `@moyarich/console-addon-search/headless` to avoid React and CSS entirely.
 
+## Headless usage (0.4.0+)
+
+Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
+
+```ts
+import { createConsoleSearchAddon } from "@moyarich/console-addon-search/headless";
+
+const addon = createConsoleSearchAddon();
+addon.controller.setQuery("error");
+// After activation, navigate matches with addon.controller.next().
+```
+
+Supply renderControls or renderDecoration for custom UI. Search uses the active host's data.
+
+Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+
 ## Learn more
 
 Explore [runnable package examples](./examples) and the [Console documentation](https://moyarich.github.io/console/) for available settings and integration patterns.
