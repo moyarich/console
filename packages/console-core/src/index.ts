@@ -240,7 +240,6 @@ class ExtensionRegistry implements ConsoleExtensionRegistry {
   private readonly registrations = new Map<string, ExtensionRegistration[]>();
   private readonly listeners = new Set<() => void>();
   private nextOrder = 0;
-  private readonly compositions = new Map<string, ConsoleExtensionComposition>();
 
   register<T>(
     point: ConsoleExtensionPoint<T>,
@@ -248,10 +247,6 @@ class ExtensionRegistry implements ConsoleExtensionRegistry {
     options: ConsoleExtensionRegistrationOptions = {},
   ): ConsoleDisposable {
     const pointId = validateIdentifier(point.id, "Extension point");
-    const composition = this.compositions.get(pointId);
-    if (composition !== undefined && composition !== point.composition) {
-      throw new Error(`Conflicting composition for extension point "${pointId}".`);
-    }
     const registrationId = options.id?.trim() || undefined;
     const priority = options.priority ?? 0;
 
@@ -283,7 +278,6 @@ class ExtensionRegistry implements ConsoleExtensionRegistry {
 
     registrations.push(registration);
     this.registrations.set(pointId, registrations);
-    this.compositions.set(pointId, point.composition);
     this.emit();
 
     return createDisposable(() => {
@@ -297,7 +291,6 @@ class ExtensionRegistry implements ConsoleExtensionRegistry {
 
       if (current.length === 0) {
         this.registrations.delete(pointId);
-        this.compositions.delete(pointId);
       }
 
       this.emit();
@@ -306,10 +299,6 @@ class ExtensionRegistry implements ConsoleExtensionRegistry {
 
   getAll<T>(point: ConsoleExtensionPoint<T>): readonly T[] {
     const pointId = validateIdentifier(point.id, "Extension point");
-    const composition = this.compositions.get(pointId);
-    if (composition !== undefined && composition !== point.composition) {
-      throw new Error(`Conflicting composition for extension point "${pointId}".`);
-    }
     const registrations = this.registrations.get(pointId) ?? [];
 
     return registrations
@@ -329,7 +318,6 @@ class ExtensionRegistry implements ConsoleExtensionRegistry {
   clear(): void {
     if (this.registrations.size === 0) return;
     this.registrations.clear();
-    this.compositions.clear();
     this.emit();
   }
 
