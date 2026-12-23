@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Selective subscriptions to console data snapshots with configurable equality.
+
+### Fixed
+
+- Complete addon and resource cleanup even when a disposal callback throws.
+- Prevent stale activation handles from unloading a newer activation.
+- Preserve activation and cleanup errors when both fail.
+
 ## 0.3.0
 
 ### Added
