@@ -33,10 +33,10 @@
     "anser": "^2.3.5"
   },
   "peerDependencies": {
-    "@moyarich/console-core": "^0.3.0"
+    "@moyarich/console-core": "^0.3.0 || ^0.4.0"
   },
   "devDependencies": {
-    "@moyarich/console-core": "0.3.0",
+    "@moyarich/console-core": "0.4.0",
     "typescript": "^5.9.2",
     "vite": "^7.1.5"
   },

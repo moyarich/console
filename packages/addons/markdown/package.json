@@ -41,12 +41,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@moyarich/console-core": "^0.3.0",
+    "@moyarich/console-core": "^0.3.0 || ^0.4.0",
     "react": ">=18",
     "@mdx-js/react": "^3.1.1"
   },
   "devDependencies": {
-    "@moyarich/console-core": "0.3.0",
+    "@moyarich/console-core": "0.4.0",
     "@types/react": "^19.1.12",
     "decode-named-character-reference": "^1.3.0",
     "hast-util-to-jsx-runtime": "^2.3.6",
