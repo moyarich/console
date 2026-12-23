@@ -8,7 +8,75 @@ description: Use the headless search addon with application-owned controls.
 
 Import the `/headless` entry point to keep search state, match navigation and inline highlights without installing the default React search panel or badges. The application owns the toolbar and subscribes to the same controller used by the Console.
 
-:::code-preview-editor{src="./example.tsx"}
-:::
+import exampleSource from "./example.tsx?raw";
+import exampleCss from "./example.css?raw";
+
+<RunnableExample source={exampleSource} sourcePath="example.tsx" files={{ "example.css": exampleCss }} />
+
+## Custom CSS
+
+The application owns these styles. Edit `example.css` in the preview or override the public `--mr-custom-search-*` variables.
+
+```css
+.mr-custom-search {
+  --_mr-search-gap: var(--mr-custom-search-gap, 0.5rem);
+  --_mr-search-height: var(--mr-custom-search-height, 2rem);
+  --_mr-search-radius: var(--mr-custom-search-radius, 0.375rem);
+  --_mr-search-border: var(--mr-custom-search-border, color-mix(in srgb, currentColor 25%, transparent));
+  --_mr-search-surface: var(--mr-custom-search-surface, Canvas);
+  --_mr-search-focus: var(--mr-custom-search-focus, Highlight);
+  display: grid;
+  gap: var(--_mr-search-gap);
+  min-inline-size: 0;
+}
+
+.mr-custom-search-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_mr-search-gap);
+  font-size: var(--mr-custom-search-font-size, 0.8125rem);
+}
+
+.mr-custom-search-toolbar :is(input, button) {
+  box-sizing: border-box;
+  min-block-size: var(--_mr-search-height);
+  border: 1px solid var(--_mr-search-border);
+  border-radius: var(--_mr-search-radius);
+  background: var(--_mr-search-surface);
+  color: inherit;
+  font: inherit;
+  padding: 0.25rem 0.625rem;
+}
+
+.mr-custom-search-toolbar input {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.mr-custom-search-toolbar button:not(:disabled) {
+  cursor: pointer;
+}
+
+.mr-custom-search-toolbar button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--_mr-search-focus) 12%, var(--_mr-search-surface));
+}
+
+.mr-custom-search-toolbar :is(input, button):focus-visible {
+  outline: 2px solid var(--_mr-search-focus);
+  outline-offset: 2px;
+}
+
+.mr-custom-search-toolbar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mr-custom-search-status {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+```
 
 The default keyboard commands can be disabled with `keyboardShortcuts: false`. Alternatively, pass `renderControls` or `renderDecoration` to register your own UI in the standard Console extension slots.
