@@ -4,6 +4,7 @@
 
 ### Added
 
+- Optional message retention and batched snapshot notifications through an event-backed buffer.
 - Transport-independent event validation and external runtime ingestion.
 - Selective subscriptions to console data snapshots with configurable equality.
 
