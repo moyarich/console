@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-resizable react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,11 +28,9 @@ const addons = [createResizableConsoleAddon()];
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
 
-## Custom presentation
+## Features and customization
 
-Expose resize direction and size-clamping helpers through `/headless`, export the default frame component, and accept a custom frame renderer.
-
-The default React frame remains available and owns no console message state.
+Resize along either axis with keyboard-accessible handles, configurable limits, and customizable grips. Use `/headless` to build your own resize interface. Diagonal resizing is opt-in in 0.4.0; see the package guide for migration details.
 
 ## Learn more
 

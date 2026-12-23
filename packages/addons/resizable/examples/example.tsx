@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
+import { GripVertical, GripHorizontal, MoveDiagonal2 } from "lucide-react";
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
 import {
@@ -7,6 +8,7 @@ import {
 } from "@moyarich/console-addon-resizable";
 
 import "@moyarich/console/styles.css";
+import "./example.css";
 
 const directions: ConsoleResizeDirection[] = [
   "vertical",
@@ -37,26 +39,17 @@ const resizeTheme = {
   "--mr-console-panel-height": "100%",
   "--mr-console-panel-min-width": "0",
   "--mr-console-panel-min-height": "0",
-  "--mr-console-resize-separator-line-background-color":
-    "light-dark(#d0d5dd, #475467)",
-  "--mr-console-resize-separator-hover-line-background-color":
-    "light-dark(#98a2b3, #667085)",
-  "--mr-console-resize-separator-active-line-background-color":
-    "light-dark(#475467, #d0d5dd)",
+  "--mr-console-resize-handle-size": "16px",
+  "--mr-console-resize-grip-inline-size": "6px",
+  "--mr-console-resize-grip-block-size": "28px",
   "--mr-console-resize-separator-grip-color": "light-dark(#667085, #98a2b3)",
-  "--mr-console-resize-separator-active-grip-color":
-    "light-dark(#344054, #eaecf0)",
-  "--mr-console-resize-separator-grip-border":
-    "1px solid light-dark(#d0d5dd, #475467)",
-  "--mr-console-resize-separator-grip-background-color":
-    "light-dark(#ffffff, #1d2939)",
-  "--mr-console-resize-separator-grip-border-radius": "999px",
-  "--mr-console-resize-separator-grip-box-shadow":
-    "0 2px 8px rgb(16 24 40 / 0.14)",
+  "--mr-console-resize-separator-active-grip-color": "light-dark(#344054, #eaecf0)",
 } as CSSProperties;
 
 export default function ResizableConsoleExample() {
   const [direction, setDirection] = useState<ConsoleResizeDirection>("both");
+
+  const [customHandles, setCustomHandles] = useState(false);
 
   const resizableAddon = useMemo(
     () =>
@@ -68,20 +61,18 @@ export default function ResizableConsoleExample() {
         minHeight: 180,
         maxHeight: 600,
         style: resizeTheme,
+        showCornerHandle: customHandles,
+        renderHandle: customHandles ? ({ axis, active }) => {
+          const Icon = axis === "horizontal" ? GripVertical : axis === "vertical" ? GripHorizontal : MoveDiagonal2;
+          return <Icon size={14} opacity={active ? 1 : 0.65} aria-hidden="true" />;
+        } : undefined,
       }),
-    [direction],
+    [direction, customHandles],
   );
 
   return (
-    <div style={{ width: "100%", minWidth: 0 }}>
-      <label
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 8,
-          marginBottom: 12,
-        }}
-      >
+    <div className="mr-resize-overview">
+      <label className="mr-resize-overview-control">
         Resize direction
         <select
           value={direction}
@@ -97,6 +88,12 @@ export default function ResizableConsoleExample() {
         </select>
       </label>
 
+      <label className="mr-resize-overview-control">
+        <input type="checkbox" checked={customHandles} onChange={(event) => setCustomHandles(event.currentTarget.checked)} />{" "}
+        Custom icon handles
+      </label>
+
+      <div style={{ width: "100%", minWidth: 0 }}>
       <Console
         messages={messages}
         addons={[resizableAddon]}
@@ -104,6 +101,7 @@ export default function ResizableConsoleExample() {
         title="Resizable console"
         subtitle="Resize handles inherit the playground color scheme."
       />
+      </div>
     </div>
   );
 }

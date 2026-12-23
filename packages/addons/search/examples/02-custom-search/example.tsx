@@ -1,3 +1,4 @@
+import "./example.css";
 import { useState, useSyncExternalStore } from "react";
 import { Console } from "@moyarich/console";
 import { createConsoleSearchAddon } from "@moyarich/console-addon-search/headless";
@@ -18,16 +19,8 @@ export default function Example() {
     controller.getState,
   );
   return (
-    <div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          flexWrap: "wrap",
-          marginBottom: 8,
-        }}
-      >
+    <div className="mr-custom-search">
+      <div className="mr-custom-search-toolbar">
         <input
           type="search"
           aria-label="Search build output"
@@ -49,7 +42,9 @@ export default function Example() {
         >
           Next
         </button>
-        <span role="status">{state.matches.length} matches</span>
+        <span className="mr-custom-search-status" role="status">
+          {state.matches.length} matches
+        </span>
       </div>
       <Console messages={messages} addons={[addon]} />
     </div>

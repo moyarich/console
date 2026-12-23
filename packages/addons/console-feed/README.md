@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-console-feed react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `@moyarich/console@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,11 +28,9 @@ const addons = [createConsoleFeedAddon()];
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
 
-## Custom presentation
+## Features and customization
 
-Allow an application-provided output renderer instead of the built-in React feed.
-
-The default structured feed renderer remains available.
+Display structured output with severity labels using the built-in feed or your own output renderer.
 
 ## Learn more
 

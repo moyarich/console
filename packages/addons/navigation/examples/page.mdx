@@ -7,8 +7,9 @@ description: Stable-ID navigation for important structured Console messages.
 # @moyarich/console-addon-navigation
 
 import source from "./example.tsx?raw";
+import styles from "./example.css?raw";
 
-<RunnableExample source={source} sourcePath="example.tsx" />
+<RunnableExample source={source} sourcePath="example.tsx" files={{ "example.css": styles }} />
 
 Navigation traverses the current visible/filtered set and scrolls targets through the existing viewport service.
 

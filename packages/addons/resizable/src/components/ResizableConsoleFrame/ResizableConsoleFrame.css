@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Resizable console addon
-   ========================================================================== */
-
+/* Resize controls share a single perimeter, with hit areas outside content. */
 .console-resizable-frame,
 .console-resizable-frame *,
 .console-resizable-frame *::before,
@@ -10,287 +7,245 @@
 }
 
 .console-resizable-frame {
-  --_mr-console-resize-color-scheme: var(
-    --mr-console-resize-color-scheme,
-    var(
-      --mr-console-panel-color-scheme,
-      var(--mr-console-color-scheme, inherit)
-    )
-  );
-  --_mr-console-resize-separator-line-background-color: var(
-    --mr-console-resize-separator-line-background-color,
-    color-mix(in oklab, currentColor 18%, transparent)
-  );
-  --_mr-console-resize-separator-hover-line-background-color: var(
-    --mr-console-resize-separator-hover-line-background-color,
-    color-mix(in oklab, currentColor 38%, transparent)
-  );
-  --_mr-console-resize-separator-active-line-background-color: var(
-    --mr-console-resize-separator-active-line-background-color,
-    light-dark(#635bff, #8b83ff)
-  );
-  --_mr-console-resize-separator-grip-color: var(
-    --mr-console-resize-separator-grip-color,
-    color-mix(in oklab, currentColor 58%, transparent)
-  );
-  --_mr-console-resize-separator-active-grip-color: var(
-    --mr-console-resize-separator-active-grip-color,
-    light-dark(#635bff, #8b83ff)
-  );
-  --_mr-console-resize-separator-grip-border: var(
-    --mr-console-resize-separator-grip-border,
-    1px solid color-mix(in oklab, currentColor 18%, transparent)
-  );
-  --_mr-console-resize-separator-grip-background-color: var(
-    --mr-console-resize-separator-grip-background-color,
-    light-dark(
-      color-mix(in oklab, white 96%, currentColor 4%),
-      color-mix(in oklab, #111113 94%, currentColor 6%)
-    )
-  );
-  --_mr-console-resize-separator-grip-border-radius: var(
-    --mr-console-resize-separator-grip-border-radius,
-    999px
-  );
-  --_mr-console-resize-separator-grip-box-shadow: var(
-    --mr-console-resize-separator-grip-box-shadow,
-    0 4px 14px color-mix(in oklab, currentColor 14%, transparent)
-  );
-  --_mr-console-resize-handle-size: var(--mr-console-resize-handle-size, 10px);
-  --_mr-console-resize-corner-size: var(--mr-console-resize-corner-size, 28px);
+  --_mr-console-resize-color-scheme: var(--mr-console-resize-color-scheme, var(--mr-console-panel-color-scheme, var(--mr-console-color-scheme, inherit)));
+  --_mr-console-resize-handle-size: var(--mr-console-resize-handle-size, 16px);
+  --_mr-console-resize-grip-inline-size: var(--mr-console-resize-grip-inline-size, 6px);
+  --_mr-console-resize-grip-block-size: var(--mr-console-resize-grip-block-size, 28px);
+  --_mr-console-resize-separator-grip-color: var(--mr-console-resize-separator-grip-color, color-mix(in oklab, currentColor 45%, transparent));
+  --_mr-console-resize-separator-active-grip-color: var(--mr-console-resize-separator-active-grip-color, currentColor);
+  --_mr-console-resize-separator-grip-background-color: var(--mr-console-resize-separator-grip-background-color, var(--_mr-console-resize-separator-grip-color));
+  --_mr-console-resize-separator-grip-border: var(--mr-console-resize-separator-grip-border, none);
+  --_mr-console-resize-separator-grip-border-radius: var(--mr-console-resize-separator-grip-border-radius, 999px);
+  --_mr-console-resize-separator-grip-box-shadow: var(--mr-console-resize-separator-grip-box-shadow, none);
+  --_mr-console-resize-grip-opacity: var(--mr-console-resize-grip-opacity, 1);
+  --_mr-console-resize-frame-border: var(--mr-console-resize-frame-border, var(--mr-console-panel-border, 1px solid color-mix(in oklab, currentColor 18%, transparent)));
+  --_mr-console-resize-frame-radius: var(--mr-console-resize-frame-radius, var(--mr-console-panel-border-radius, 16px));
+  --_mr-console-resize-frame-background: var(--mr-console-resize-frame-background, var(--mr-console-panel-background-color, light-dark(#f5f5f5, #18181b)));
+  --_mr-console-resize-edge-inset: max(0px, var(--mr-console-resize-edge-inset, 0px));
+  --_mr-console-resize-centerline: calc(var(--_mr-console-resize-edge-inset) + var(--_mr-console-resize-handle-size) / 2);
+  --_mr-console-resize-corner-size: var(--mr-console-resize-corner-size, 16px);
+  --_mr-console-resize-corner-radius: var(--mr-console-resize-corner-radius, 8px);
+  --_mr-console-resize-corner-offset: var(--mr-console-resize-corner-offset, 0px);
+  --_mr-console-resize-focus-outline: var(--mr-console-resize-focus-outline, 2px solid Highlight);
+  --_mr-console-resize-focus-offset: var(--mr-console-resize-focus-offset, 2px);
+  --_mr-console-resize-gutter-top: 0px;
+  --_mr-console-resize-gutter-right: 0px;
+  --_mr-console-resize-gutter-bottom: 0px;
+  --_mr-console-resize-gutter-left: 0px;
+  --_mr-console-resize-border-top: 0px;
+  --_mr-console-resize-border-right: 0px;
+  --_mr-console-resize-border-bottom: 0px;
+  --_mr-console-resize-border-left: 0px;
 
-  color-scheme: var(--_mr-console-resize-color-scheme);
   position: relative;
+  isolation: isolate;
   display: flex;
+  color-scheme: var(--_mr-console-resize-color-scheme);
   width: 100%;
   max-width: 100%;
   min-width: 0;
   height: 100%;
   max-height: 100%;
   min-height: 0;
+  padding: var(--_mr-console-resize-gutter-top) var(--_mr-console-resize-gutter-right) var(--_mr-console-resize-gutter-bottom) var(--_mr-console-resize-gutter-left);
 }
 
-.console-resizable-frame[data-console-resize-direction="horizontal"],
-.console-resizable-frame[data-console-resize-direction="inline"],
-.console-resizable-frame[data-console-resize-direction="both"] {
+.console-resize-width {
   width: var(--_mr-console-resizable-width);
   min-width: min(100%, var(--_mr-console-resizable-min-width));
   max-width: min(100%, var(--_mr-console-resizable-max-width));
 }
 
-.console-resizable-frame[data-console-resize-direction="vertical"],
-.console-resizable-frame[data-console-resize-direction="block"],
-.console-resizable-frame[data-console-resize-direction="both"] {
+.console-resize-height {
   height: var(--_mr-console-resizable-height);
   min-height: min(100%, var(--_mr-console-resizable-min-height));
   max-height: min(100%, var(--_mr-console-resizable-max-height));
 }
 
-.console-resizable-frame-content {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
+.console-resizable-frame.console-resize-gutter-top {
+  --_mr-console-resize-gutter-top: calc(var(--_mr-console-resize-handle-size) + var(--_mr-console-resize-edge-inset));
+  --_mr-console-resize-border-top: var(--_mr-console-resize-centerline);
 }
 
-.console-resize-handle {
+.console-resizable-frame.console-resize-gutter-right {
+  --_mr-console-resize-gutter-right: calc(var(--_mr-console-resize-handle-size) + var(--_mr-console-resize-edge-inset));
+  --_mr-console-resize-border-right: var(--_mr-console-resize-centerline);
+}
+
+.console-resizable-frame.console-resize-gutter-bottom {
+  --_mr-console-resize-gutter-bottom: calc(var(--_mr-console-resize-handle-size) + var(--_mr-console-resize-edge-inset));
+  --_mr-console-resize-border-bottom: var(--_mr-console-resize-centerline);
+}
+
+.console-resizable-frame.console-resize-gutter-left {
+  --_mr-console-resize-gutter-left: calc(var(--_mr-console-resize-handle-size) + var(--_mr-console-resize-edge-inset));
+  --_mr-console-resize-border-left: var(--_mr-console-resize-centerline);
+}
+
+.console-resizable-frame::before {
+  content: "";
   position: absolute;
-  z-index: 3;
+  inset: var(--_mr-console-resize-border-top) var(--_mr-console-resize-border-right) var(--_mr-console-resize-border-bottom) var(--_mr-console-resize-border-left);
+  border-radius: var(--_mr-console-resize-frame-radius);
+  background: var(--_mr-console-resize-frame-background);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.console-resizable-frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--_mr-console-resize-border-top) var(--_mr-console-resize-border-right) var(--_mr-console-resize-border-bottom) var(--_mr-console-resize-border-left);
+  border: var(--_mr-console-resize-frame-border);
+  border-radius: var(--_mr-console-resize-frame-radius);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.console-resizable-frame-content {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--_mr-console-resize-frame-radius);
+}
+
+.console-resizable-frame-content > .console-panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+.console-resize-handle,
+.console-resize-corner-handle {
+  position: absolute;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--_mr-console-resize-separator-grip-color);
-  outline: none;
   touch-action: none;
+  outline: none;
 }
 
-.console-resize-handle[data-console-resize-axis="horizontal"] {
-  top: 0;
+.console-resize-handle-horizontal {
+  top: var(--_mr-console-resize-gutter-top);
+  bottom: var(--_mr-console-resize-gutter-bottom);
   width: var(--_mr-console-resize-handle-size);
-  height: 100%;
   cursor: col-resize;
 }
 
-.console-resizable-frame[data-console-resize-horizontal-edge="end"]
-  > .console-resize-handle[data-console-resize-axis="horizontal"] {
-  right: calc(var(--_mr-console-resize-handle-size) / -2);
-}
-
-.console-resizable-frame[data-console-resize-horizontal-edge="start"]
-  > .console-resize-handle[data-console-resize-axis="horizontal"] {
-  left: calc(var(--_mr-console-resize-handle-size) / -2);
-}
-
-.console-resize-handle[data-console-resize-axis="vertical"] {
-  left: 0;
-  width: 100%;
+.console-resize-handle-vertical {
+  left: var(--_mr-console-resize-gutter-left);
+  right: var(--_mr-console-resize-gutter-right);
   height: var(--_mr-console-resize-handle-size);
   cursor: row-resize;
 }
 
-.console-resizable-frame[data-console-resize-vertical-edge="end"]
-  > .console-resize-handle[data-console-resize-axis="vertical"] {
-  bottom: calc(var(--_mr-console-resize-handle-size) / -2);
+.console-resize-gutter-right > .console-resize-handle-horizontal {
+  right: var(--_mr-console-resize-edge-inset);
 }
 
-.console-resizable-frame[data-console-resize-vertical-edge="start"]
-  > .console-resize-handle[data-console-resize-axis="vertical"] {
-  top: calc(var(--_mr-console-resize-handle-size) / -2);
+.console-resize-gutter-left > .console-resize-handle-horizontal {
+  left: var(--_mr-console-resize-edge-inset);
 }
 
-.console-resize-handle::before {
-  position: absolute;
-  background: var(--_mr-console-resize-separator-line-background-color);
-  content: "";
-  pointer-events: none;
-  transition: background 120ms ease;
-  margin-top: -1px;
-  border-radius: 6px;
-  opacity: 0;
+.console-resize-gutter-top > .console-resize-handle-vertical {
+  top: var(--_mr-console-resize-edge-inset);
 }
 
-.console-resize-handle[data-console-resize-axis="horizontal"]::before {
-  width: 5px;
-  height: 90%;
-}
-
-.console-resize-handle[data-console-resize-axis="vertical"]::before {
-  width: 90%;
-  height: 5px;
-}
-
-.console-resize-handle:hover::before,
-.console-resize-handle:focus-visible::before {
-  background: var(--_mr-console-resize-separator-hover-line-background-color);
-  opacity: 1;
-}
-
-.console-resize-handle[data-active="true"]::before {
-  background: var(--_mr-console-resize-separator-active-line-background-color);
+.console-resize-gutter-bottom > .console-resize-handle-vertical {
+  bottom: var(--_mr-console-resize-edge-inset);
 }
 
 .console-resize-grip {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid transparent;
-  border-radius: var(--_mr-console-resize-separator-grip-border-radius);
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  opacity: 0.55;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
   pointer-events: none;
-  transition:
-    opacity 120ms ease,
-    background 120ms ease,
-    border-color 120ms ease,
-    box-shadow 120ms ease,
-    color 120ms ease;
+  background: var(--_mr-console-resize-separator-grip-background-color);
+  border: var(--_mr-console-resize-separator-grip-border);
+  border-radius: var(--_mr-console-resize-separator-grip-border-radius);
+  box-shadow: var(--_mr-console-resize-separator-grip-box-shadow);
+  opacity: var(--_mr-console-resize-grip-opacity);
 }
 
-.console-resize-handle[data-console-resize-axis="horizontal"]
-  > .console-resize-grip {
-  width: 22px;
-  height: 34px;
+.console-resize-handle-horizontal > .console-resize-grip {
+  width: var(--_mr-console-resize-grip-inline-size);
+  height: var(--_mr-console-resize-grip-block-size);
 }
 
-.console-resize-handle[data-console-resize-axis="vertical"]
-  > .console-resize-grip {
-  width: 34px;
-  height: 22px;
+.console-resize-handle-vertical > .console-resize-grip {
+  width: var(--_mr-console-resize-grip-block-size);
+  height: var(--_mr-console-resize-grip-inline-size);
 }
 
 .console-resize-handle:hover > .console-resize-grip,
 .console-resize-handle:focus-visible > .console-resize-grip,
-.console-resize-handle[data-active="true"] > .console-resize-grip {
-  border: var(--_mr-console-resize-separator-grip-border);
-  background: var(--_mr-console-resize-separator-grip-background-color);
-  box-shadow: var(--_mr-console-resize-separator-grip-box-shadow);
-  opacity: 1;
-}
-
-.console-resize-handle[data-active="true"] > .console-resize-grip {
-  color: var(--_mr-console-resize-separator-active-grip-color);
+.console-resize-active > .console-resize-grip {
+  background: var(--_mr-console-resize-separator-active-grip-color);
 }
 
 .console-resize-corner-handle {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  width: var(--_mr-console-resize-corner-size);
-  height: var(--_mr-console-resize-corner-size);
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  box-shadow: none;
-  color: var(--_mr-console-resize-separator-grip-color);
-  opacity: 0.65;
-  outline: none;
-  touch-action: none;
-  transition:
-    opacity 120ms ease,
-    background 120ms ease,
-    border-color 120ms ease,
-    box-shadow 120ms ease,
-    color 120ms ease;
+  width: min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size));
+  height: min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size));
 }
 
-.console-resizable-frame[data-console-resize-horizontal-edge="end"]
-  > .console-resize-corner-handle {
-  right: -4px;
+.console-resize-gutter-top > .console-resize-corner-handle {
+  top: clamp(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)), var(--_mr-console-resize-edge-inset));
 }
 
-.console-resizable-frame[data-console-resize-horizontal-edge="start"]
-  > .console-resize-corner-handle {
-  left: -4px;
+.console-resize-gutter-right > .console-resize-corner-handle {
+  right: clamp(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)), var(--_mr-console-resize-edge-inset));
 }
 
-.console-resizable-frame[data-console-resize-vertical-edge="end"]
-  > .console-resize-corner-handle {
-  bottom: -4px;
+.console-resize-gutter-bottom > .console-resize-corner-handle {
+  bottom: clamp(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)), var(--_mr-console-resize-edge-inset));
 }
 
-.console-resizable-frame[data-console-resize-vertical-edge="start"]
-  > .console-resize-corner-handle {
-  top: -4px;
+.console-resize-gutter-left > .console-resize-corner-handle {
+  left: clamp(0px, calc(var(--_mr-console-resize-centerline) - min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size)) / 2 + var(--_mr-console-resize-corner-offset)), var(--_mr-console-resize-edge-inset));
 }
 
-.console-resizable-frame[data-console-resize-horizontal-edge="end"][data-console-resize-vertical-edge="end"]
-  > .console-resize-corner-handle,
-.console-resizable-frame[data-console-resize-horizontal-edge="start"][data-console-resize-vertical-edge="start"]
-  > .console-resize-corner-handle {
+.console-resize-corner-grip {
+  width: var(--_mr-console-resize-grip-inline-size);
+  height: var(--_mr-console-resize-grip-inline-size);
+  border-radius: var(--_mr-console-resize-corner-radius);
+  background: var(--_mr-console-resize-separator-grip-background-color);
+  pointer-events: none;
+}
+
+.console-resize-corner-handle:hover > .console-resize-corner-grip,
+.console-resize-active > .console-resize-corner-grip {
+  background: var(--_mr-console-resize-separator-active-grip-color);
+}
+
+.console-resize-gutter-right.console-resize-gutter-bottom > .console-resize-corner-handle,
+.console-resize-gutter-left.console-resize-gutter-top > .console-resize-corner-handle {
   cursor: nwse-resize;
 }
 
-.console-resizable-frame[data-console-resize-horizontal-edge="end"][data-console-resize-vertical-edge="start"]
-  > .console-resize-corner-handle,
-.console-resizable-frame[data-console-resize-horizontal-edge="start"][data-console-resize-vertical-edge="end"]
-  > .console-resize-corner-handle {
+.console-resize-gutter-right.console-resize-gutter-top > .console-resize-corner-handle,
+.console-resize-gutter-left.console-resize-gutter-bottom > .console-resize-corner-handle {
   cursor: nesw-resize;
 }
 
-.console-resize-corner-handle:hover,
-.console-resize-corner-handle:focus-visible,
-.console-resize-corner-handle[data-active="true"] {
-  border: var(--_mr-console-resize-separator-grip-border);
-  background: var(--_mr-console-resize-separator-grip-background-color);
-  box-shadow: var(--_mr-console-resize-separator-grip-box-shadow);
-  opacity: 1;
+.console-resize-handle:focus-visible > .console-resize-grip {
+  outline: var(--_mr-console-resize-focus-outline);
+  outline-offset: var(--_mr-console-resize-focus-offset);
 }
 
-.console-resize-corner-handle[data-active="true"] {
-  color: var(--_mr-console-resize-separator-active-grip-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .console-resize-handle::before,
-  .console-resize-grip,
-  .console-resize-corner-handle {
-    transition: none;
-  }
+/* Custom handle content is not constrained by the default pill geometry. */
+.console-resize-handle:focus-visible,
+.console-resize-corner-handle:focus-visible {
+  outline: var(--_mr-console-resize-focus-outline);
+  outline-offset: calc(-1 * var(--_mr-console-resize-focus-offset));
 }

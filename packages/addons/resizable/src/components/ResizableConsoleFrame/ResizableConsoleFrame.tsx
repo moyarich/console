@@ -3,12 +3,12 @@ import {
   type AddonTranslations,
 } from "../../localization";
 import "./ResizableConsoleFrame.css";
-import { GripHorizontal, GripVertical, MoveDiagonal2 } from "lucide-react";
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type PointerEvent,
   type KeyboardEvent,
@@ -18,14 +18,16 @@ import type { ConsoleMode } from "@moyarich/console-core";
 
 import {
   resolveConsoleResizeAxes,
-  clampConsoleResizeSize,
+  createConsoleResizeController,
+  type ConsoleResizeControllerOptions,
+  type ConsoleResizeAxis,
   type ConsoleResizeDirection,
   type ConsoleResizeEdge,
   type ConsoleResizeSize,
 } from "../../headless";
 export { resolveConsoleResizeAxes };
 export type { ConsoleResizeDirection, ConsoleResizeEdge, ConsoleResizeSize };
-export interface ResizableConsoleAddonOptions {
+export interface ResizableConsoleAddonOptions extends ConsoleResizeControllerOptions {
   locale?: string;
   translations?: AddonTranslations;
   /** Resize axis. Logical block/inline map to vertical/horizontal in the default writing mode. @default "both" */
@@ -50,22 +52,25 @@ export interface ResizableConsoleAddonOptions {
   className?: string;
   /** Additional inline styles and CSS custom-property overrides applied to the addon-owned frame. */
   style?: CSSProperties;
+  /** Show the diagonal corner grip when both axes are enabled. @default false */
+  showCornerHandle?: boolean;
+  /** Replace default grip markup and styling. The outer accessible drag target remains owned by the frame. Return decorative, non-interactive content. */
+  renderHandle?: (context: { axis: "horizontal" | "vertical" | "both"; active: boolean }) => ReactNode;
+  /** Optional accessible label overrides for the handles. */
+  handleLabels?: Partial<Record<"horizontal" | "vertical" | "both", string>>;
+  /** Arrow-key resize increment in px. @default 10 */
+  keyboardStep?: number;
+  /** Shift-arrow resize increment in px. @default 50 */
+  keyboardShiftStep?: number;
   /** Called whenever a drag updates the rendered frame size. */
   onResize?: (size: ConsoleResizeSize) => void;
 }
 
-type ResizeAxis = "horizontal" | "vertical" | "both";
+type ResizeAxis = ConsoleResizeAxis;
 
 interface ResizeDrag {
-  axis: ResizeAxis;
   pointerId: number;
   target: HTMLElement;
-  startX: number;
-  startY: number;
-  startWidth: number;
-  startHeight: number;
-  maxWidth: number;
-  maxHeight: number;
 }
 
 export interface ResizableConsoleFrameProps {
@@ -92,8 +97,6 @@ export function ResizableConsoleFrame({
 }: ResizableConsoleFrameProps) {
   const {
     direction = "both",
-    defaultWidth = 720,
-    defaultHeight = 300,
     minWidth = 320,
     minHeight = 180,
     maxWidth,
@@ -102,9 +105,11 @@ export function ResizableConsoleFrame({
     verticalEdge = "end",
     className = "",
     style,
-    onResize,
     locale = "en",
     translations,
+    renderHandle,
+    showCornerHandle = false,
+    handleLabels,
   } = options;
   const labels = resolveAddonMessages(locale, translations);
   const axes = resolveConsoleResizeAxes(direction);
@@ -113,9 +118,16 @@ export function ResizableConsoleFrame({
   const bodyStyleRef = useRef<{ cursor: string; userSelect: string } | null>(
     null,
   );
-  const [width, setWidth] = useState<number | string>(defaultWidth);
-  const [height, setHeight] = useState<number | string>(defaultHeight);
-  const [activeAxis, setActiveAxis] = useState<ResizeAxis | null>(null);
+  const [controller] = useState(() => createConsoleResizeController(options));
+  const { width, height, activeAxis } = useSyncExternalStore(
+    controller.subscribe,
+    controller.getState,
+    controller.getState,
+  );
+
+  useEffect(() => {
+    controller.configure(options);
+  }, [controller, options]);
 
   const restoreBodyStyles = useCallback(() => {
     if (typeof document === "undefined" || !bodyStyleRef.current) {
@@ -131,39 +143,30 @@ export function ResizableConsoleFrame({
     (event?: PointerEvent<HTMLElement>) => {
       const drag = dragRef.current;
 
-      if (
-        drag &&
-        event &&
-        drag.pointerId === event.pointerId &&
-        drag.target.hasPointerCapture(event.pointerId)
-      ) {
-        drag.target.releasePointerCapture(event.pointerId);
+      if (event && drag?.pointerId !== event.pointerId) return;
+      if (drag?.target.hasPointerCapture(drag.pointerId)) {
+        drag.target.releasePointerCapture(drag.pointerId);
       }
 
       dragRef.current = null;
-      setActiveAxis(null);
+      controller.endResize();
       restoreBodyStyles();
     },
-    [restoreBodyStyles],
+    [controller, restoreBodyStyles],
   );
 
   useEffect(
     () => () => {
       dragRef.current = null;
+      controller.endResize();
       restoreBodyStyles();
     },
-    [restoreBodyStyles],
+    [controller, restoreBodyStyles],
   );
 
   useEffect(() => {
-    if (!dragRef.current) {
-      return;
-    }
-
-    dragRef.current = null;
-    setActiveAxis(null);
-    restoreBodyStyles();
-  }, [direction, restoreBodyStyles]);
+    stopResize();
+  }, [direction, horizontalEdge, verticalEdge, stopResize]);
 
   const startResize = (event: PointerEvent<HTMLElement>, axis: ResizeAxis) => {
     event.preventDefault();
@@ -174,27 +177,14 @@ export function ResizableConsoleFrame({
     }
 
     const bounds = frame.getBoundingClientRect();
-    const parentBounds = frame.parentElement?.getBoundingClientRect();
-    const parentMaxWidth = parentBounds?.width ?? Number.POSITIVE_INFINITY;
-    const resolvedMaxWidth = Math.min(
-      maxWidth ?? parentMaxWidth,
-      parentMaxWidth,
-    );
-    const resolvedMaxHeight = maxHeight ?? Number.POSITIVE_INFINITY;
+    if (!controller.startResize(axis, { x: event.clientX, y: event.clientY }, {
+      width: bounds.width,
+      height: bounds.height,
+      parentWidth: frame.parentElement?.getBoundingClientRect().width,
+    })) return;
 
     event.currentTarget.setPointerCapture(event.pointerId);
-    dragRef.current = {
-      axis,
-      pointerId: event.pointerId,
-      target: event.currentTarget,
-      startX: event.clientX,
-      startY: event.clientY,
-      startWidth: bounds.width,
-      startHeight: bounds.height,
-      maxWidth: resolvedMaxWidth,
-      maxHeight: resolvedMaxHeight,
-    };
-    setActiveAxis(axis);
+    dragRef.current = { pointerId: event.pointerId, target: event.currentTarget };
 
     if (typeof document !== "undefined") {
       bodyStyleRef.current = {
@@ -219,78 +209,24 @@ export function ResizableConsoleFrame({
       return;
     }
 
-    let nextWidth = drag.startWidth;
-    let nextHeight = drag.startHeight;
-
-    if (drag.axis === "horizontal" || drag.axis === "both") {
-      const directionMultiplier = horizontalEdge === "end" ? 1 : -1;
-      nextWidth = clampConsoleResizeSize(
-        drag.startWidth + (event.clientX - drag.startX) * directionMultiplier,
-        minWidth,
-        drag.maxWidth,
-      );
-      setWidth(nextWidth);
-    }
-
-    if (drag.axis === "vertical" || drag.axis === "both") {
-      const directionMultiplier = verticalEdge === "end" ? 1 : -1;
-      nextHeight = clampConsoleResizeSize(
-        drag.startHeight + (event.clientY - drag.startY) * directionMultiplier,
-        minHeight,
-        drag.maxHeight,
-      );
-      setHeight(nextHeight);
-    }
-
-    onResize?.({
-      width: nextWidth,
-      height: nextHeight,
-    });
+    controller.moveResize({ x: event.clientX, y: event.clientY });
   };
 
   const resizeWithKeyboard = (
     event: KeyboardEvent<HTMLElement>,
     axis: ResizeAxis,
   ) => {
-    const horizontal =
-      axis !== "vertical" &&
-      (event.key === "ArrowLeft" || event.key === "ArrowRight");
-    const vertical =
-      axis !== "horizontal" &&
-      (event.key === "ArrowUp" || event.key === "ArrowDown");
     const frame = frameRef.current;
-    if (!frame || (!horizontal && !vertical)) return;
-    event.preventDefault();
-    event.stopPropagation();
+    if (!frame) return;
     const bounds = frame.getBoundingClientRect();
-    const parentWidth =
-      frame.parentElement?.getBoundingClientRect().width ?? Infinity;
-    const step = event.shiftKey ? 50 : 10;
-    let nextWidth = bounds.width;
-    let nextHeight = bounds.height;
-    if (horizontal) {
-      const sign =
-        (event.key === "ArrowRight" ? 1 : -1) *
-        (horizontalEdge === "end" ? 1 : -1);
-      nextWidth = clampConsoleResizeSize(
-        bounds.width + sign * step,
-        minWidth,
-        Math.min(maxWidth ?? parentWidth, parentWidth),
-      );
-      setWidth(nextWidth);
+    if (controller.resizeWithKeyboard(axis, event.key, event.shiftKey, {
+      width: bounds.width,
+      height: bounds.height,
+      parentWidth: frame.parentElement?.getBoundingClientRect().width,
+    })) {
+      event.preventDefault();
+      event.stopPropagation();
     }
-    if (vertical) {
-      const sign =
-        (event.key === "ArrowDown" ? 1 : -1) *
-        (verticalEdge === "end" ? 1 : -1);
-      nextHeight = clampConsoleResizeSize(
-        bounds.height + sign * step,
-        minHeight,
-        maxHeight ?? Infinity,
-      );
-      setHeight(nextHeight);
-    }
-    onResize?.({ width: nextWidth, height: nextHeight });
   };
 
   const renderHorizontalHandle = () => {
@@ -300,14 +236,14 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className="console-resize-handle"
+        className={`console-resize-handle console-resize-handle-horizontal${activeAxis === "horizontal" ? " console-resize-active" : ""}`}
         role="separator"
         aria-orientation="vertical"
         aria-valuemin={minWidth}
         aria-valuemax={maxWidth}
         aria-valuenow={typeof width === "number" ? width : undefined}
-        aria-label={labels.horizontal}
-        title={labels.horizontalTitle}
+        aria-label={handleLabels?.horizontal ?? labels.horizontal}
+        title={handleLabels?.horizontal ?? labels.horizontalTitle}
         tabIndex={0}
         data-console-resize-axis="horizontal"
         onKeyDown={(event) => resizeWithKeyboard(event, "horizontal")}
@@ -316,10 +252,13 @@ export function ResizableConsoleFrame({
         onPointerMove={moveResize}
         onPointerUp={stopResize}
         onPointerCancel={stopResize}
+        onLostPointerCapture={stopResize}
       >
-        <span className="console-resize-grip" aria-hidden="true">
-          <GripVertical size={14} />
-        </span>
+        {renderHandle ? (
+          renderHandle({ axis: "horizontal", active: activeAxis === "horizontal" })
+        ) : (
+          <span className="console-resize-grip" aria-hidden="true" />
+        )}
       </div>
     );
   };
@@ -331,14 +270,14 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className="console-resize-handle"
+        className={`console-resize-handle console-resize-handle-vertical${activeAxis === "vertical" ? " console-resize-active" : ""}`}
         role="separator"
         aria-orientation="horizontal"
         aria-valuemin={minHeight}
         aria-valuemax={maxHeight}
         aria-valuenow={typeof height === "number" ? height : undefined}
-        aria-label={labels.vertical}
-        title={labels.verticalTitle}
+        aria-label={handleLabels?.vertical ?? labels.vertical}
+        title={handleLabels?.vertical ?? labels.verticalTitle}
         tabIndex={0}
         data-console-resize-axis="vertical"
         onKeyDown={(event) => resizeWithKeyboard(event, "vertical")}
@@ -347,25 +286,28 @@ export function ResizableConsoleFrame({
         onPointerMove={moveResize}
         onPointerUp={stopResize}
         onPointerCancel={stopResize}
+        onLostPointerCapture={stopResize}
       >
-        <span className="console-resize-grip" aria-hidden="true">
-          <GripHorizontal size={14} />
-        </span>
+        {renderHandle ? (
+          renderHandle({ axis: "vertical", active: activeAxis === "vertical" })
+        ) : (
+          <span className="console-resize-grip" aria-hidden="true" />
+        )}
       </div>
     );
   };
 
   const renderCornerHandle = () => {
-    if (direction !== "both") {
+    if (direction !== "both" || !showCornerHandle) {
       return null;
     }
 
     return (
       <div
-        className="console-resize-corner-handle"
+        className={`console-resize-corner-handle${activeAxis === "both" ? " console-resize-active" : ""}`}
         role="separator"
-        aria-label={labels.both}
-        title={labels.bothTitle}
+        aria-label={handleLabels?.both ?? labels.both}
+        title={handleLabels?.both ?? labels.bothTitle}
         tabIndex={0}
         data-console-resize-axis="both"
         onKeyDown={(event) => resizeWithKeyboard(event, "both")}
@@ -374,8 +316,9 @@ export function ResizableConsoleFrame({
         onPointerMove={moveResize}
         onPointerUp={stopResize}
         onPointerCancel={stopResize}
+        onLostPointerCapture={stopResize}
       >
-        <MoveDiagonal2 size={15} aria-hidden="true" />
+        {renderHandle ? renderHandle({ axis: "both", active: activeAxis === "both" }) : <span className="console-resize-corner-grip" aria-hidden="true" />}
       </div>
     );
   };
@@ -383,7 +326,14 @@ export function ResizableConsoleFrame({
   return (
     <div
       ref={frameRef}
-      className={`console-resizable-frame ${className}`.trim()}
+      className={[
+        "console-resizable-frame",
+        axes.horizontal && "console-resize-width",
+        axes.vertical && "console-resize-height",
+        axes.horizontal && (horizontalEdge === "end" ? "console-resize-gutter-right" : "console-resize-gutter-left"),
+        axes.vertical && (verticalEdge === "end" ? "console-resize-gutter-bottom" : "console-resize-gutter-top"),
+        className,
+      ].filter(Boolean).join(" ")}
       data-console-resize-direction={direction}
       data-console-resize-horizontal-edge={horizontalEdge}
       data-console-resize-vertical-edge={verticalEdge}

@@ -9,10 +9,11 @@ description: "Configure and try a resizable Console with visible resize handles.
 Add resizing to a React Console by passing a `createResizableConsoleAddon` instance to its `addons` prop. The example defines its own messages, sizing constraints, direction control, and handle theme.
 
 import source from "./example.tsx?raw";
+import styles from "./example.css?raw";
 
-<RunnableExample source={source} sourcePath="example.tsx" />
+<RunnableExample source={source} sourcePath="example.tsx" files={{ "example.css": styles }} />
 
-`createResizableConsoleAddon()` manages resize state and pointer interactions. The addon controls resize directions, size constraints, resize-edge placement, visible grips, and the public resize theme variables.
+The default React frame delegates resize state and calculations to the headless controller and owns DOM pointer interactions. The addon controls resize directions, size constraints, resize-edge placement, visible grips, and the public resize theme variables.
 
 Choose a resize direction, then drag the visible handle along the console shell. The addon supports horizontal, vertical, both, block, and inline resize directions.
 
@@ -31,6 +32,33 @@ The example also uses the core panel sizing theme variables so the console start
 - `--mr-console-panel-height`
 - `--mr-console-panel-min-width`
 - `--mr-console-panel-min-height`
+
+## Handle theme
+
+The default grips are CSS-only pills centered on the perimeter. The corner grip is opt-in with `showCornerHandle: true`.
+
+```css
+--mr-console-resize-handle-size: 16px;
+--mr-console-resize-grip-inline-size: 6px;
+--mr-console-resize-grip-block-size: 28px;
+```
+
+## Custom handle content
+
+Toggle **Custom icon handles** in the example to replace the CSS pills with Lucide icons. The callback replaces the default grip markup entirely; no pill background or geometry overrides are required. The frame retains pointer capture, keyboard behavior, focus indication and accessible labels.
+
+```tsx
+renderHandle: ({ axis, active }) => {
+  const Icon = axis === "horizontal" ? GripVertical : axis === "vertical" ? GripHorizontal : MoveDiagonal2;
+  return <Icon size={14} opacity={active ? 1 : 0.65} aria-hidden="true" />;
+}
+```
+
+Return decorative, non-interactive content. Use the headless controller for complete ownership of the interactive target.
+
+## Migration from 0.3.x
+
+The diagonal handle is opt-in. Set `showCornerHandle: true` to restore it. Replace old line length/thickness theme tokens with grip block/inline sizes, and use `renderHandle` for custom icons. The frame now reserves space for handles inside its configured dimensions.
 
 ## Setup and options
 

@@ -1,0 +1,31 @@
+.mr-resize-overview {
+  --_mr-resize-control-border: var(--mr-resize-overview-control-border, 1px solid light-dark(#d4d4d8, #52525b));
+  --_mr-resize-control-radius: var(--mr-resize-overview-control-radius, 6px);
+  --_mr-resize-control-background: var(--mr-resize-overview-control-background, light-dark(#fff, #27272a));
+  --_mr-resize-control-focus: var(--mr-resize-overview-control-focus, 2px solid Highlight);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.mr-resize-overview .mr-resize-overview-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.mr-resize-overview .mr-resize-overview-control select {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: var(--_mr-resize-control-border);
+  border-radius: var(--_mr-resize-control-radius);
+  background: var(--_mr-resize-control-background);
+  color: inherit;
+  font: inherit;
+}
+.mr-resize-overview .mr-resize-overview-control :focus-visible {
+  outline: var(--_mr-resize-control-focus);
+  outline-offset: 2px;
+}

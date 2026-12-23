@@ -1,3 +1,4 @@
+import "./example.css";
 import { useState, useSyncExternalStore } from "react";
 import { Console } from "@moyarich/console";
 import {
@@ -24,18 +25,18 @@ export default function Example() {
     if (result?.data) setMessages((previous) => [...previous, result.data!]);
   }
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <label>
-        Progress <progress max={100} value={state.progress?.value ?? 0} />{" "}
+    <div className="mr-example">
+      <label className="mr-example-label">
+        Progress <progress className="mr-example-progress" max={100} value={state.progress?.value ?? 0} />{" "}
         {state.progress?.value ?? 0}%
       </label>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {[25, 75, 100].map((value) => (
-          <button key={value} onClick={() => send(value)}>
+          <button className="mr-example-control" key={value} onClick={() => send(value)}>
             {value}%
           </button>
         ))}
-        <button
+        <button className="mr-example-control"
           onClick={() => {
             parser.reset?.();
             setMessages(["Process reset.\n"]);

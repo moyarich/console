@@ -2,6 +2,7 @@ import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ChevronDown } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { EditPageLink } from "../components/ui/EditPageLink";
 import type {
   MdxSection,
   MdxSectionGroup,
@@ -258,6 +259,11 @@ export function MdxPage({
       >
         {children}
       </section>
+      {page.sourcePath && (
+        <footer className="mdx-page-footer">
+          <EditPageLink repository="moyarich/console" path={page.sourcePath} />
+        </footer>
+      )}
     </article>
   );
 }

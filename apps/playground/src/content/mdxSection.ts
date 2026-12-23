@@ -6,6 +6,7 @@ import { parsePageMeta, type PageMeta } from "./pageMetadata.ts";
 export interface MdxPageModule {
   default: ComponentType;
   frontmatter?: unknown;
+  sourcePath?: string;
   tableOfContents?: Toc;
   searchText?: string;
   searchKey?: string;
@@ -23,6 +24,7 @@ export interface MdxSectionPage {
   label: string;
   description?: string;
   outline: Toc;
+  sourcePath?: string;
   searchText?: string;
   searchKey?: string;
   meta: PageMeta;
@@ -187,6 +189,7 @@ export function createMdxSection({
         outline: pageModule.tableOfContents ?? [],
         searchText: pageModule.searchText,
         searchKey: pageModule.searchKey,
+        sourcePath: pageModule.sourcePath,
         meta,
         Page: pageModule.default,
       };
@@ -226,6 +229,7 @@ export function createMdxSection({
       outline: pageModule.tableOfContents ?? [],
       searchText: pageModule.searchText,
       searchKey: pageModule.searchKey,
+      sourcePath: pageModule.sourcePath,
       meta,
       Page: pageModule.default,
     };

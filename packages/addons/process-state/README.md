@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-process-state react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,11 +28,9 @@ const addons = [createConsoleProcessStateAddon()];
 
 The addon is optional and can be combined with other Console addons. Use terminal mode when passing process output.
 
-## Custom presentation
+## Features and customization
 
-Expose a React-free `/headless` entry point for state controllers and process-control parsing. Support custom indicators and placement.
-
-The root entry preserves the existing optional React progress indicator.
+Display terminal progress and process status without xterm.js. Use `/headless` for custom indicators and process state.
 
 ## Learn more
 

@@ -2,13 +2,27 @@
 
 ## 0.4.0
 
+### Breaking changes
+
+- Diagonal resizing is now opt-in.
+- Existing separator line and corner icon theme overrides require migration to the new grip styling API.
+- Configured frame dimensions now include reserved resize handle space.
+
 ### Added
 
-- Expose resize direction and size-clamping helpers through `/headless`, export the default frame component, and accept a custom frame renderer.
+- Framework-independent resize controller for custom interfaces.
+- Custom resize handles, accessible labels, and configurable keyboard increments.
+- Customizable frame borders, grip appearance, and interaction targets.
 
 ### Changed
 
-- The default React frame remains available and owns no console message state.
+- Resize handles align with the frame border without covering console content.
+- Custom handles no longer inherit the default grip geometry or background.
+
+### Fixed
+
+- Respect available parent width even when it is smaller than the configured minimum.
+
 
 ## 0.3.0
 

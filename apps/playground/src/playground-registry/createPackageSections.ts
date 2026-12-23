@@ -31,7 +31,10 @@ export function createPackageSections(
     }
     const relative = path.slice(owner.length + 3);
     const pages = grouped.get(owner) ?? {};
-    pages[`./${relative}`] = page;
+    pages[`./${relative}`] = {
+      ...page,
+      sourcePath: `packages/${path.slice(2)}`,
+    };
     grouped.set(owner, pages);
   }
   return [...grouped]

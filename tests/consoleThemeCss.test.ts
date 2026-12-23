@@ -106,11 +106,10 @@ describe("console theme CSS", () => {
     }
   });
 
-  it("disables resize-handle transitions for reduced motion", () => {
-    expect(resizableCss).toContain("@media (prefers-reduced-motion: reduce)");
-    expect(resizableCss).toMatch(
-      /\.console-resize-corner-handle\s*\{\s*transition: none;/,
-    );
+  it("keeps resize controls free of motion-dependent transitions", () => {
+    // Resize handles use instantaneous state changes, also for reduced-motion users.
+    expect(resizableCss).not.toMatch(/(?:^|[;{])\s*transition(?:-[\w-]+)?\s*:/m);
+    expect(resizableCss).not.toMatch(/(?:^|[;{])\s*animation(?:-[\w-]+)?\s*:/m);
   });
   it("loads each package stylesheet from its own entrypoint", () => {
     expect(consoleIndex).toContain('import "./styles.css";');

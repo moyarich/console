@@ -5,5 +5,10 @@ import { DOCS_MODULES } from "./registrySources.generated";
 export const REPOSITORY_DOCS_SECTIONS = createMdxSection({
   id: "docs",
   label: registry.sources.docs.navigation.label,
-  modules: DOCS_MODULES,
+  modules: Object.fromEntries(
+    Object.entries(DOCS_MODULES).map(([path, module]) => [
+      path,
+      { ...module, sourcePath: `docs/${path.replace(/^\.\//, "")}` },
+    ]),
+  ),
 });

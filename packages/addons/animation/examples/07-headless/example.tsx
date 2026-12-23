@@ -1,3 +1,4 @@
+import "./example.css";
 import { useState, useSyncExternalStore } from "react";
 import {
   AnimationSequence,
@@ -16,10 +17,10 @@ export default function Example() {
   const [wait, setWait] = useState(0.2);
   const [stagger, setStagger] = useState(0.3);
   return (
-    <div style={{ display: "grid", gap: 12 }}>
-      <label>
+    <div className="mr-example">
+      <label className="mr-example-label">
         Initial wait ({wait.toFixed(1)}s){" "}
-        <input
+        <input className="mr-example-control mr-example-range"
           type="range"
           min={0}
           max={1}
@@ -28,9 +29,9 @@ export default function Example() {
           onChange={(event) => setWait(Number(event.currentTarget.value))}
         />
       </label>
-      <label>
+      <label className="mr-example-label">
         Stagger ({stagger.toFixed(1)}s){" "}
-        <input
+        <input className="mr-example-control mr-example-range"
           type="range"
           min={0}
           max={1}
@@ -39,7 +40,7 @@ export default function Example() {
           onChange={(event) => setStagger(Number(event.currentTarget.value))}
         />
       </label>
-      <ol>
+      <ol className="mr-example-list">
         {entries.map((entry, index) => (
           <li key={entry}>
             {entry} —{" "}
@@ -51,13 +52,13 @@ export default function Example() {
         ))}
       </ol>
       <div style={{ display: "flex", gap: 8 }}>
-        <button
+        <button className="mr-example-control"
           disabled={next >= entries.length}
           onClick={() => sequence.complete(next)}
         >
           Complete next entry
         </button>
-        <button onClick={() => setSequence(new AnimationSequence())}>
+        <button className="mr-example-control" onClick={() => setSequence(new AnimationSequence())}>
           Reset sequence
         </button>
       </div>

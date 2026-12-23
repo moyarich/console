@@ -1,3 +1,4 @@
+import "./example.css";
 import { useState, useSyncExternalStore } from "react";
 import { Console } from "@moyarich/console";
 import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection/headless";
@@ -12,7 +13,7 @@ const messages: ConsoleMessageData[] = [
 export default function Example() {
   const [addon] = useState(() =>
     createConsoleSelectionAddon({
-      renderDecoration: () => <span aria-label="Selected message">✓</span>,
+      renderDecoration: () => <span className="mr-example-decoration" aria-label="Selected message">✓</span>,
     }),
   );
   const { controller } = addon;
@@ -22,7 +23,7 @@ export default function Example() {
     controller.getState,
   );
   return (
-    <div style={{ display: "grid", gap: 8 }}>
+    <div className="mr-example">
       <div
         style={{
           display: "flex",
@@ -32,7 +33,7 @@ export default function Example() {
         }}
       >
         {messages.map((message) => (
-          <button
+          <button className="mr-example-control"
             key={message.id}
             aria-pressed={controller.isSelected(message.id!)}
             onClick={() => controller.toggle(message.id!)}
@@ -40,11 +41,11 @@ export default function Example() {
             Select {message.id}
           </button>
         ))}
-        <button onClick={() => controller.selectRange("a", "c")}>
+        <button className="mr-example-control" onClick={() => controller.selectRange("a", "c")}>
           Select range
         </button>
-        <button onClick={() => controller.clear()}>Clear</button>
-        <span role="status">{state.selectedIds.length} selected</span>
+        <button className="mr-example-control" onClick={() => controller.clear()}>Clear</button>
+        <span className="mr-example-status" role="status">{state.selectedIds.length} selected</span>
       </div>
       <Console messages={messages} addons={[addon]} />
     </div>

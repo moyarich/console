@@ -1,3 +1,4 @@
+import "./example.css";
 import { useMemo, useState, type ReactNode } from "react";
 import { Console } from "@moyarich/console";
 import {
@@ -38,7 +39,7 @@ export default function Example() {
         now: () => timestamp + 10000,
         render: (labels, context) => (
           <div style={{ display: "grid", gap: 4 }}>
-            <small>
+            <small className="mr-example-decoration">
               {[labels.source, labels.timestamp].filter(Boolean).join(" · ")}
             </small>
             {context.renderDefault() as ReactNode}
@@ -48,11 +49,11 @@ export default function Example() {
     [mode, source],
   );
   return (
-    <div style={{ display: "grid", gap: 8 }}>
+    <div className="mr-example">
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <label>
+        <label className="mr-example-label">
           Time format{" "}
-          <select
+          <select className="mr-example-control"
             value={mode}
             onChange={(event) =>
               setMode(
@@ -66,8 +67,8 @@ export default function Example() {
             <option value="absolute">Absolute</option>
           </select>
         </label>
-        <label>
-          <input
+        <label className="mr-example-label">
+          <input className="mr-example-control mr-example-check"
             type="checkbox"
             checked={source}
             onChange={(event) => setSource(event.currentTarget.checked)}

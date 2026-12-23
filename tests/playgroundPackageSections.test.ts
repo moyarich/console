@@ -101,3 +101,19 @@ it("treats a sole arbitrary collection folder as the source root", () => {
   );
   expect(sections[0]!.pages.map(({ id }) => id)).toEqual(["overview", "intro"]);
 });
+
+it("preserves repository source paths when collection roots are removed", () => {
+  const [section] = createPackageSections(
+    {
+      "./addons/search/examples/page.mdx": page,
+      "./addons/search/examples/02-custom-search/page.mdx": page,
+    },
+    { "./addons/search/package.json": { name: "@moyarich/console-addon-search" } },
+  );
+  expect(section?.getPage("overview")?.sourcePath).toBe(
+    "packages/addons/search/examples/page.mdx",
+  );
+  expect(section?.getPage("custom-search")?.sourcePath).toBe(
+    "packages/addons/search/examples/02-custom-search/page.mdx",
+  );
+});

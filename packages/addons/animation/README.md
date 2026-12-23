@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-animation react motion
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`, `motion@^12.0.0`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+ and Motion 12.
 
 ## Quick start
 
@@ -28,11 +28,9 @@ const addons = [createConsoleAnimationAddon()];
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
 
-## Custom presentation
+## Features and customization
 
-Expose sequencing and timing helpers through `/headless`, and allow a custom entry wrapper with access to the addon-owned completion and sequence state.
-
-React and Motion are optional peers for the headless entry; install both when using the default animation wrapper.
+Choose animation effects and timing, or build your own animation wrapper. Use `/headless` for timing and sequencing without React or Motion.
 
 ## Learn more
 

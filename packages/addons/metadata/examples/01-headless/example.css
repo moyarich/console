@@ -1,0 +1,43 @@
+.mr-example {
+  --_mr-example-surface: var(--mr-example-surface, light-dark(#fff, #18181b));
+  --_mr-example-text: var(--mr-example-text, light-dark(#18181b, #fafafa));
+  --_mr-example-border: var(--mr-example-border, light-dark(#d4d4d8, #3f3f46));
+  --_mr-example-hover: var(--mr-example-hover, light-dark(#f4f4f5, #27272a));
+  --_mr-example-accent: var(--mr-example-accent, light-dark(#27272a, #e4e4e7));
+  --_mr-example-radius: var(--mr-example-radius, 6px);
+  --_mr-example-focus: var(--mr-example-focus, 2px solid Highlight);
+  --_mr-example-gap: var(--mr-example-gap, 8px);
+  display: grid;
+  gap: var(--_mr-example-gap);
+  min-width: 0;
+  color: var(--_mr-example-text);
+  font: 13px/1.5 system-ui, sans-serif;
+}
+.mr-example .mr-example-control {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: var(--_mr-example-surface);
+  border: 1px solid var(--_mr-example-border);
+  border-radius: var(--_mr-example-radius);
+  padding: 6px 10px;
+  min-height: 32px;
+  max-width: 100%;
+  box-shadow: none;
+}
+.mr-example button.mr-example-control { cursor: pointer; }
+.mr-example button.mr-example-control:hover:not(:disabled) { background: var(--_mr-example-hover); }
+.mr-example .mr-example-control:disabled { opacity: .5; cursor: not-allowed; }
+.mr-example .mr-example-control:focus-visible { outline: var(--_mr-example-focus); outline-offset: 2px; }
+.mr-example .mr-example-control[aria-pressed="true"] { background: var(--_mr-example-accent); color: var(--_mr-example-surface); }
+.mr-example .mr-example-label { display: flex; align-items: center; flex-wrap: wrap; gap: var(--_mr-example-gap); }
+.mr-example .mr-example-range { accent-color: var(--_mr-example-accent); padding: 0; border: 0; min-height: 24px; }
+.mr-example .mr-example-status { font-size: 12px; padding: 4px 8px; border: 1px solid var(--_mr-example-border); border-radius: var(--_mr-example-radius); }
+.mr-example .mr-example-list { margin: 0; padding: 12px 12px 12px 30px; border: 1px solid var(--_mr-example-border); border-radius: var(--_mr-example-radius); background: var(--_mr-example-surface); }
+
+.mr-example .mr-example-check { accent-color: var(--_mr-example-accent); min-height: auto; padding: 0; }
+.mr-example textarea.mr-example-control { width: 100%; resize: vertical; }
+.mr-example .mr-example-progress { accent-color: var(--_mr-example-accent); max-width: 100%; }
+.mr-example .mr-example-decoration { border: 1px solid var(--_mr-example-border); border-radius: var(--_mr-example-radius); padding: 2px 6px; font-size: 11px; }
+.mr-example .mr-example-markdown { border: 1px solid var(--_mr-example-border); border-radius: var(--_mr-example-radius); padding: 8px; }
+.mr-example .mr-example-markdown pre { white-space: pre-wrap; margin: 4px 0 0; font: 12px/1.5 ui-monospace, monospace; background: transparent; color: inherit; }

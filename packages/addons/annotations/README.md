@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-annotations react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,11 +28,9 @@ const addons = [createConsoleAnnotationsAddon()];
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
 
-## Custom presentation
+## Features and customization
 
-Expose a React-free `/headless` entry point for annotations, bookmarks and optional declarative actions. Support custom message decorations and placement.
-
-The headless entry registers no default badge or bookmark action; the React root keeps its existing defaults.
+Add bookmarks and annotations with built-in controls or your own message decorations. Use `/headless` for a custom interface without React.
 
 ## Learn more
 
