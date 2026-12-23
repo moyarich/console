@@ -1,4 +1,3 @@
-import type { AddonTranslations } from "./localization";
 export { resolveAddonMessages } from "./localization";
 export type { AddonTranslations } from "./localization";
 import {
@@ -7,7 +6,7 @@ import {
   type ConsoleOutputRenderer,
 } from "@moyarich/console-core";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { ConsoleFeed } from "./ConsoleFeed";
+import { ConsoleFeed, type ConsoleFeedOptions } from "./ConsoleFeed";
 import "./ConsoleFeed.css";
 
 export const CONSOLE_FEED_ADDON_ID = "@moyarich/console-addon-console-feed";
@@ -22,9 +21,7 @@ export const consoleFeedOutputRenderer: ConsoleOutputRenderer = {
 };
 
 export function createConsoleFeedAddon(
-  options: {
-    locale?: string;
-    translations?: AddonTranslations;
+  options: ConsoleFeedOptions & {
     render?: ConsoleOutputRenderer["render"];
   } = {},
 ): ConsoleAddon {
@@ -41,8 +38,7 @@ export function createConsoleFeedAddon(
             return (
               <ConsoleFeed
                 messages={context.messages}
-                locale={options.locale}
-                translations={options.translations}
+                {...options}
               />
             );
           },
@@ -56,4 +52,6 @@ export function createConsoleFeedAddon(
 }
 
 export { ConsoleFeed } from "./ConsoleFeed";
+export type { ConsoleFeedOptions, ConsoleFeedEntryContext } from "./ConsoleFeed";
+export { formatConsoleFeedValue } from "./formatConsoleFeedValue";
 export type { ConsoleMessageData };
