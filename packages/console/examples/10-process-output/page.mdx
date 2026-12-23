@@ -1,53 +1,54 @@
 ---
-label: "Process output (ANSI)"
-description: "Display stdout, stderr, ANSI formatting and process progress."
+label: "Process output"
+description: "Render stdout, stderr, ANSI colors, and progress from command-line tools."
 ---
 
-# Process output and ANSI formatting
+import source from "./example.tsx?raw";
 
-Use Console's terminal mode to display text produced by a CLI, compiler, worker or other process.
-
-## Choose the right rendering mode
-
-| Mode | Input | Use for |
-| --- | --- | --- |
-| `console` | Structured console messages | JavaScript values, objects, tables, groups and traces |
-| `terminal` | Strings or process-output entries | stdout, stderr, ANSI colors and progress |
-
-For structured console messages, see [Structured messages](#/package-console/usage/plain-messages).
+Display output from a build, compiler, Python runtime, or other process using `<Console mode="terminal" />`. Unlike structured console messages, process output is text and may contain ANSI escape sequences.
 
 ## Quick start
 
-```tsx
-import { Console } from "@moyarich/console";
-import "@moyarich/console/styles.css";
+This example displays simulated build output, including colored status messages and a warning on stderr. No shell or external process is started.
 
-<Console
-  mode="terminal"
-  messages={[
-    { data: "\u001b[32mServer ready\u001b[0m", stream: "stdout" },
-    { data: "\u001b[31mConnection failed\u001b[0m", stream: "stderr" },
-  ]}
-/>;
-```
+<RunnableExample source={source} sourcePath="example.tsx" />
 
-ANSI escape sequences format text. They do not require a terminal emulator.
+## Input format
 
-## Examples
+Pass plain strings or `ConsoleStdoutEntry` objects to the `messages` prop.
 
-- [ANSI formatting and process entries](#/package-console/process-output/ansi-formatting)
-- [TypeScript compiler diagnostics](#/package-console/process-output/typescript-compile-error)
-- [Carriage-return progress](#/package-console/process-output/progress/carriage-return-progress)
-- [Python tqdm progress](#/package-console/process-output/progress/pyodide-tqdm-progress)
+| Field | Purpose |
+| --- | --- |
+| `data` | Output text, including newlines and ANSI escape sequences. |
+| `id` | Optional stable entry identifier. |
+| `stream` | Optional `stdout` or `stderr` channel metadata. |
+| `metadata` | Optional application-specific information. |
 
-## Advanced customization
+The stream identifies where output originated; it does not convert stderr into a JavaScript console error. Update the messages array as new output arrives.
 
-- [Ordered process-output processors](#/package-console/extension-points/process-output-processor/component-prop)
-- [Custom link providers](#/package-console/extension-points/link-provider/component-prop)
-- [Structured output parsing](#/package-console/extension-points/structured-output-parser/component-prop)
+## Explore process output
 
-## Output viewer or terminal emulator?
+| Example | What it demonstrates |
+| --- | --- |
+| [ANSI formatting](#/package-console/process-output/ansi-formatting) | Colors, text decorations, stdout/stderr, and expandable JSON. |
+| [TypeScript compiler diagnostics](#/package-console/process-output/typescript-compile-error) | Real compiler output and formatted diagnostics. |
+| [Carriage-return progress](#/package-console/process-output/progress/carriage-return-progress) | Progress updates that redraw the current line. |
+| [Python tqdm progress](#/package-console/process-output/progress/pyodide-tqdm-progress) | Progress from Python running in the browser. |
 
-The built-in viewer supports ANSI formatting and common progress redraws. It does not implement arbitrary cursor movement, shell input or alternate screen buffers. Use the [Xterm addon](#/package-addons-xterm/overview) when terminal emulation is required.
+## Choose the right renderer
 
-For a custom layout, use `ConsoleStdout` or `Terminal` without the full Console panel.
+| Renderer | Use when |
+| --- | --- |
+| `<Console mode="console" />` | You have [structured JavaScript messages](#/package-console/usage/plain-messages), objects, tables, groups, or traces. |
+| `<Console mode="terminal" />` | You have process text and want a complete Console panel. |
+| `<ConsoleStdout />` or `<Terminal />` | You want the built-in output viewer inside your own layout. |
+| [Xterm addon](#/package-addons-xterm/overview) | You need terminal emulation, such as arbitrary cursor movement or alternate screen buffers. |
+
+The built-in process-output viewer supports ANSI formatting and common progress redraws. It is not a shell, PTY, or full terminal emulator.
+
+## Customize processing
+
+- [Process control parsers](#/package-console/extension-points/process-control-parser) interpret control sequences before line normalization.
+- [Process-output processors](#/package-console/extension-points/process-output-processor/component-prop) transform logical output.
+- [Structured output parsers](#/package-console/extension-points/structured-output-parser/component-prop) turn matching text into inspectable values. Enable `parseStructuredOutput` for complete JSON objects and arrays.
+- [Link providers](#/package-console/extension-points/link-provider/component-prop) customize links detected in output.
