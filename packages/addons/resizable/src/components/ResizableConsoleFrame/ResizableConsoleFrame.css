@@ -68,13 +68,13 @@
 
   --_mr-console-resize-edge-inset: max(0px, var(--mr-console-resize-edge-inset, 0px));
   --_mr-console-resize-centerline: calc(var(--_mr-console-resize-edge-inset) + var(--_mr-console-resize-handle-size) / 2);
-  --_mr-console-resize-corner-icon-size: var(--mr-console-resize-corner-icon-size, 8px);
+  --_mr-console-resize-corner-icon-size: var(--mr-console-resize-corner-icon-size, 10px);
   --_mr-console-resize-focus-outline: var(--mr-console-resize-focus-outline, 2px solid Highlight);
   --_mr-console-resize-focus-offset: var(--mr-console-resize-focus-offset, 2px);
 
   --_mr-console-resize-frame-border: var(--mr-console-resize-frame-border, var(--mr-console-panel-border, 1px solid color-mix(in oklab, currentColor 18%, transparent)));
   --_mr-console-resize-frame-radius: var(--mr-console-resize-frame-radius, var(--mr-console-panel-border-radius, 16px));
-  --_mr-console-resize-frame-background: var(--mr-console-resize-frame-background, var(--mr-console-panel-background-color, Canvas));
+  --_mr-console-resize-frame-background: var(--mr-console-resize-frame-background, var(--mr-console-panel-background-color, light-dark(#f5f5f5, #18181b)));
 
   color-scheme: var(--_mr-console-resize-color-scheme);
   position: relative;
@@ -434,4 +434,39 @@
 }
 .console-resize-corner-handle {
   border-radius: 0;
+}
+
+/* Keep the perimeter quiet; interaction is indicated by the grip itself. */
+.console-resize-handle::before {
+  display: none;
+}
+.console-resize-handle > .console-resize-grip {
+  border-radius: var(--_mr-console-resize-separator-grip-border-radius);
+  background: transparent;
+}
+.console-resize-handle:hover > .console-resize-grip,
+.console-resize-handle:focus-visible > .console-resize-grip {
+  background: var(--_mr-console-resize-separator-line-background-color);
+}
+.console-resize-handle[data-active="true"] > .console-resize-grip {
+  background: var(--_mr-console-resize-separator-hover-line-background-color);
+}
+.console-resize-corner-handle {
+  overflow: visible;
+}
+
+.console-resizable-frame:has(> .console-resize-corner-handle) {
+  --_mr-console-resize-corner-radius: var(--mr-console-resize-corner-radius, 6px);
+}
+.console-resize-gutter-right.console-resize-gutter-bottom {
+  border-bottom-right-radius: min(var(--_mr-console-resize-frame-radius), var(--_mr-console-resize-corner-radius));
+}
+.console-resize-gutter-left.console-resize-gutter-bottom {
+  border-bottom-left-radius: min(var(--_mr-console-resize-frame-radius), var(--_mr-console-resize-corner-radius));
+}
+.console-resize-gutter-right.console-resize-gutter-top {
+  border-top-right-radius: min(var(--_mr-console-resize-frame-radius), var(--_mr-console-resize-corner-radius));
+}
+.console-resize-gutter-left.console-resize-gutter-top {
+  border-top-left-radius: min(var(--_mr-console-resize-frame-radius), var(--_mr-console-resize-corner-radius));
 }
