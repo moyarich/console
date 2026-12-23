@@ -4,6 +4,9 @@
 
 ### Added
 
-- Application-owned command submission with asynchronous execution and cancellation.
-- Bounded command history and a customizable React prompt.
-- React-free headless controller and custom panel rendering.
+- Application-owned interactive command submission with asynchronous execution and AbortSignal cancellation.
+- Bounded history with keyboard navigation, initial history and change callbacks for optional persistence.
+- Command completion with Tab for unique matches and a selection control for multiple matches.
+- Optional multiline React command prompt and customizable styling.
+- Framework-independent `/headless` controller and custom panel rendering.
+- Runnable command prompt and multiline examples.
