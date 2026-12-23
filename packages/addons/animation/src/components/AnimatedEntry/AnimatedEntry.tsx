@@ -9,6 +9,7 @@ import { AnimationSequence } from "../../AnimationSequence";
 import { getConsoleAnimationDelay } from "../../getConsoleAnimationDelay";
 import { TypewriterEntry } from "../TypewriterEntry/TypewriterEntry";
 import type { ConsoleAnimationOptions } from "../../types";
+import type { ConsoleAnimationPresentationOptions } from "../../index";
 
 export function AnimatedEntry({
   id,
@@ -22,7 +23,7 @@ export function AnimatedEntry({
   index: number;
   completed: Set<string>;
   sequence: AnimationSequence;
-  options: ConsoleAnimationOptions;
+  options: ConsoleAnimationOptions & ConsoleAnimationPresentationOptions;
   children: ReactNode;
 }) {
   const reducedMotion = useReducedMotion();
@@ -63,6 +64,7 @@ export function AnimatedEntry({
           ? { clipPath: "inset(0 0% 0 0)" }
           : { opacity: 1, y: 0 };
   return createElement(motion.div, {
+    className: options.className,
     initial: reducedMotion || alreadyCompleted || !ready ? false : initial,
     animate: ready ? animate : initial,
     transition: {
@@ -86,6 +88,7 @@ export function AnimatedEntry({
       }
     },
     style: {
+      ...options.style,
       visibility: options.sequence && !ready ? "hidden" : undefined,
       overflow:
         effect === "reveal" && !reducedMotion && !alreadyCompleted
