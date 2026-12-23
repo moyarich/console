@@ -1,0 +1,14 @@
+---
+label: Xterm composition
+description: Combine command input with the optional Xterm output renderer.
+---
+
+# Command input with Xterm
+
+Try `help`, `greet`, or `build`. The build command streams colored output and can be interrupted with Ctrl+C or Cancel. The greet command requests interactive input.
+
+Toggle Xterm to compare the same command session with Console's built-in process output renderer. Command Input does not depend on Xterm. This example simulates application-owned commands, not a shell or PTY.
+
+import source from "./example.tsx?raw";
+
+<RunnableExample source={source} sourcePath="example.tsx" />
