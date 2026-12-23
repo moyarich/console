@@ -15,7 +15,7 @@ export interface CommandContext {
   write(entry: ConsoleStdoutEntry): void;
 }
 
-export interface CommandInputOptions {
+export interface CommandInputControllerOptions {
   /** Application-owned execution callback. The addon never evaluates commands. */
   onSubmit: (command: string, context: CommandContext) => void | Promise<void>;
   onError?: (error: unknown) => void;
@@ -29,6 +29,9 @@ export interface CommandInputOptions {
   onValueChange?: (value: string) => void;
   /** Synchronous suggestions for the current input; return complete commands. */
   complete?: (value: string) => readonly string[];
+}
+
+export interface CommandInputOptions extends CommandInputControllerOptions {
   placement?: ConsolePanelElementPlacement;
   renderInput?: (context: CommandInputRenderContext) => unknown;
 }
@@ -62,9 +65,9 @@ export interface CommandInputController {
 export const consoleCommandInputService =
   createConsoleServiceToken<CommandInputController>("console.commandInput");
 
-export function createCommandInputAddon(
-  options: CommandInputOptions,
-): ConsoleAddon & { controller: CommandInputController } {
+export function createCommandInputController(
+  options: CommandInputControllerOptions,
+): CommandInputController {
   const limit = options.historyLimit ?? 100;
   if (!Number.isSafeInteger(limit) || limit < 0) {
     throw new RangeError("historyLimit must be a nonnegative integer.");
@@ -209,6 +212,13 @@ export function createCommandInputAddon(
     },
   };
 
+  return controller;
+}
+
+export function createCommandInputAddon(
+  options: CommandInputOptions,
+): ConsoleAddon & { controller: CommandInputController } {
+  const controller = createCommandInputController(options);
   return {
     id: "console.commandInput",
     controller,

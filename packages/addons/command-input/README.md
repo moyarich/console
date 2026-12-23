@@ -51,3 +51,7 @@ While a command runs, Ctrl+C interrupts it when no input text is selected. Cance
 ## Streaming output
 
 Use `onOutput` to append stdout/stderr entries to Console messages. The execution context's `write(entry)` forwards output while the command is active. Set `echo: true` to echo commands, or supply a formatter. No terminal emulator is required.
+
+## Independent command sessions
+
+Import `createCommandInputController` from `@moyarich/console-addon-command-input/headless` to create standalone sessions without registering an addon or mounting React. Each controller owns its own history, input, execution and cancellation state. Call `cancel()` when disposing a session. Use the addon factory when integrating a session with Console's extension registry.

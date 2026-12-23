@@ -4,6 +4,8 @@
 
 ### Added
 
+- Standalone headless command controllers for independent execution sessions.
+
 - Streaming stdout/stderr callbacks and optional command echoing.
 
 - Ctrl+C interruption, cancelling state and dedicated interactive-input labels.
