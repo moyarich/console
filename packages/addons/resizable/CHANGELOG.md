@@ -17,7 +17,9 @@
 
 ### Changed
 
-- Resolve the new public theme properties through component-private `--_mr-*` variables while preserving existing default grip geometry and appearance.
+- Use compact, bordered resize grips with visible resting states, larger in-frame drag targets, and keyboard focus outlines. Keep corner handles inside the frame by default to avoid clipping.
+- Add public edge inset and focus outline/offset theme properties.
+- Resolve the new public theme properties through component-private `--_mr-*` variables with customizable default grip geometry and appearance.
 - Keep the default React frame available without making it responsible for console message state.
 
 ## 0.3.0
