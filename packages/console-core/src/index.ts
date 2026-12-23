@@ -596,7 +596,11 @@ export function createConsoleAddonManager(
         try {
           scope.dispose();
         } catch (cleanupError) {
-          throw new AggregateError([error, cleanupError], "Console addon activation and cleanup failed.");
+          throw new AggregateError(
+            [error, cleanupError],
+            "Console addon activation and cleanup failed.",
+            { cause: error },
+          );
         }
         throw error;
       }
