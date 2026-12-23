@@ -55,7 +55,10 @@ describe("runnable example project compilation", () => {
         new URL(`../packages/${path}`, import.meta.url),
         "utf8",
       );
-      const cssUrl = new URL(`../packages/${path.replace(/example\\.tsx$/, "example.css")}`, import.meta.url);
+      const cssUrl = new URL(
+        `../packages/${path.replace(/example\.tsx$/, "example.css")}`,
+        import.meta.url,
+      );
       const files: Record<string, string> = { "example.tsx": source };
       if (existsSync(cssUrl)) {
         files["example.css"] = readFileSync(cssUrl, "utf8");
