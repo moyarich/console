@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-process-state react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,29 +28,9 @@ const addons = [createConsoleProcessStateAddon()];
 
 The addon is optional and can be combined with other Console addons. Use terminal mode when passing process output.
 
-## Custom presentation
+## Features and customization
 
-Expose a React-free `/headless` entry point for state controllers and process-control parsing. Support custom indicators and placement.
-
-The root entry preserves the existing optional React progress indicator.
-
-## Headless usage (0.4.0+)
-
-Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
-
-```ts
-import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state/headless";
-
-const addon = createConsoleProcessStateAddon();
-const unsubscribe = addon.controller.subscribe(() => {
-  console.log(addon.controller.getState());
-});
-// Call unsubscribe() when the consumer is disposed.
-```
-
-Supply renderIndicator for a custom progress indicator.
-
-Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+Display terminal progress and process status without xterm.js. Use `/headless` for custom indicators and process state.
 
 ## Learn more
 

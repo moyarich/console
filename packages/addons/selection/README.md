@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-selection react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,26 +28,9 @@ const addons = [createConsoleSelectionAddon()];
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
 
-## Custom presentation
+## Features and customization
 
-Expose a React-free `/headless` entry point for message selection, visible ranges and optional declarative actions. Support custom message decorations and placement.
-
-The headless entry registers no default selection UI or action; the React root keeps its existing defaults.
-
-## Headless usage (0.4.0+)
-
-Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
-
-```ts
-import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection/headless";
-
-const addon = createConsoleSelectionAddon();
-addon.controller.select("message-1");
-```
-
-No default selection decoration or action is registered. Supply renderDecoration or enable messageAction when needed. Range selection uses active host data.
-
-Register the addon with your Console host when you need its extension contributions. Use the package root for the built-in React presentation.
+Select individual messages or ranges with built-in controls or your own decorations and actions. Use `/headless` for a custom interface without React.
 
 ## Learn more
 

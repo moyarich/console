@@ -12,7 +12,7 @@ npm install @moyarich/console @moyarich/console-addon-resizable react
 
 Configure the `@moyarich` scope and authenticate with GitHub Packages as described in the [installation guide](../../../README.md#installation).
 
-Required peer dependencies: `@moyarich/console-core@^0.3.0`, `react@>=18`.
+Requires Node.js 22+ and `@moyarich/console-core@^0.3.0`. The default React UI requires React 18+.
 
 ## Quick start
 
@@ -28,61 +28,9 @@ const addons = [createResizableConsoleAddon()];
 
 The addon is optional and can be combined with other Console addons. The host application remains responsible for supplying and retaining messages.
 
-## Custom presentation
+## Features and customization
 
-Use the framework-independent resize controller through `/headless`, or customize the exported React frame and its handles.
-
-The default React frame remains available and owns no console message state.
-
-The React frame accepts `renderHandle({ axis, active })` for application-owned grip content, `handleLabels` for accessible names and tooltips, and `keyboardStep` / `keyboardShiftStep` for keyboard resizing. Handle geometry can be styled with public `--mr-console-resize-grip-inline-size`, `--mr-console-resize-grip-block-size`, `--mr-console-resize-handle-size`, `--mr-console-resize-corner-radius`, `--mr-console-resize-corner-offset`, and `--mr-console-resize-grip-opacity` tokens.
-
-```tsx
-createResizableConsoleAddon({
-  showCornerHandle: true,
-  renderHandle: ({ axis }) => <span aria-hidden="true">{axis === "both" ? "↘" : "⋮"}</span>,
-  handleLabels: { both: "Resize console width and height" },
-  keyboardStep: 8,
-  keyboardShiftStep: 40,
-});
-```
-
-The default edge grips are CSS-only pills centered on the frame perimeter. Set `showCornerHandle: true` to enable the optional diagonal grip. The visible grip dimensions and drag target size are independently themeable.
-
-## Headless usage (0.4.0+)
-
-```ts
-import { createConsoleResizeController } from "@moyarich/console-addon-resizable/headless";
-
-const controller = createConsoleResizeController({ direction: "both" });
-const unsubscribe = controller.subscribe(() => console.log(controller.getState()));
-const measurement = { width: 720, height: 300, parentWidth: 900 };
-controller.startResize("both", { x: 0, y: 0 }, measurement);
-controller.moveResize({ x: 20, y: 10 });
-controller.endResize();
-unsubscribe();
-```
-
-The host supplies measurements, pointer capture, event wiring and presentation. The controller owns sizing, constraints, axis/edge calculations, keyboard increments and observable state. No React or CSS import is required.
-
-
-Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
-
-```ts
-import { resolveConsoleResizeAxes, clampConsoleResizeSize } from "@moyarich/console-addon-resizable/headless";
-
-const axes = resolveConsoleResizeAxes("both");
-const width = clampConsoleResizeSize(500, 200, 400);
-```
-
-The headless entry exports the controller and pure resize helpers, not a frame component or addon factory.
-
-Use the package root for the built-in React presentation.
-
-## Migrating to 0.4.0
-
-- Enable `showCornerHandle: true` to restore diagonal resizing.
-- Replace `--mr-console-resize-line-length` and `--mr-console-resize-line-thickness` with `--mr-console-resize-grip-block-size` and `--mr-console-resize-grip-inline-size` respectively. Use `renderHandle` for custom icons.
-- Use `--mr-console-resize-frame-border` and `--mr-console-resize-frame-radius` for the outer perimeter. Resize dimensions include the reserved handle gutters.
+Resize along either axis with keyboard-accessible handles, configurable limits, and customizable grips. Use `/headless` to build your own resize interface. Diagonal resizing is opt-in in 0.4.0; see the package guide for migration details.
 
 ## Learn more
 
