@@ -23,10 +23,11 @@ export interface CommandInputOptions {
   /** Synchronous suggestions for the current input; return complete commands. */
   complete?: (value: string) => readonly string[];
   placement?: ConsolePanelElementPlacement;
-  renderInput?: (
-    controller: CommandInputController,
-    context: ConsolePanelElementContext,
-  ) => unknown;
+  renderInput?: (context: CommandInputRenderContext) => unknown;
+}
+
+export interface CommandInputRenderContext extends ConsolePanelElementContext {
+  readonly controller: CommandInputController;
 }
 
 export interface CommandInputState {
@@ -154,7 +155,7 @@ export function createCommandInputAddon(
         host.extensions.register(consoleExtensionPoints.panelElement, {
           id: "console.commandInput:input",
           placement: options.placement ?? "footer",
-          render: (context) => renderInput(controller, context),
+          render: (context) => renderInput({ ...context, controller }),
         });
       }
       return () => controller.cancel();

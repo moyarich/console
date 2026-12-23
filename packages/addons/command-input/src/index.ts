@@ -21,6 +21,6 @@ export function createCommandInputAddon(options: ReactCommandInputOptions) {
       input === false
         ? undefined
         : (headless.renderInput ??
-          ((controller) => createElement(CommandInput, { ...input, controller }))),
+          (({ controller }) => createElement(CommandInput, { ...input, controller }))),
   });
 }
