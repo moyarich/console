@@ -395,7 +395,12 @@ export function ResizableConsoleFrame({
   return (
     <div
       ref={frameRef}
-      className={`console-resizable-frame ${className}`.trim()}
+      className={[
+        "console-resizable-frame",
+        axes.horizontal && (horizontalEdge === "end" ? "console-resize-gutter-right" : "console-resize-gutter-left"),
+        axes.vertical && (verticalEdge === "end" ? "console-resize-gutter-bottom" : "console-resize-gutter-top"),
+        className,
+      ].filter(Boolean).join(" ")}
       data-console-resize-direction={direction}
       data-console-resize-horizontal-edge={horizontalEdge}
       data-console-resize-vertical-edge={verticalEdge}

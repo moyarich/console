@@ -17,6 +17,7 @@
 
 ### Changed
 
+- Reserve resize gutters outside the content viewport on enabled edges, preventing handles from covering code or scrollbars. Use compact border-integrated grips and constrain the corner target to the gutter.
 - Use compact, bordered resize grips with visible resting states, larger in-frame drag targets, and keyboard focus outlines. Keep corner handles inside the frame by default to avoid clipping.
 - Add public edge inset and focus outline/offset theme properties.
 - Resolve the new public theme properties through component-private `--_mr-*` variables with customizable default grip geometry and appearance.

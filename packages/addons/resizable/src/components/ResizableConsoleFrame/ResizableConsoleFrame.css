@@ -50,20 +50,20 @@
   );
   --_mr-console-resize-separator-grip-border-radius: var(
     --mr-console-resize-separator-grip-border-radius,
-    4px
+    3px
   );
   --_mr-console-resize-separator-grip-box-shadow: var(
     --mr-console-resize-separator-grip-box-shadow,
-    0 1px 2px color-mix(in oklab, currentColor 12%, transparent)
+    none
   );
-  --_mr-console-resize-handle-size: var(--mr-console-resize-handle-size, 24px);
-  --_mr-console-resize-corner-size: var(--mr-console-resize-corner-size, 28px);
-  --_mr-console-resize-grip-inline-size: var(--mr-console-resize-grip-inline-size, 14px);
-  --_mr-console-resize-grip-block-size: var(--mr-console-resize-grip-block-size, 26px);
+  --_mr-console-resize-handle-size: var(--mr-console-resize-handle-size, 10px);
+  --_mr-console-resize-corner-size: var(--mr-console-resize-corner-size, var(--_mr-console-resize-handle-size));
+  --_mr-console-resize-grip-inline-size: var(--mr-console-resize-grip-inline-size, 6px);
+  --_mr-console-resize-grip-block-size: var(--mr-console-resize-grip-block-size, 24px);
   --_mr-console-resize-line-length: var(--mr-console-resize-line-length, 90%);
   --_mr-console-resize-line-thickness: var(--mr-console-resize-line-thickness, 2px);
   --_mr-console-resize-corner-radius: var(--mr-console-resize-corner-radius, 8px);
-  --_mr-console-resize-corner-offset: var(--mr-console-resize-corner-offset, 4px);
+  --_mr-console-resize-corner-offset: var(--mr-console-resize-corner-offset, 0px);
   --_mr-console-resize-grip-opacity: var(--mr-console-resize-grip-opacity, 1);
 
   --_mr-console-resize-edge-inset: var(--mr-console-resize-edge-inset, 0px);
@@ -73,6 +73,7 @@
   color-scheme: var(--_mr-console-resize-color-scheme);
   position: relative;
   display: flex;
+  padding: var(--_mr-console-resize-gutter-top, 0px) var(--_mr-console-resize-gutter-right, 0px) var(--_mr-console-resize-gutter-bottom, 0px) var(--_mr-console-resize-gutter-left, 0px);
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -99,6 +100,7 @@
 
 .console-resizable-frame-content {
   display: flex;
+  flex: 1 1 auto;
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -194,6 +196,8 @@
   color: inherit;
   opacity: var(--_mr-console-resize-grip-opacity);
   pointer-events: none;
+  overflow: hidden;
+  flex-shrink: 0;
   transition:
     opacity 120ms ease,
     background 120ms ease,
@@ -310,4 +314,39 @@
   .console-resize-corner-handle {
     transition: none;
   }
+}
+
+/* Reserve the drag targets outside the content viewport. */
+.console-resizable-frame.console-resize-gutter-right {
+  --_mr-console-resize-gutter-right: calc(var(--_mr-console-resize-handle-size) + max(0px, var(--_mr-console-resize-edge-inset)));
+}
+.console-resizable-frame.console-resize-gutter-left {
+  --_mr-console-resize-gutter-left: calc(var(--_mr-console-resize-handle-size) + max(0px, var(--_mr-console-resize-edge-inset)));
+}
+.console-resizable-frame.console-resize-gutter-bottom {
+  --_mr-console-resize-gutter-bottom: calc(var(--_mr-console-resize-handle-size) + max(0px, var(--_mr-console-resize-edge-inset)));
+}
+.console-resizable-frame.console-resize-gutter-top {
+  --_mr-console-resize-gutter-top: calc(var(--_mr-console-resize-handle-size) + max(0px, var(--_mr-console-resize-edge-inset)));
+}
+.console-resize-handle > .console-resize-grip {
+  border-color: transparent;
+  background: var(--_mr-console-resize-separator-line-background-color);
+  box-shadow: none;
+}
+.console-resize-handle > .console-resize-grip > svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+.console-resize-corner-handle {
+  width: min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size));
+  height: min(var(--_mr-console-resize-corner-size), var(--_mr-console-resize-handle-size));
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+.console-resize-corner-handle > svg {
+  max-width: 100%;
+  max-height: 100%;
 }
