@@ -8,6 +8,11 @@
 
 ## 0.4.0
 
+### Changed
+
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+
+
 ### Added
 
 - Use a React-free `/headless` entry point for matching, navigation, inline highlight ranges and controller state. Custom panel and badge renderers, placement and keyboard shortcuts are independently configurable.

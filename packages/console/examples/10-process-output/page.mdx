@@ -1,0 +1,53 @@
+---
+label: "Process output (ANSI)"
+description: "Display stdout, stderr, ANSI formatting and process progress."
+---
+
+# Process output and ANSI formatting
+
+Use Console's terminal mode to display text produced by a CLI, compiler, worker or other process.
+
+## Choose the right rendering mode
+
+| Mode | Input | Use for |
+| --- | --- | --- |
+| `console` | Structured console messages | JavaScript values, objects, tables, groups and traces |
+| `terminal` | Strings or process-output entries | stdout, stderr, ANSI colors and progress |
+
+For structured console messages, see [Structured messages](#/package-console/usage/plain-messages).
+
+## Quick start
+
+```tsx
+import { Console } from "@moyarich/console";
+import "@moyarich/console/styles.css";
+
+<Console
+  mode="terminal"
+  messages={[
+    { data: "\u001b[32mServer ready\u001b[0m", stream: "stdout" },
+    { data: "\u001b[31mConnection failed\u001b[0m", stream: "stderr" },
+  ]}
+/>;
+```
+
+ANSI escape sequences format text. They do not require a terminal emulator.
+
+## Examples
+
+- [ANSI formatting and process entries](#/package-console/process-output/ansi-formatting)
+- [TypeScript compiler diagnostics](#/package-console/process-output/typescript-compile-error)
+- [Carriage-return progress](#/package-console/process-output/progress/carriage-return-progress)
+- [Python tqdm progress](#/package-console/process-output/progress/pyodide-tqdm-progress)
+
+## Advanced customization
+
+- [Ordered process-output processors](#/package-console/extension-points/process-output-processor/component-prop)
+- [Custom link providers](#/package-console/extension-points/link-provider/component-prop)
+- [Structured output parsing](#/package-console/extension-points/structured-output-parser/component-prop)
+
+## Output viewer or terminal emulator?
+
+The built-in viewer supports ANSI formatting and common progress redraws. It does not implement arbitrary cursor movement, shell input or alternate screen buffers. Use the [Xterm addon](#/package-addons-xterm/overview) when terminal emulation is required.
+
+For a custom layout, use `ConsoleStdout` or `Terminal` without the full Console panel.

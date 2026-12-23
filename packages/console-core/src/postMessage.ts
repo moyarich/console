@@ -24,7 +24,9 @@ function originMatches(
 ): boolean {
   if (!expected) return true;
   if (typeof expected === "string") return actual === expected;
-  if (expected instanceof RegExp) return expected.test(actual);
+  if (expected instanceof RegExp) {
+    return new RegExp(expected.source, expected.flags).test(actual);
+  }
   return expected(actual);
 }
 
@@ -46,7 +48,7 @@ export function listenForConsolePostMessages({
   const handleConsoleEvent = createConsoleEventHandler(events);
 
   const handler = (event: MessageEvent) => {
-    if (source && event.source !== source) return;
+    if (source !== undefined && event.source !== source) return;
     if (!originMatches(origin, event.origin)) return;
     if (!isConsoleEnvelope(event.data)) return;
     if (event.data.channel !== channel) return;

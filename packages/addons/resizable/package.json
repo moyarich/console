@@ -44,11 +44,11 @@
     "lucide-react": "^1.47.0"
   },
   "peerDependencies": {
-    "@moyarich/console-core": "^0.3.0",
+    "@moyarich/console-core": "^0.4.0",
     "react": ">=18"
   },
   "devDependencies": {
-    "@moyarich/console-core": "0.3.0",
+    "@moyarich/console-core": "0.4.0",
     "@types/react": "^19.1.12",
     "react": "^19.2.7",
     "typescript": "^5.9.2",

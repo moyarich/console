@@ -1,5 +1,5 @@
 import { isConsoleMethod } from "./consoleMethods";
-import type { ConsoleTransportEnvelope } from "./index";
+import type { ConsoleEvent, ConsoleTransportEnvelope } from "./index";
 
 /** Stable envelope type used by package transport adapters. */
 export const CONSOLE_TRANSPORT_TYPE = "CONSOLE_PANEL" as const;
@@ -31,10 +31,17 @@ export function isConsoleEnvelope(
     return false;
   }
 
-  if (envelope.event.type === "clear") return true;
-  if (envelope.event.type !== "message") return false;
+  return isConsoleEvent(envelope.event);
+}
 
-  const message = envelope.event.message;
+/** Validates a structured event independently of its transport. */
+export function isConsoleEvent(value: unknown): value is ConsoleEvent {
+  if (!value || typeof value !== "object") return false;
+  const event = value as Partial<ConsoleEvent>;
+  if (event.type === "clear") return true;
+  if (event.type !== "message") return false;
+
+  const message = event.message;
 
   if (!message || typeof message !== "object") return false;
 

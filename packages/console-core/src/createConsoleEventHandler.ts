@@ -1,4 +1,5 @@
 import type { ConsoleEvent } from "./index";
+import { isConsoleEvent } from "./envelope";
 import type { ConsoleEventEmitter } from "./createConsoleEventEmitter";
 
 type ConsoleEventHandlers = {
@@ -24,5 +25,15 @@ export function createConsoleEventHandler(events: ConsoleEventEmitter) {
   return (event: ConsoleEvent) => {
     const handler = handlers[event.type] as (event: ConsoleEvent) => void;
     handler(event);
+  };
+}
+
+/** Accepts external runtime events without requiring a transport envelope. */
+export function createConsoleEventIngestor(events: ConsoleEventEmitter) {
+  const handle = createConsoleEventHandler(events);
+  return (value: unknown): boolean => {
+    if (!isConsoleEvent(value)) return false;
+    handle(value);
+    return true;
   };
 }

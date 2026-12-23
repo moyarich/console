@@ -10,6 +10,11 @@
 
 ## 0.4.0
 
+### Changed
+
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+
+
 ### Added
 
 - Allow an application-provided output renderer instead of the built-in React feed.

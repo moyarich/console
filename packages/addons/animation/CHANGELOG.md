@@ -9,6 +9,11 @@
 
 ## 0.4.0
 
+### Changed
+
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+
+
 ### Added
 
 - Expose sequencing and timing helpers through `/headless`, and allow a custom entry wrapper with access to the addon-owned completion and sequence state.

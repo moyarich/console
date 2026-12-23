@@ -1,0 +1,13 @@
+---
+label: External runtime ingestion
+title: External runtime ingestion and retention
+description: Receive structured runtime events and retain a bounded output history.
+---
+
+# External runtime ingestion and retention
+
+The event ingestor validates structured messages without intercepting the global console. The optional buffer retains the last three of five emitted messages and batches snapshot updates. Edit the retention limit to see how the output changes.
+
+import source from "./example.tsx?raw";
+
+<RunnableExample source={source} sourcePath="example.tsx" />

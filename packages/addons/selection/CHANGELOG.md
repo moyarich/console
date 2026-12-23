@@ -8,6 +8,11 @@
 
 ## 0.4.0
 
+### Changed
+
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+
+
 ### Added
 
 - Expose a React-free `/headless` entry point for message selection, visible ranges and optional declarative actions. Support custom message decorations and placement.

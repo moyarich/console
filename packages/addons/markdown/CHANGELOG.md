@@ -8,6 +8,11 @@
 
 ## 0.4.0
 
+### Changed
+
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+
+
 ### Added
 
 - Expose Markdown detection and a custom-renderer addon through `/headless`, without importing React or MDX UI.

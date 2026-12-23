@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+### Changed
+
+- **Breaking:** Requires Console Core 0.4.x.
+
 ## Unreleased
 
 ### Added
