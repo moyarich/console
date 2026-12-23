@@ -128,7 +128,7 @@ export function CommandInput({
       }}
     >
       <span className="console-command-input__prompt" aria-hidden="true">
-        {prompt}
+        {state.waitingForInput ? state.inputPrompt || prompt : prompt}
       </span>
       {multiline ? (
         <textarea
@@ -212,12 +212,13 @@ export function CommandInput({
           ))}
         </select>
       )}
-      {state.running ? (
+      {state.running && (
         <button type="button" onClick={controller.cancel}>
           {cancelLabel}
         </button>
-      ) : (
-        <button type="submit" disabled={!state.value.trim()}>
+      )}
+      {(!state.running || state.waitingForInput) && (
+        <button type="submit" disabled={!state.waitingForInput && !state.value.trim()}>
           {submitLabel}
         </button>
       )}

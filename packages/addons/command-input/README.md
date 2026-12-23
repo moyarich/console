@@ -41,3 +41,7 @@ The headless entry does not import React. Use `renderInput` to provide a custom 
 ## Styling
 
 The default UI uses `--mr-console-command-*` public CSS variables (gap, padding, borders, colors, focus, field and control padding). Private `--_mr-console-command-*` variables resolve those values per component. The `input` option accepts component overrides including `className` and `style`.
+
+## Interactive input
+
+The execution context exposes `readLine(prompt?)`, which returns a promise for the next submitted line, including an empty line. Responses are not recorded in command history. Cancellation rejects a pending input request. This is line-oriented application input, not a PTY or raw terminal stream.

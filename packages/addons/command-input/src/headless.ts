@@ -8,6 +8,8 @@ import {
 
 export interface CommandContext {
   readonly signal: AbortSignal;
+  /** Request a line of interactive input from the user. */
+  readLine(prompt?: string): Promise<string>;
 }
 
 export interface CommandInputOptions {
@@ -34,6 +36,8 @@ export interface CommandInputState {
   readonly value: string;
   readonly history: readonly string[];
   readonly running: boolean;
+  readonly inputPrompt?: string;
+  readonly waitingForInput: boolean;
 }
 
 export interface CommandInputController {
@@ -67,8 +71,10 @@ export function createCommandInputAddon(
     value: options.initialValue ?? "",
     history: restrictHistory(options.initialHistory ?? []),
     running: false,
+    waitingForInput: false,
   };
   let active: AbortController | undefined;
+  let pendingInput: { resolve(value: string): void; reject(error: unknown): void } | undefined;
   let cursor = state.history.length;
   let draft = state.value;
   const listeners = new Set<() => void>();
@@ -103,6 +109,7 @@ export function createCommandInputAddon(
       controller.setHistory([]);
     },
     previous() {
+      if (state.running) return;
       if (cursor === state.history.length) draft = state.value;
       if (cursor > 0) {
         cursor--;
@@ -110,18 +117,27 @@ export function createCommandInputAddon(
       }
     },
     next() {
+      if (state.running) return;
       if (cursor < state.history.length) {
         cursor++;
         update({ value: state.history[cursor] ?? draft });
       }
     },
     getCompletions() {
+      if (state.running) return [];
       return [...new Set(options.complete?.(state.value) ?? [])].filter(
         (candidate) => candidate.length > 0 && candidate !== state.value,
       );
     },
     async submit() {
       const command = state.value;
+      if (pendingInput) {
+        const request = pendingInput;
+        pendingInput = undefined;
+        update({ value: "", waitingForInput: false, inputPrompt: undefined });
+        request.resolve(command);
+        return;
+      }
       if (active || !command.trim()) return;
       const execution = new AbortController();
       active = execution;
@@ -130,18 +146,40 @@ export function createCommandInputAddon(
       draft = "";
       try {
         update({ value: "", history, running: true });
-        await options.onSubmit(command, { signal: execution.signal });
+        await options.onSubmit(command, {
+          signal: execution.signal,
+          readLine(prompt = "") {
+            if (execution.signal.aborted || active !== execution) {
+              return Promise.reject(new Error("Command is no longer active."));
+            }
+            if (pendingInput) {
+              return Promise.reject(new Error("An input request is already pending."));
+            }
+            return new Promise<string>((resolve, reject) => {
+              pendingInput = { resolve, reject };
+              update({ value: "", waitingForInput: true, inputPrompt: prompt });
+            });
+          },
+        });
       } catch (error) {
         if (!execution.signal.aborted) options.onError?.(error);
       } finally {
         if (active === execution) {
           active = undefined;
-          update({ running: false });
+          pendingInput?.reject(new Error("Command ended before input was supplied."));
+          pendingInput = undefined;
+          update({ running: false, waitingForInput: false, inputPrompt: undefined });
         }
       }
     },
     cancel() {
       active?.abort();
+      if (pendingInput) {
+        const request = pendingInput;
+        pendingInput = undefined;
+        request.reject(new Error("Command cancelled."));
+        update({ waitingForInput: false, inputPrompt: undefined });
+      }
     },
   };
 
