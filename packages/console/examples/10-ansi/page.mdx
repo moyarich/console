@@ -1,35 +1,53 @@
 ---
-label: "Rendering modes"
-description: "Structured console and ANSI process-output rendering, processors, links, and structured output parsing."
+label: "Process output (ANSI)"
+description: "Display stdout, stderr, ANSI formatting and process progress."
 ---
 
-`Console` has two distinct modes because browser console messages and process output have different semantics.
+# Process output and ANSI formatting
 
-| Mode       | Input                                 | Best for                                                                  |
-| ---------- | ------------------------------------- | ------------------------------------------------------------------------- |
-| `console`  | `ConsoleMessageData[]` or `RunOutput` | Browser-style `console.*`, rich JavaScript values, groups, tables, traces |
-| `terminal` | strings or `ConsoleStdoutEntry[]`     | Process `stdout` / `stderr`, build output, CLI output, ANSI colors        |
+Use Console's terminal mode to display text produced by a CLI, compiler, worker or other process.
 
-### Structured console mode
+## Choose the right rendering mode
 
-See [Structured messages](#/package-console/usage/plain-messages).
+| Mode | Input | Use for |
+| --- | --- | --- |
+| `console` | Structured console messages | JavaScript values, objects, tables, groups and traces |
+| `terminal` | Strings or process-output entries | stdout, stderr, ANSI colors and progress |
 
-### ANSI process-output mode
+For structured console messages, see [Structured messages](#/package-console/usage/plain-messages).
 
-See [ANSI process entries](#/package-console/ansi/terminal).
+## Quick start
 
-#### Carriage-return and progress output
+```tsx
+import { Console } from "@moyarich/console";
+import "@moyarich/console/styles.css";
 
-See the [Pyodide + tqdm progress example](#/package-console/ansi/progress/pyodide-tqdm-progress) for a browser-based progress demonstration.
+<Console
+  mode="terminal"
+  messages={[
+    { data: "\u001b[32mServer ready\u001b[0m", stream: "stdout" },
+    { data: "\u001b[31mConnection failed\u001b[0m", stream: "stderr" },
+  ]}
+/>;
+```
 
-### Process output with ordered processors
+ANSI escape sequences format text. They do not require a terminal emulator.
 
-See [Ordered process output processors](#/package-console/extension-points/process-output-processor/component-prop).
+## Examples
 
-### Interactive links and custom link providers
+- [ANSI formatting and process entries](#/package-console/ansi/terminal)
+- [TypeScript compiler diagnostics](#/package-console/ansi/typescript-compile-error)
+- [Carriage-return progress](#/package-console/ansi/progress/carriage-return-progress)
+- [Python tqdm progress](#/package-console/ansi/progress/pyodide-tqdm-progress)
 
-See [Structured link provider](#/package-console/extension-points/link-provider/component-prop) and [ANSI link provider](#/package-console/extension-points/link-provider/component-prop).
+## Advanced customization
 
-### Parse structured values from ANSI output
+- [Ordered process-output processors](#/package-console/extension-points/process-output-processor/component-prop)
+- [Custom link providers](#/package-console/extension-points/link-provider/component-prop)
+- [Structured output parsing](#/package-console/extension-points/structured-output-parser/component-prop)
 
-See [Structured output parsing](#/package-console/extension-points/structured-output-parser/component-prop).
+## Output viewer or terminal emulator?
+
+The built-in viewer supports ANSI formatting and common progress redraws. It does not implement arbitrary cursor movement, shell input or alternate screen buffers. Use the Xterm addon when terminal emulation is required.
+
+For a custom layout, use `ConsoleStdout` or `Terminal` without the full Console panel.
