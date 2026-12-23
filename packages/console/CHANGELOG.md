@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize or hide built-in frame icons and compose header controls using clear and copy-output callbacks.
+
+### Changed
+
+- Accept compatible Console Core 0.3.x releases rather than pinning one patch version.
+
 ## 0.3.1
 
 ### Added

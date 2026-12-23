@@ -110,11 +110,22 @@ export interface ConsoleHeaderContext extends ConsolePanelElementContext {
   readonly start: ReactNode;
   readonly end: ReactNode;
   readonly actions: ReactNode;
+  readonly clear: (() => void) | undefined;
+  readonly copyOutput: (() => void) | undefined;
 }
 
 /** Header content or a renderer that composes the built-in header slots. */
 export type ConsoleHeader =
   ReactNode | ((context: ConsoleHeaderContext) => ReactNode);
+
+/** Optional replacements for the built-in frame icons. Null hides an icon. */
+export interface ConsoleFrameIcons {
+  heading?: ReactNode;
+  actions?: ReactNode;
+  copy?: ReactNode;
+  clear?: ReactNode;
+  empty?: ReactNode;
+}
 
 /** Props shared by structured and terminal console modes. */
 interface ConsoleSharedProps {
@@ -174,6 +185,8 @@ interface ConsoleSharedProps {
   autoScroll?: boolean;
   /** Header slot. Omit for the default header; pass null to hide it. */
   header?: ConsoleHeader;
+  /** Replace individual built-in frame icons without changing their controls. */
+  icons?: ConsoleFrameIcons;
   /** Whether to include the built-in clear command when `onClear` is provided. @default true */
   showClearButton?: boolean;
   /** Additional React content rendered in the header actions popover. */
@@ -447,6 +460,7 @@ function ConsoleFrame({
   announcementMode = "off",
   outputLabel,
   header,
+  icons,
   showClearButton = true,
   actions,
   panelActions,
@@ -566,11 +580,15 @@ function ConsoleFrame({
     );
     const heading = (
       <div className="console-heading">
-        <SquareTerminal
-          className="console-heading-icon"
-          size={19}
-          aria-hidden="true"
-        />
+        {icons?.heading === undefined ? (
+          <SquareTerminal
+            className="console-heading-icon"
+            size={19}
+            aria-hidden="true"
+          />
+        ) : (
+          icons.heading
+        )}
         <div className="console-heading-copy">
           <h2>{resolvedTitle}</h2>
           {subtitle && <p>{subtitle}</p>}
@@ -587,7 +605,11 @@ function ConsoleFrame({
           popoverTarget={actionsPopoverId}
           title={strings.actions}
         >
-          <MoreHorizontal size={18} aria-hidden="true" />
+          {icons?.actions === undefined ? (
+            <MoreHorizontal size={18} aria-hidden="true" />
+          ) : (
+            icons.actions
+          )}
         </button>
 
         <div
@@ -647,7 +669,12 @@ function ConsoleFrame({
                 disabled={!hasMessages}
                 onClick={copyOutput}
               >
-                <Copy size={14} aria-hidden="true" /> Copy output
+                {icons?.copy === undefined ? (
+                  <Copy size={14} aria-hidden="true" />
+                ) : (
+                  icons.copy
+                )}{" "}
+                Copy output
               </button>
             )}
 
@@ -658,7 +685,12 @@ function ConsoleFrame({
                 disabled={!hasMessages}
                 onClick={clear}
               >
-                <Trash2 size={14} aria-hidden="true" /> Clear
+                {icons?.clear === undefined ? (
+                  <Trash2 size={14} aria-hidden="true" />
+                ) : (
+                  icons.clear
+                )}{" "}
+                Clear
               </button>
             )}
           </div>
@@ -675,6 +707,8 @@ function ConsoleFrame({
           start,
           end,
           actions: actionMenu,
+          clear: onClear ? clear : undefined,
+          copyOutput: showCopyButton ? copyOutput : undefined,
         })
       ) : (
         <>
@@ -734,11 +768,15 @@ function ConsoleFrame({
               message: emptyMessage ?? "",
               renderDefault: () => (
                 <div className="console-empty">
-                  <SquareTerminal
-                    className="console-empty-icon"
-                    size={28}
-                    aria-hidden="true"
-                  />
+                  {icons?.empty === undefined ? (
+                    <SquareTerminal
+                      className="console-empty-icon"
+                      size={28}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    icons.empty
+                  )}
                   <span>{emptyMessage}</span>
                 </div>
               ),

@@ -178,6 +178,42 @@ describe("Console rendering", () => {
     expect(html).not.toContain('class="console-actions result-actions"');
   });
 
+  it("supports custom frame icons and hidden default icons", () => {
+    const html = renderToStaticMarkup(
+      <Console
+        icons={{ heading: null, empty: <span>Custom empty icon</span> }}
+      />,
+    );
+
+    expect(html).not.toContain("console-heading-icon");
+    expect(html).not.toContain("console-empty-icon");
+    expect(html).toContain("Custom empty icon");
+  });
+
+  it("exposes commands to custom terminal headers", () => {
+    const html = renderToStaticMarkup(
+      <Console
+        mode="terminal"
+        messages={["output"]}
+        onClear={() => undefined}
+        header={({ clear, copyOutput, hasMessages }) => (
+          <>
+            <button disabled={!hasMessages} onClick={clear}>
+              Reset
+            </button>
+            <button disabled={!hasMessages} onClick={copyOutput}>
+              Copy
+            </button>
+          </>
+        )}
+      />,
+    );
+
+    expect(html).toContain(">Reset</button>");
+    expect(html).toContain(">Copy</button>");
+    expect(html).not.toContain("console-actions-trigger");
+  });
+
   it("can hide the header", () => {
     const html = renderToStaticMarkup(
       <Console
