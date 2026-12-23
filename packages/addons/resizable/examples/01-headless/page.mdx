@@ -17,6 +17,8 @@ Drag either border-centered grip, or focus it and use the arrow keys. Reset rest
 
 ## Custom CSS
 
+Set `--mr-resize-demo-focus-outline` and `--mr-resize-demo-focus-offset` to theme keyboard focus for both controls. Override `--mr-resize-demo-handle-focus-outline` / `--mr-resize-demo-handle-focus-offset` or `--mr-resize-demo-reset-focus-outline` / `--mr-resize-demo-reset-focus-offset` independently when needed.
+
 ```css
 .mr-resize-demo {
   --_mr-demo-border: var(--mr-resize-demo-border, light-dark(#e4e4e7, #303036));
@@ -26,6 +28,12 @@ Drag either border-centered grip, or focus it and use the arrow keys. Reset rest
   --_mr-demo-muted: var(--mr-resize-demo-muted, light-dark(#71717a, #a1a1aa));
   --_mr-demo-grip: var(--mr-resize-demo-grip, light-dark(#a1a1aa, #71717a));
   --_mr-demo-gutter: var(--mr-resize-demo-gutter, 16px);
+  --_mr-demo-focus-outline: var(--mr-resize-demo-focus-outline, 2px solid Highlight);
+  --_mr-demo-focus-offset: var(--mr-resize-demo-focus-offset, -2px);
+  --_mr-demo-handle-focus-outline: var(--mr-resize-demo-handle-focus-outline, var(--_mr-demo-focus-outline));
+  --_mr-demo-handle-focus-offset: var(--mr-resize-demo-handle-focus-offset, var(--_mr-demo-focus-offset));
+  --_mr-demo-reset-focus-outline: var(--mr-resize-demo-reset-focus-outline, var(--_mr-demo-focus-outline));
+  --_mr-demo-reset-focus-offset: var(--mr-resize-demo-reset-focus-offset, var(--_mr-demo-focus-offset));
   --_mr-demo-radius: var(--mr-resize-demo-radius, 10px);
   color: var(--_mr-demo-text);
   background: var(--_mr-demo-surface);
@@ -185,10 +193,13 @@ Drag either border-centered grip, or focus it and use the arrow keys. Reset rest
 .mr-resize-demo .mr-resize-demo-active::before {
   background: var(--_mr-demo-text);
 }
-.mr-resize-demo-handle:focus-visible,
-.mr-resize-demo-reset:focus-visible {
-  outline: 2px solid Highlight;
-  outline-offset: -2px;
+.mr-resize-demo .mr-resize-demo-handle:focus-visible {
+  outline: var(--_mr-demo-handle-focus-outline);
+  outline-offset: var(--_mr-demo-handle-focus-offset);
+}
+.mr-resize-demo .mr-resize-demo-reset:focus-visible {
+  outline: var(--_mr-demo-reset-focus-outline);
+  outline-offset: var(--_mr-demo-reset-focus-offset);
 }
 .mr-resize-demo-footer {
   color: var(--_mr-demo-muted);
