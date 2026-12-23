@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { MetadataEntry, type MetadataEntryOptions } from "./MetadataEntry";
+export { MetadataEntry };
+export type { MetadataEntryOptions };
 import {
   createConsoleMetadataAddon as createHeadlessAddon,
   type ConsoleMetadataHeadlessOptions,
@@ -7,7 +10,7 @@ import {
 import "./Metadata.css";
 export * from "./headless";
 
-export interface ConsoleMetadataAddonOptions extends ConsoleMetadataOptions {
+export interface ConsoleMetadataAddonOptions extends ConsoleMetadataOptions, MetadataEntryOptions {
   render?: ConsoleMetadataHeadlessOptions["render"];
 }
 
@@ -19,17 +22,16 @@ export function createConsoleMetadataAddon(
     render:
       options.render ??
       (({ source, timestamp }, context) => (
-        <div className="console-metadata-entry">
-          <div className="console-metadata-labels">
-            {source && (
-              <span className="console-metadata-source">{source}</span>
-            )}
-            {timestamp && (
-              <time className="console-metadata-timestamp">{timestamp}</time>
-            )}
-          </div>
+        <MetadataEntry
+          source={source}
+          timestamp={timestamp}
+          className={options.className}
+          style={options.style}
+          renderSource={options.renderSource}
+          renderTimestamp={options.renderTimestamp}
+        >
           {context.renderDefault() as ReactNode}
-        </div>
+        </MetadataEntry>
       )),
   });
 }
