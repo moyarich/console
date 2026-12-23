@@ -4,10 +4,12 @@
 
 ### Added
 
+- Transport-independent event validation and external runtime ingestion.
 - Selective subscriptions to console data snapshots with configurable equality.
 
 ### Fixed
 
+- Honor explicit null postMessage sources and avoid stateful origin regex matching.
 - Complete addon and resource cleanup even when a disposal callback throws.
 - Prevent stale activation handles from unloading a newer activation.
 - Preserve activation and cleanup errors when both fail.
