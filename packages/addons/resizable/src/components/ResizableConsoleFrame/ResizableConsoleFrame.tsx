@@ -50,6 +50,14 @@ export interface ResizableConsoleAddonOptions {
   className?: string;
   /** Additional inline styles and CSS custom-property overrides applied to the addon-owned frame. */
   style?: CSSProperties;
+  /** Render application-owned grip content for any resize handle. */
+  renderHandle?: (context: { axis: "horizontal" | "vertical" | "both"; active: boolean }) => ReactNode;
+  /** Optional accessible label overrides for the handles. */
+  handleLabels?: Partial<Record<"horizontal" | "vertical" | "both", string>>;
+  /** Arrow-key resize increment in px. @default 10 */
+  keyboardStep?: number;
+  /** Shift-arrow resize increment in px. @default 50 */
+  keyboardShiftStep?: number;
   /** Called whenever a drag updates the rendered frame size. */
   onResize?: (size: ConsoleResizeSize) => void;
 }
@@ -105,6 +113,10 @@ export function ResizableConsoleFrame({
     onResize,
     locale = "en",
     translations,
+    renderHandle,
+    handleLabels,
+    keyboardStep = 10,
+    keyboardShiftStep = 50,
   } = options;
   const labels = resolveAddonMessages(locale, translations);
   const axes = resolveConsoleResizeAxes(direction);
@@ -265,7 +277,7 @@ export function ResizableConsoleFrame({
     const bounds = frame.getBoundingClientRect();
     const parentWidth =
       frame.parentElement?.getBoundingClientRect().width ?? Infinity;
-    const step = event.shiftKey ? 50 : 10;
+    const step = event.shiftKey ? keyboardShiftStep : keyboardStep;
     let nextWidth = bounds.width;
     let nextHeight = bounds.height;
     if (horizontal) {
@@ -306,8 +318,8 @@ export function ResizableConsoleFrame({
         aria-valuemin={minWidth}
         aria-valuemax={maxWidth}
         aria-valuenow={typeof width === "number" ? width : undefined}
-        aria-label={labels.horizontal}
-        title={labels.horizontalTitle}
+        aria-label={handleLabels?.horizontal ?? labels.horizontal}
+        title={handleLabels?.horizontal ?? labels.horizontalTitle}
         tabIndex={0}
         data-console-resize-axis="horizontal"
         onKeyDown={(event) => resizeWithKeyboard(event, "horizontal")}
@@ -318,7 +330,7 @@ export function ResizableConsoleFrame({
         onPointerCancel={stopResize}
       >
         <span className="console-resize-grip" aria-hidden="true">
-          <GripVertical size={14} />
+          {renderHandle ? renderHandle({ axis: "horizontal", active: activeAxis === "horizontal" }) : <GripVertical size={14} />}
         </span>
       </div>
     );
@@ -337,8 +349,8 @@ export function ResizableConsoleFrame({
         aria-valuemin={minHeight}
         aria-valuemax={maxHeight}
         aria-valuenow={typeof height === "number" ? height : undefined}
-        aria-label={labels.vertical}
-        title={labels.verticalTitle}
+        aria-label={handleLabels?.vertical ?? labels.vertical}
+        title={handleLabels?.vertical ?? labels.verticalTitle}
         tabIndex={0}
         data-console-resize-axis="vertical"
         onKeyDown={(event) => resizeWithKeyboard(event, "vertical")}
@@ -349,7 +361,7 @@ export function ResizableConsoleFrame({
         onPointerCancel={stopResize}
       >
         <span className="console-resize-grip" aria-hidden="true">
-          <GripHorizontal size={14} />
+          {renderHandle ? renderHandle({ axis: "vertical", active: activeAxis === "vertical" }) : <GripHorizontal size={14} />}
         </span>
       </div>
     );
@@ -364,8 +376,8 @@ export function ResizableConsoleFrame({
       <div
         className="console-resize-corner-handle"
         role="separator"
-        aria-label={labels.both}
-        title={labels.bothTitle}
+        aria-label={handleLabels?.both ?? labels.both}
+        title={handleLabels?.both ?? labels.bothTitle}
         tabIndex={0}
         data-console-resize-axis="both"
         onKeyDown={(event) => resizeWithKeyboard(event, "both")}
@@ -375,7 +387,7 @@ export function ResizableConsoleFrame({
         onPointerUp={stopResize}
         onPointerCancel={stopResize}
       >
-        <MoveDiagonal2 size={15} aria-hidden="true" />
+        {renderHandle ? renderHandle({ axis: "both", active: activeAxis === "both" }) : <MoveDiagonal2 size={15} aria-hidden="true" />}
       </div>
     );
   };
