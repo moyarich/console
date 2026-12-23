@@ -1,0 +1,27 @@
+.console-command-input {
+  --_mr-console-command-gap: var(--mr-console-command-gap, 0.5rem);
+  display: flex;
+  align-items: center;
+  gap: var(--_mr-console-command-gap);
+  padding: var(--mr-console-command-padding, 0.5rem);
+  border-top: 1px solid var(--mr-console-command-border, currentColor);
+  font: inherit;
+}
+
+.console-command-input input {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.console-command-input button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--mr-console-command-border, currentColor);
+  border-radius: var(--mr-console-command-radius, 0.25rem);
+  padding: var(--mr-console-command-button-padding, 0.25rem 0.5rem);
+  font: inherit;
+}
