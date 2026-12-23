@@ -689,7 +689,7 @@ function ConsoleFrame({
 
   const renderDefaultFrame = () => (
     <article
-      className={`console console-panel ${className}`.trim()}
+      className={`console console-panel console-panel-overflow-${outputOverflow} ${className}`.trim()}
       style={style}
       data-console-mode={mode}
       data-console-output-overflow={outputOverflow}
