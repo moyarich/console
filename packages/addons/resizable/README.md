@@ -49,6 +49,21 @@ The default edge grips are CSS-only pills centered on the frame perimeter. Set `
 
 ## Headless usage (0.4.0+)
 
+```ts
+import { createConsoleResizeController } from "@moyarich/console-addon-resizable/headless";
+
+const controller = createConsoleResizeController({ direction: "both" });
+const unsubscribe = controller.subscribe(() => console.log(controller.getState()));
+const measurement = { width: 720, height: 300, parentWidth: 900 };
+controller.startResize("both", { x: 0, y: 0 }, measurement);
+controller.moveResize({ x: 20, y: 10 });
+controller.endResize();
+unsubscribe();
+```
+
+The host supplies measurements, pointer capture, event wiring and presentation. The controller owns sizing, constraints, axis/edge calculations, keyboard increments and observable state. No React or CSS import is required.
+
+
 Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
 
 ```ts

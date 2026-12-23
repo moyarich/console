@@ -4,6 +4,7 @@
 
 ### Added
 
+- Export `createConsoleResizeController` from `/headless` with observable state, drag lifecycle, keyboard resizing, and host-measured constraints. The React frame delegates resize calculations and state to the same controller.
 - Export framework-independent `resolveConsoleResizeAxes` and `clampConsoleResizeSize` helpers through `/headless`.
 - Export `ResizableConsoleFrame` and support `renderFrame` for application-owned frame presentation.
 - Add `renderHandle({ axis, active })` to replace the default grip content without reimplementing pointer or keyboard interactions.
