@@ -6,6 +6,7 @@ import {
   type RunnableExampleProps,
 } from "../components/RunnableExample";
 import { MdxCodeBlock } from "./components/MdxCodeBlock";
+import { EditPageLink } from "../components/ui/EditPageLink";
 import { MdxTable } from "./components/MdxTable";
 import "./mdx.css";
 
@@ -22,6 +23,7 @@ export function PlaygroundMDXProvider({
     () => ({
       Console,
       Terminal,
+      EditPageLink,
       pre: MdxCodeBlock,
       table: MdxTable,
       RunnableExample: (props: RunnableExampleProps) => (
