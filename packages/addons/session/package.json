@@ -30,12 +30,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@moyarich/console-core": "^0.3.0"
+    "@moyarich/console-core": "^0.3.0 || ^0.4.0"
   },
   "devDependencies": {
     "typescript": "^5.9.2",
     "vite": "^7.1.5",
-    "@moyarich/console-core": "0.3.0"
+    "@moyarich/console-core": "0.4.0"
   },
   "repository": {
     "type": "git",
