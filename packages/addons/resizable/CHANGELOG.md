@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Customize individual resize handle classes and inline styles.
+
 ## 0.4.0
 
 ### Breaking changes
