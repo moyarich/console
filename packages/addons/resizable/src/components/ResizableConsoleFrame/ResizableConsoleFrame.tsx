@@ -3,7 +3,6 @@ import {
   type AddonTranslations,
 } from "../../localization";
 import "./ResizableConsoleFrame.css";
-import { GripHorizontal, GripVertical, MoveDiagonal2 } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -50,6 +49,8 @@ export interface ResizableConsoleAddonOptions {
   className?: string;
   /** Additional inline styles and CSS custom-property overrides applied to the addon-owned frame. */
   style?: CSSProperties;
+  /** Show the diagonal corner grip when both axes are enabled. @default false */
+  showCornerHandle?: boolean;
   /** Render application-owned grip content for any resize handle. */
   renderHandle?: (context: { axis: "horizontal" | "vertical" | "both"; active: boolean }) => ReactNode;
   /** Optional accessible label overrides for the handles. */
@@ -114,6 +115,7 @@ export function ResizableConsoleFrame({
     locale = "en",
     translations,
     renderHandle,
+    showCornerHandle = false,
     handleLabels,
     keyboardStep = 10,
     keyboardShiftStep = 50,
@@ -312,7 +314,7 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className="console-resize-handle"
+        className={`console-resize-handle console-resize-handle-horizontal${activeAxis === "horizontal" ? " console-resize-active" : ""}`}
         role="separator"
         aria-orientation="vertical"
         aria-valuemin={minWidth}
@@ -330,7 +332,7 @@ export function ResizableConsoleFrame({
         onPointerCancel={stopResize}
       >
         <span className="console-resize-grip" aria-hidden="true">
-          {renderHandle ? renderHandle({ axis: "horizontal", active: activeAxis === "horizontal" }) : <GripVertical size={14} />}
+          {renderHandle ? renderHandle({ axis: "horizontal", active: activeAxis === "horizontal" }) : null}
         </span>
       </div>
     );
@@ -343,7 +345,7 @@ export function ResizableConsoleFrame({
 
     return (
       <div
-        className="console-resize-handle"
+        className={`console-resize-handle console-resize-handle-vertical${activeAxis === "vertical" ? " console-resize-active" : ""}`}
         role="separator"
         aria-orientation="horizontal"
         aria-valuemin={minHeight}
@@ -361,20 +363,20 @@ export function ResizableConsoleFrame({
         onPointerCancel={stopResize}
       >
         <span className="console-resize-grip" aria-hidden="true">
-          {renderHandle ? renderHandle({ axis: "vertical", active: activeAxis === "vertical" }) : <GripHorizontal size={14} />}
+          {renderHandle ? renderHandle({ axis: "vertical", active: activeAxis === "vertical" }) : null}
         </span>
       </div>
     );
   };
 
   const renderCornerHandle = () => {
-    if (direction !== "both") {
+    if (direction !== "both" || !showCornerHandle) {
       return null;
     }
 
     return (
       <div
-        className="console-resize-corner-handle"
+        className={`console-resize-corner-handle${activeAxis === "both" ? " console-resize-active" : ""}`}
         role="separator"
         aria-label={handleLabels?.both ?? labels.both}
         title={handleLabels?.both ?? labels.bothTitle}
@@ -387,7 +389,7 @@ export function ResizableConsoleFrame({
         onPointerUp={stopResize}
         onPointerCancel={stopResize}
       >
-        {renderHandle ? renderHandle({ axis: "both", active: activeAxis === "both" }) : <MoveDiagonal2 size={15} aria-hidden="true" />}
+        {renderHandle ? renderHandle({ axis: "both", active: activeAxis === "both" }) : <span className="console-resize-corner-grip" aria-hidden="true" />}
       </div>
     );
   };
@@ -397,6 +399,8 @@ export function ResizableConsoleFrame({
       ref={frameRef}
       className={[
         "console-resizable-frame",
+        axes.horizontal && "console-resize-width",
+        axes.vertical && "console-resize-height",
         axes.horizontal && (horizontalEdge === "end" ? "console-resize-gutter-right" : "console-resize-gutter-left"),
         axes.vertical && (verticalEdge === "end" ? "console-resize-gutter-bottom" : "console-resize-gutter-top"),
         className,

@@ -17,6 +17,7 @@
 
 ### Changed
 
+- Replace icon grips with CSS-only border-centered pills and separate 16px drag targets. Use one inset perimeter and class-based selectors. The diagonal corner grip is opt-in via `showCornerHandle`; custom handle rendering remains supported.
 - Give the resizable frame a single rounded perimeter border and shared background, remove the nested console panel perimeter, and show separator lines only during interaction. Expose frame border, radius and background theme properties.
 - Join resize separator centerlines at the corner and remove the floating corner border and background. Keep the diagonal grip and keyboard focus inside the resize gutter.
 - Reserve resize gutters outside the content viewport on enabled edges, preventing handles from covering code or scrollbars. Use compact border-integrated grips and constrain the corner target to the gutter.

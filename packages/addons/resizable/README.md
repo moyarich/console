@@ -45,6 +45,8 @@ createResizableConsoleAddon({
 });
 ```
 
+The default edge grips are CSS-only pills centered on the frame perimeter. Set `showCornerHandle: true` to enable the optional diagonal grip. The visible grip dimensions and drag target size are independently themeable.
+
 ## Headless usage (0.4.0+)
 
 Import from the explicit `/headless` subpath to use the framework-independent API without loading the default React UI.
