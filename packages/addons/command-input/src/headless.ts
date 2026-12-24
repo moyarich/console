@@ -85,6 +85,11 @@ export function createCommandInputController(
   };
   let active: AbortController | undefined;
   let pendingInput: { resolve(value: string): void; reject(error: unknown): void } | undefined;
+  const rejectPendingInput = (error: unknown) => {
+    const request = pendingInput;
+    pendingInput = undefined;
+    request?.reject(error);
+  };
   let cursor = state.history.length;
   let draft = state.value;
   const listeners = new Set<() => void>();
@@ -188,8 +193,7 @@ export function createCommandInputController(
       } finally {
         if (active === execution) {
           active = undefined;
-          pendingInput?.reject(new Error("Command ended before input was supplied."));
-          pendingInput = undefined;
+          rejectPendingInput(new Error("Command ended before input was supplied."));
           update({
             running: false,
             waitingForInput: false,

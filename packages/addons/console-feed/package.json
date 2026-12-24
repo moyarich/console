@@ -77,5 +77,10 @@
   "homepage": "https://moyarich.github.io/console/",
   "bugs": {
     "url": "https://github.com/moyarich/console/issues"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": false
+    }
   }
 }
