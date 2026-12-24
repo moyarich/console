@@ -31,6 +31,7 @@ on:
           - all
           - packages/addons/animation
           - packages/addons/annotations
+          - packages/addons/command-input
           - packages/addons/console-feed
           - packages/addons/data-export
           - packages/addons/diagnostics
