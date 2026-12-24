@@ -44,7 +44,9 @@ export function createTestResultsController(
       failed: 0,
       skipped: 0,
     };
-    for (const result of unique) counts[result.status]++;
+    for (const result of unique) {
+      counts[result.status] += 1;
+    }
     return { results: unique, counts };
   }
 
@@ -65,7 +67,14 @@ export function createTestResultsController(
     },
     setResults,
     upsert(result) {
-      setResults([...state.results, result]);
+      const index = state.results.findIndex((existing) => existing.id === result.id);
+      if (index < 0) {
+        setResults([...state.results, result]);
+        return;
+      }
+      const results = [...state.results];
+      results[index] = result;
+      setResults(results);
     },
     clear() {
       setResults([]);
