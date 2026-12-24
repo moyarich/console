@@ -1,0 +1,86 @@
+.console-test-results {
+  --_mr-console-test-border: var(--mr-console-test-border, light-dark(#d4d4d8, #3f3f46));
+  --_mr-console-test-muted: var(--mr-console-test-muted, light-dark(#52525b, #a1a1aa));
+  --_mr-console-test-pass: var(--mr-console-test-pass, light-dark(#166534, #86efac));
+  --_mr-console-test-fail: var(--mr-console-test-fail, light-dark(#b91c1c, #fca5a5));
+  --_mr-console-test-surface: var(--mr-console-test-surface, light-dark(#f4f4f5, #27272a));
+  display: grid;
+  gap: var(--mr-console-test-gap, 8px);
+  padding: var(--mr-console-test-padding, 12px);
+  border-block-start: 1px solid var(--_mr-console-test-border);
+  max-height: var(--mr-console-test-max-height, 320px);
+  overflow: auto;
+  min-width: 0;
+  font-size: var(--mr-console-test-font-size, 13px);
+}
+
+.console-test-results-header,
+.console-test-results-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.console-test-results-summary,
+.console-test-results-duration,
+.console-test-results-empty,
+.console-test-results-label {
+  color: var(--_mr-console-test-muted);
+  font-size: 12px;
+}
+
+.console-test-results-case {
+  border: 1px solid var(--_mr-console-test-border);
+  border-radius: var(--mr-console-test-radius, 6px);
+  min-width: 0;
+}
+
+.console-test-results-row {
+  cursor: pointer;
+  padding: 8px;
+}
+
+.console-test-results-row:focus-visible {
+  outline: var(--mr-console-test-focus-outline, 2px solid Highlight);
+  outline-offset: -2px;
+}
+
+.console-test-results-status {
+  color: var(--_mr-console-test-muted);
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.console-test-results-status-passed {
+  color: var(--_mr-console-test-pass);
+}
+
+.console-test-results-status-failed {
+  color: var(--_mr-console-test-fail);
+}
+
+.console-test-results-name {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.console-test-results-details {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border-block-start: 1px solid var(--_mr-console-test-border);
+}
+
+.console-test-results-field {
+  min-width: 0;
+}
+
+.console-test-results-value {
+  margin: 4px 0 0;
+  padding: 8px;
+  background: var(--_mr-console-test-surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}

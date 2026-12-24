@@ -97,6 +97,12 @@
       "@moyarich/console-addon-session": [
         "../../packages/addons/session/src/index.ts"
       ],
+      "@moyarich/console-addon-test-results/headless": [
+        "../../packages/addons/test-results/src/headless.ts"
+      ],
+      "@moyarich/console-addon-test-results": [
+        "../../packages/addons/test-results/src/index.ts"
+      ],
       "@moyarich/console-addon-xterm": [
         "../../packages/addons/xterm/src/index.tsx"
       ],
