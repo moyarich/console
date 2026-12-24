@@ -7,6 +7,7 @@ import {
   DEFAULT_PLAYGROUND_PATH,
   resolvePlaygroundRoute,
 } from "@src/playground-registry";
+import { getAdjacentPages } from "@src/utils/getAdjacentPages";
 import { buildPlaygroundPath } from "@src/utils/playgroundRouting";
 import { PACKAGE_NAVIGATION } from "@src/playground-registry/package-sections";
 import { REPOSITORY_DOCS_SECTIONS } from "@src/playground-registry/repository-docs-sections";
@@ -34,6 +35,7 @@ export function Playground() {
   const navigate = useNavigate();
   const mainRef = useRef<HTMLElement>(null);
   const route = resolvePlaygroundRoute(location.pathname);
+  const routeSectionId = route?.section.id;
   const routePageId = route?.page.id;
   const routeOutlineId = route?.outline?.id;
 
@@ -54,7 +56,7 @@ export function Playground() {
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [routeOutlineId, routePageId]);
+  }, [routeOutlineId, routePageId, routeSectionId]);
 
   if (!route) {
     return <Navigate to={DEFAULT_PLAYGROUND_PATH} replace />;
@@ -121,6 +123,7 @@ export function Playground() {
           key={`${section.id}/${selectedPage.id}`}
           section={section}
           page={selectedPage}
+          adjacentPages={getAdjacentPages(documentationSections, section.id, selectedPage.id)}
           activeOutlineId={outline?.id}
         >
           <PlaygroundMDXProvider pageTitle={selectedPage.label}>
