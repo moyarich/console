@@ -23,7 +23,7 @@ export function TestResults({
       <div className="console-test-results-header">
         <strong>{title}</strong>
         <span role="status" className="console-test-results-summary">
-          {counts.passed}/{results.length} passed · {counts.failed} failed
+          {counts.passed}/{counts.passed + counts.failed} passed · {counts.failed} failed
           {counts.running > 0 && ` · ${counts.running} running`}
           {counts.pending > 0 && ` · ${counts.pending} pending`}
           {counts.skipped > 0 && ` · ${counts.skipped} skipped`}
