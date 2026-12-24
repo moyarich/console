@@ -90,6 +90,10 @@ export default defineConfig({
         replacement: workspaceSource("addons/animation/src/headless.ts"),
       },
       {
+        find: /^@moyarich\/console-addon-command-input\/headless$/,
+        replacement: workspaceSource("addons/command-input/src/headless.ts"),
+      },
+      {
         find: /^@moyarich\/console-addon-annotations\/headless$/,
         replacement: workspaceSource("addons/annotations/src/headless.ts"),
       },
@@ -126,6 +130,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./src", import.meta.url)),
       },
       {
+        find: /^@moyarich\/console-addon-command-input\/styles\.css$/,
+        replacement: workspaceSource("addons/command-input/src/CommandInput.css"),
+      },
+      {
         find: "@moyarich/console-addon-resizable/styles.css",
         replacement: workspaceSource(
           "addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css",
@@ -138,6 +146,10 @@ export default defineConfig({
       {
         find: /^@moyarich\/console-addon-annotations$/,
         replacement: workspaceSource("addons/annotations/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-command-input$/,
+        replacement: workspaceSource("addons/command-input/src/index.ts"),
       },
       {
         find: /^@moyarich\/console-addon-console-feed$/,

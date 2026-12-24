@@ -1,4 +1,5 @@
 import * as AnimationHeadless from "@moyarich/console-addon-animation/headless";
+import * as CommandInputHeadless from "@moyarich/console-addon-command-input/headless";
 import * as AnnotationsHeadless from "@moyarich/console-addon-annotations/headless";
 import * as FilteringHeadless from "@moyarich/console-addon-filtering/headless";
 import * as MarkdownHeadless from "@moyarich/console-addon-markdown/headless";
@@ -20,6 +21,7 @@ import * as DiagnosticsAddonPackage from "@moyarich/console-addon-diagnostics";
 import * as FilteringAddonPackage from "@moyarich/console-addon-filtering";
 import * as ImperativeScrollingAddonPackage from "@moyarich/console-addon-imperative-scrolling";
 import * as MarkdownAddonPackage from "@moyarich/console-addon-markdown";
+import * as CommandInputAddonPackage from "@moyarich/console-addon-command-input";
 import * as ConsoleFeedAddonPackage from "@moyarich/console-addon-console-feed";
 import * as XtermAddonPackage from "@moyarich/console-addon-xterm";
 import * as LinksAddonPackage from "@moyarich/console-addon-links";
@@ -34,6 +36,7 @@ import * as JSXRuntime from "react/jsx-runtime";
 export const DEFAULT_RUNTIME_MODULES: Readonly<Record<string, unknown>> = {
   "@moyarich/console-addon-animation/headless": AnimationHeadless,
   "@moyarich/console-addon-annotations/headless": AnnotationsHeadless,
+  "@moyarich/console-addon-command-input/headless": CommandInputHeadless,
   "@moyarich/console-addon-filtering/headless": FilteringHeadless,
   "@moyarich/console-addon-markdown/headless": MarkdownHeadless,
   "@moyarich/console-addon-metadata/headless": MetadataHeadless,
@@ -59,6 +62,8 @@ export const DEFAULT_RUNTIME_MODULES: Readonly<Record<string, unknown>> = {
   "@moyarich/console-addon-imperative-scrolling":
     ImperativeScrollingAddonPackage,
   "@moyarich/console-addon-markdown": MarkdownAddonPackage,
+  "@moyarich/console-addon-command-input": CommandInputAddonPackage,
+  "@moyarich/console-addon-command-input/styles.css": {},
   "@moyarich/console-addon-console-feed": ConsoleFeedAddonPackage,
   "@moyarich/console-addon-xterm": XtermAddonPackage,
   "@moyarich/console-addon-links": LinksAddonPackage,

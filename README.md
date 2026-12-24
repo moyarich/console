@@ -79,6 +79,7 @@ Console is a family of independently installable packages. Start with `@moyarich
 | `@moyarich/console-core`                       | Shared contracts for building and integrating addons        |
 | `@moyarich/console-addon-animation`            | Animated process-output display                             |
 | `@moyarich/console-addon-annotations`          | Message annotations and labels                              |
+| `@moyarich/console-addon-command-input`       | Interactive application-owned command input                |
 | `@moyarich/console-addon-console-feed`         | Console feed integration                                    |
 | `@moyarich/console-addon-data-export`          | Export console output data                                  |
 | `@moyarich/console-addon-diagnostics`          | Console diagnostics                                         |

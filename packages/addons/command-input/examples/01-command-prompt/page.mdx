@@ -1,0 +1,14 @@
+---
+label: "Command prompt"
+description: "Run application-defined commands with completion, history and cancellation."
+---
+
+# Interactive command prompt
+
+This example handles commands in the application; it does not spawn a shell. Try `help`, `status`, `echo hello`, `clear`, or `sleep` to demonstrate cancellation.
+
+Use Up/Down to navigate suggestions, Enter to accept the highlighted suggestion, and Escape to dismiss the popup. Use Alt+Up/Down to recall command history even when suggestions are open. Tab accepts a unique completion.
+
+import source from "./example.tsx?raw";
+
+<RunnableExample source={source} sourcePath="example.tsx" />
