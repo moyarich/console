@@ -15,7 +15,7 @@ const contextMenuThemeStylePath = fileURLToPath(
   ),
 );
 const resizableAddonIndexPath = fileURLToPath(
-  new URL("../packages/addons/resizable/src/index.tsx", import.meta.url),
+  new URL("../packages/addons/resizable/src/react.tsx", import.meta.url),
 );
 const resizableFramePath = fileURLToPath(
   new URL(
