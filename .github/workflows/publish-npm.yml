@@ -47,6 +47,7 @@ on:
           - packages/addons/search
           - packages/addons/selection
           - packages/addons/session
+          - packages/addons/test-results
           - packages/addons/xterm
           - packages/console
           - packages/console-core
