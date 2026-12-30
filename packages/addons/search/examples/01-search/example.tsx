@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleSearchAddon } from "@moyarich/console-addon-search";
+import { createConsoleSearchAddon } from "@moyarich/console-addon-search/react";
 
 const messages: ConsoleMessageData[] = Array.from(
   { length: 60 },

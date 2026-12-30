@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Console } from "@moyarich/console";
-import { createTestResultsAddon } from "@moyarich/console-addon-test-results";
+import { createTestResultsAddon } from "@moyarich/console-addon-test-results/react";
 
 export default function Example() {
   const addon = useMemo(() => {

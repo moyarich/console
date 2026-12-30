@@ -2,7 +2,7 @@ import "@moyarich/console/styles.css";
 import { useMemo } from "react";
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations";
+import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations/react";
 
 const messages: ConsoleMessageData[] = [
   { id: "deploy", method: "warn", data: ["Deployment needs review"], depth: 0 },

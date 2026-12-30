@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Console } from "@moyarich/console";
-import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations";
+import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations/react";
 import type { ConsoleMessageData } from "@moyarich/console-core";
 
 const messages: ConsoleMessageData[] = [

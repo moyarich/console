@@ -1,6 +1,6 @@
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleAnimationAddon } from "@moyarich/console-addon-animation";
+import { createConsoleAnimationAddon } from "@moyarich/console-addon-animation/react";
 
 const animation = createConsoleAnimationAddon({
   effect: "slide",

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown";
+import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown/react";
 import "@moyarich/console/styles.css";
 
 const GITHUB_STEP_SUMMARY = [

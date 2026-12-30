@@ -134,6 +134,10 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-animation/react",
+            replacement: fileURLToPath(new URL("../packages/addons/animation/src/react.tsx", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-animation",
             replacement: fileURLToPath(
               new URL(
@@ -141,6 +145,10 @@ const config: StorybookConfig = {
                 import.meta.url,
               ),
             ),
+          },
+          {
+            find: "@moyarich/console-addon-metadata/react",
+            replacement: fileURLToPath(new URL("../packages/addons/metadata/src/react.tsx", import.meta.url)),
           },
           {
             find: "@moyarich/console-addon-metadata",
@@ -176,6 +184,10 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-process-state/react",
+            replacement: fileURLToPath(new URL("../packages/addons/process-state/src/react.ts", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-process-state",
             replacement: fileURLToPath(
               new URL(
@@ -183,6 +195,10 @@ const config: StorybookConfig = {
                 import.meta.url,
               ),
             ),
+          },
+          {
+            find: "@moyarich/console-addon-search/react",
+            replacement: fileURLToPath(new URL("../packages/addons/search/src/react.ts", import.meta.url)),
           },
           {
             find: "@moyarich/console-addon-search",
@@ -194,6 +210,10 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-selection/react",
+            replacement: fileURLToPath(new URL("../packages/addons/selection/src/react.tsx", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-selection",
             replacement: fileURLToPath(
               new URL(
@@ -203,6 +223,10 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-annotations/react",
+            replacement: fileURLToPath(new URL("../packages/addons/annotations/src/react.tsx", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-annotations",
             replacement: fileURLToPath(
               new URL(
@@ -210,6 +234,10 @@ const config: StorybookConfig = {
                 import.meta.url,
               ),
             ),
+          },
+          {
+            find: "@moyarich/console-addon-console-feed/react",
+            replacement: fileURLToPath(new URL("../packages/addons/console-feed/src/react.tsx", import.meta.url)),
           },
           {
             find: "@moyarich/console-addon-console-feed",
@@ -225,8 +253,16 @@ const config: StorybookConfig = {
             replacement: fileURLToPath(new URL("../packages/addons/test-results/src/headless.ts", import.meta.url)),
           },
           {
+            find: "@moyarich/console-addon-test-results/react",
+            replacement: fileURLToPath(new URL("../packages/addons/test-results/src/react.ts", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-test-results",
             replacement: fileURLToPath(new URL("../packages/addons/test-results/src/index.ts", import.meta.url)),
+          },
+          {
+            find: "@moyarich/console-addon-xterm/react",
+            replacement: fileURLToPath(new URL("../packages/addons/xterm/src/react.tsx", import.meta.url)),
           },
           {
             find: "@moyarich/console-addon-xterm",
@@ -268,6 +304,10 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-filtering/react",
+            replacement: fileURLToPath(new URL("../packages/addons/filtering/src/react.tsx", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-filtering",
             replacement: fileURLToPath(
               new URL(
@@ -286,6 +326,10 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-markdown/react",
+            replacement: fileURLToPath(new URL("../packages/addons/markdown/src/react.tsx", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-markdown",
             replacement: fileURLToPath(
               new URL(
@@ -302,6 +346,10 @@ const config: StorybookConfig = {
                 import.meta.url,
               ),
             ),
+          },
+          {
+            find: "@moyarich/console-addon-resizable/react",
+            replacement: fileURLToPath(new URL("../packages/addons/resizable/src/react.tsx", import.meta.url)),
           },
           {
             find: "@moyarich/console-addon-resizable",

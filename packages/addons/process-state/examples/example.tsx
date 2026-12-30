@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Console } from "@moyarich/console";
-import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state";
+import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state/react";
 
 const BEL = "\u0007";
 const OSC = (state: number, percent?: number) =>

@@ -132,12 +132,24 @@ export default defineConfig({
         ),
       },
       {
+        find: /^@moyarich\/console-addon-animation\/react$/,
+        replacement: workspaceSource("addons/animation/src/react.tsx"),
+      },
+      {
         find: /^@moyarich\/console-addon-animation$/,
         replacement: workspaceSource("addons/animation/src/index.tsx"),
       },
       {
+        find: /^@moyarich\/console-addon-annotations\/react$/,
+        replacement: workspaceSource("addons/annotations/src/react.tsx"),
+      },
+      {
         find: /^@moyarich\/console-addon-annotations$/,
         replacement: workspaceSource("addons/annotations/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-console-feed\/react$/,
+        replacement: workspaceSource("addons/console-feed/src/react.tsx"),
       },
       {
         find: /^@moyarich\/console-addon-console-feed$/,
@@ -150,6 +162,10 @@ export default defineConfig({
       {
         find: /^@moyarich\/console-addon-diagnostics$/,
         replacement: workspaceSource("addons/diagnostics/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-filtering\/react$/,
+        replacement: workspaceSource("addons/filtering/src/react.tsx"),
       },
       {
         find: /^@moyarich\/console-addon-filtering$/,
@@ -166,8 +182,16 @@ export default defineConfig({
         replacement: workspaceSource("addons/links/src/index.ts"),
       },
       {
+        find: /^@moyarich\/console-addon-markdown\/react$/,
+        replacement: workspaceSource("addons/markdown/src/react.tsx"),
+      },
+      {
         find: /^@moyarich\/console-addon-markdown$/,
         replacement: workspaceSource("addons/markdown/src/index.tsx"),
+      },
+      {
+        find: /^@moyarich\/console-addon-metadata\/react$/,
+        replacement: workspaceSource("addons/metadata/src/react.tsx"),
       },
       {
         find: /^@moyarich\/console-addon-metadata$/,
@@ -182,16 +206,32 @@ export default defineConfig({
         replacement: workspaceSource("addons/persistence/src/index.ts"),
       },
       {
+        find: /^@moyarich\/console-addon-process-state\/react$/,
+        replacement: workspaceSource("addons/process-state/src/react.ts"),
+      },
+      {
         find: /^@moyarich\/console-addon-process-state$/,
         replacement: workspaceSource("addons/process-state/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-resizable\/react$/,
+        replacement: workspaceSource("addons/resizable/src/react.tsx"),
       },
       {
         find: /^@moyarich\/console-addon-resizable$/,
         replacement: workspaceSource("addons/resizable/src/index.tsx"),
       },
       {
+        find: /^@moyarich\/console-addon-search\/react$/,
+        replacement: workspaceSource("addons/search/src/react.ts"),
+      },
+      {
         find: /^@moyarich\/console-addon-search$/,
         replacement: workspaceSource("addons/search/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-selection\/react$/,
+        replacement: workspaceSource("addons/selection/src/react.tsx"),
       },
       {
         find: /^@moyarich\/console-addon-selection$/,
@@ -206,8 +246,16 @@ export default defineConfig({
         replacement: workspaceSource("addons/test-results/src/headless.ts"),
       },
       {
+        find: /^@moyarich\/console-addon-test-results\/react$/,
+        replacement: workspaceSource("addons/test-results/src/react.ts"),
+      },
+      {
         find: /^@moyarich\/console-addon-test-results$/,
         replacement: workspaceSource("addons/test-results/src/index.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-xterm\/react$/,
+        replacement: workspaceSource("addons/xterm/src/react.tsx"),
       },
       {
         find: /^@moyarich\/console-addon-xterm$/,
