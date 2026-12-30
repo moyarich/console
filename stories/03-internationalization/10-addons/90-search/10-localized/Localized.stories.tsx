@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
-import { createConsoleSearchAddon } from "@moyarich/console-addon-search";
+import { createConsoleSearchAddon } from "@moyarich/console-addon-search/react";
 
 function LocalizedSearch({
   args,

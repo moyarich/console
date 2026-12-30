@@ -6,7 +6,7 @@ import type { ConsoleMessageData } from "@moyarich/console-core";
 import {
   createResizableConsoleAddon,
   type ConsoleResizeDirection,
-} from "@moyarich/console-addon-resizable";
+} from "@moyarich/console-addon-resizable/react";
 
 import "@moyarich/console/styles.css";
 

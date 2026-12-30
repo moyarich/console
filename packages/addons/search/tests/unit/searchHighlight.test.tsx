@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   ConsoleSearchHighlight,
   type ConsoleSearchController,
-} from "@moyarich/console-addon-search";
+} from "@moyarich/console-addon-search/react";
 
 const matches = [
   { id: "line", index: 0, text: "Error", start: 0, end: 5 },

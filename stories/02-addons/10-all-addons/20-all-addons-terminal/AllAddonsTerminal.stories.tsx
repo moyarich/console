@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
-import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state";
-import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm";
+import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state/react";
+import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm/react";
 
 const messages = [
   "\u001b]9;4;1;65\u0007\u001b[32mBuild started\u001b[0m\r\n",

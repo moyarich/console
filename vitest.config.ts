@@ -15,6 +15,30 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      "@moyarich/console-addon-xterm/react": fileURLToPath(new URL("./packages/addons/xterm/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-test-results/react": fileURLToPath(new URL("./packages/addons/test-results/src/react.ts", import.meta.url)),
+
+      "@moyarich/console-addon-selection/react": fileURLToPath(new URL("./packages/addons/selection/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-search/react": fileURLToPath(new URL("./packages/addons/search/src/react.ts", import.meta.url)),
+
+      "@moyarich/console-addon-resizable/react": fileURLToPath(new URL("./packages/addons/resizable/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-process-state/react": fileURLToPath(new URL("./packages/addons/process-state/src/react.ts", import.meta.url)),
+
+      "@moyarich/console-addon-metadata/react": fileURLToPath(new URL("./packages/addons/metadata/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-markdown/react": fileURLToPath(new URL("./packages/addons/markdown/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-filtering/react": fileURLToPath(new URL("./packages/addons/filtering/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-console-feed/react": fileURLToPath(new URL("./packages/addons/console-feed/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-annotations/react": fileURLToPath(new URL("./packages/addons/annotations/src/react.tsx", import.meta.url)),
+
+      "@moyarich/console-addon-animation/react": fileURLToPath(new URL("./packages/addons/animation/src/react.tsx", import.meta.url)),
+
       "@moyarich/console-addon-animation/headless": fileURLToPath(
         new URL("./packages/addons/animation/src/headless.ts", import.meta.url),
       ),

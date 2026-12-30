@@ -9,7 +9,7 @@ import {
   MarkdownValue,
   createConsoleMarkdownAddon,
   hasMarkdown,
-} from "@moyarich/console-addon-markdown";
+} from "@moyarich/console-addon-markdown/react";
 
 describe("@moyarich/console-addon-markdown", () => {
   it("detects structural and inline Markdown", () => {

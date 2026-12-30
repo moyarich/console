@@ -7,7 +7,7 @@ import {
   type ConsoleMessageData,
   type ConsoleViewportService,
 } from "@moyarich/console-core";
-import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations";
+import { createConsoleAnnotationsAddon } from "@moyarich/console-addon-annotations/react";
 import {
   CONSOLE_NAVIGATION_ADDON_ID,
   consoleNavigationService,

@@ -11,7 +11,7 @@ import {
   consoleAnnotationsService,
   createConsoleAnnotationsAddon,
   createConsoleAnnotationsController,
-} from "@moyarich/console-addon-annotations";
+} from "@moyarich/console-addon-annotations/react";
 
 const message: ConsoleMessageData = {
   id: "message-1",

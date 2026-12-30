@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createProcessStateController,
   createProcessStateParser,
-} from "@moyarich/console-addon-process-state";
+} from "@moyarich/console-addon-process-state/react";
 
 function decoder() {
   const controller = createProcessStateController();
