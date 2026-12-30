@@ -62,6 +62,7 @@ export default function Example() {
         </button>
       </div>
       <Console
+        mode="terminal"
         title="Array sum tests"
         messages={["Run tests to see assertion results."]}
         addons={[addon]}
