@@ -6,7 +6,7 @@ import {
   type ConsoleFilteringController,
   type ConsoleFilteringControlsProps,
   type ConsoleFilteringState,
-} from "../../index";
+} from "../../react";
 import "./ConsoleFilteringControls.css";
 
 function useFilteringState(

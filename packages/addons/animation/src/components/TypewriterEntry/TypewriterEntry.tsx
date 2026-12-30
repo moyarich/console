@@ -9,7 +9,7 @@ import {
 import { AnimationSequence } from "../../AnimationSequence";
 import { getConsoleAnimationDelay } from "../../getConsoleAnimationDelay";
 import type { ConsoleAnimationOptions } from "../../types";
-import type { ConsoleAnimationPresentationOptions } from "../../index";
+import type { ConsoleAnimationPresentationOptions } from "../../react";
 
 /**
  * Types into the existing text nodes rather than replacing the rendered React tree.

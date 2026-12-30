@@ -9,7 +9,7 @@ import { AnimationSequence } from "../../AnimationSequence";
 import { getConsoleAnimationDelay } from "../../getConsoleAnimationDelay";
 import { TypewriterEntry } from "../TypewriterEntry/TypewriterEntry";
 import type { ConsoleAnimationOptions } from "../../types";
-import type { ConsoleAnimationPresentationOptions } from "../../index";
+import type { ConsoleAnimationPresentationOptions } from "../../react";
 
 export function AnimatedEntry({
   id,
