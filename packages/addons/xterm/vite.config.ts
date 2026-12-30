@@ -4,6 +4,7 @@ import { injectCssIntoJs } from "./vite-plugin/inject-css";
 
 const entry = {
   index: fileURLToPath(new URL("./src/index.tsx", import.meta.url)),
+  react: fileURLToPath(new URL("./src/react.tsx", import.meta.url)),
   headless: fileURLToPath(new URL("./src/headless.ts", import.meta.url)),
 };
 

@@ -10,7 +10,7 @@ import {
 import {
   createConsoleAnimationAddon,
   getConsoleAnimationDelay,
-} from "@moyarich/console-addon-animation";
+} from "@moyarich/console-addon-animation/react";
 
 describe("animated output addon", () => {
   it("calculates nonnegative sequencing delays", () => {

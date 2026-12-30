@@ -2,7 +2,7 @@ import "@moyarich/console/styles.css";
 import { useMemo } from "react";
 import { Console } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection";
+import { createConsoleSelectionAddon } from "@moyarich/console-addon-selection/react";
 
 const messages: ConsoleMessageData[] = [
   { id: "one", method: "log", data: ["One"], depth: 0 },

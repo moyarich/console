@@ -6,7 +6,7 @@ import type { ConsoleMessageData } from "@moyarich/console-core";
 import {
   createConsoleFilteringAddon,
   createConsoleFilteringController,
-} from "@moyarich/console-addon-filtering";
+} from "@moyarich/console-addon-filtering/react";
 
 const entries: ConsoleMessageData[] = [
   {

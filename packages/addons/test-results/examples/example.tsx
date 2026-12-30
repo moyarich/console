@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Console } from "@moyarich/console";
-import { createTestResultsAddon } from "@moyarich/console-addon-test-results";
+import { createTestResultsAddon } from "@moyarich/console-addon-test-results/react";
 
 const cases = [
   { id: "1", name: "Positive numbers", input: [1, 2], expected: 3 },

@@ -8,7 +8,7 @@ import {
   xtermOutputRenderer,
   XtermOutput,
   isAppendOnly,
-} from "@moyarich/console-addon-xterm";
+} from "@moyarich/console-addon-xterm/react";
 
 const xtermCss = readFileSync(
   fileURLToPath(new URL("../../src/XtermOutput.css", import.meta.url)),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findConsoleSearchMatches } from "@moyarich/console-addon-search";
+import { findConsoleSearchMatches } from "@moyarich/console-addon-search/react";
 
 const entries = [
   { id: "first", text: "Error error: connection error" },

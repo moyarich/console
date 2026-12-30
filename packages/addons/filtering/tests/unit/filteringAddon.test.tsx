@@ -12,7 +12,7 @@ import {
   createConsoleFilteringAddon,
   createConsoleFilteringController,
   createConsoleMessageFilter,
-} from "@moyarich/console-addon-filtering";
+} from "@moyarich/console-addon-filtering/react";
 
 const messages: ConsoleMessageData[] = [
   {

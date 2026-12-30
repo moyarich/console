@@ -5,7 +5,7 @@ import {
   ConsoleFeed,
   consoleFeedOutputRenderer,
   createConsoleFeedAddon,
-} from "@moyarich/console-addon-console-feed";
+} from "@moyarich/console-addon-console-feed/react";
 
 const messages = [
   { id: "log", method: "log" as const, depth: 0, data: ["started"] },

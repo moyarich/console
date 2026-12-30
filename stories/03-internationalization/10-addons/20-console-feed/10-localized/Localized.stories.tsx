@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
-import { createConsoleFeedAddon } from "@moyarich/console-addon-console-feed";
+import { createConsoleFeedAddon } from "@moyarich/console-addon-console-feed/react";
 
 function LocalizedAddon({
   args,

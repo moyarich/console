@@ -3,7 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "paths": {
       "@moyarich/console-addon-animation/headless": [
         "../../packages/addons/animation/src/headless.ts"
@@ -32,10 +34,18 @@
       "@moyarich/console-addon-selection/headless": [
         "../../packages/addons/selection/src/headless.ts"
       ],
-      "@moyarich/console": ["../../packages/console/src/index.ts"],
-      "@moyarich/console/styles.css": ["../../packages/console/src/styles.css"],
-      "@moyarich/console-core": ["../../packages/console-core/src/index.ts"],
-      "@src/*": ["./src/*"],
+      "@moyarich/console": [
+        "../../packages/console/src/index.ts"
+      ],
+      "@moyarich/console/styles.css": [
+        "../../packages/console/src/styles.css"
+      ],
+      "@moyarich/console-core": [
+        "../../packages/console-core/src/index.ts"
+      ],
+      "@src/*": [
+        "./src/*"
+      ],
       "@moyarich/console-addon-animation": [
         "../../packages/addons/animation/src/index.tsx"
       ],
@@ -98,9 +108,47 @@
       ],
       "@moyarich/console-addon-resizable/styles.css": [
         "../../packages/addons/resizable/src/components/ResizableConsoleFrame/ResizableConsoleFrame.css"
+      ],
+      "@moyarich/console-addon-animation/react": [
+        "../../packages/addons/animation/src/react.tsx"
+      ],
+      "@moyarich/console-addon-annotations/react": [
+        "../../packages/addons/annotations/src/react.tsx"
+      ],
+      "@moyarich/console-addon-console-feed/react": [
+        "../../packages/addons/console-feed/src/react.tsx"
+      ],
+      "@moyarich/console-addon-filtering/react": [
+        "../../packages/addons/filtering/src/react.tsx"
+      ],
+      "@moyarich/console-addon-markdown/react": [
+        "../../packages/addons/markdown/src/react.tsx"
+      ],
+      "@moyarich/console-addon-metadata/react": [
+        "../../packages/addons/metadata/src/react.tsx"
+      ],
+      "@moyarich/console-addon-process-state/react": [
+        "../../packages/addons/process-state/src/react.ts"
+      ],
+      "@moyarich/console-addon-resizable/react": [
+        "../../packages/addons/resizable/src/react.tsx"
+      ],
+      "@moyarich/console-addon-search/react": [
+        "../../packages/addons/search/src/react.ts"
+      ],
+      "@moyarich/console-addon-selection/react": [
+        "../../packages/addons/selection/src/react.tsx"
+      ],
+      "@moyarich/console-addon-test-results/react": [
+        "../../packages/addons/test-results/src/react.ts"
+      ],
+      "@moyarich/console-addon-xterm/react": [
+        "../../packages/addons/xterm/src/react.tsx"
       ]
     },
-    "customConditions": ["development"]
+    "customConditions": [
+      "development"
+    ]
   },
   "include": [
     "src",

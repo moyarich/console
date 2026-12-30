@@ -12,7 +12,7 @@ import {
 import {
   ConsoleSearchControls,
   createConsoleSearchAddon,
-} from "@moyarich/console-addon-search";
+} from "@moyarich/console-addon-search/react";
 
 describe("inline search highlighting", () => {
   const highlight: ConsoleTextHighlightProvider = {

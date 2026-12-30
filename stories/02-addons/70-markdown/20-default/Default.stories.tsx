@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown";
+import { createConsoleMarkdownAddon } from "@moyarich/console-addon-markdown/react";
 
 const GITHUB_STEP_SUMMARY = [
   "## GitHub Actions summary",

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Console } from "@moyarich/console";
 import type { ConsoleStdoutEntry } from "@moyarich/console-core";
-import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm";
+import { createConsoleXtermAddon } from "@moyarich/console-addon-xterm/react";
 
 const initial: ConsoleStdoutEntry[] = [
   {

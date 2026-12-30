@@ -4,7 +4,7 @@ import {
   createConsoleMetadataAddon,
   formatMetadataTimestamp,
   getMetadataLabels,
-} from "@moyarich/console-addon-metadata";
+} from "@moyarich/console-addon-metadata/react";
 
 const fallback = () => "original";
 const message = {

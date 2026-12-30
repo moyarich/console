@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleMessageModeProps } from "@moyarich/console";
 import type { ConsoleMessageData } from "@moyarich/console-core";
-import { createConsoleFilteringAddon } from "@moyarich/console-addon-filtering";
+import { createConsoleFilteringAddon } from "@moyarich/console-addon-filtering/react";
 
 const messages: ConsoleMessageData[] = [
   {

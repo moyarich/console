@@ -33,7 +33,7 @@ export function injectCssIntoJs(): Plugin {
         "}\n";
 
       for (const output of Object.values(bundle)) {
-        if (output.type === "chunk" && output.isEntry && output.name === "index") {
+        if (output.type === "chunk" && output.isEntry && output.name === "react") {
           output.code = injection + output.code;
         }
       }

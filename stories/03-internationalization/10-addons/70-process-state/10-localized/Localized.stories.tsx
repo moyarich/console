@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useArgs } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Console, type ConsoleTerminalModeProps } from "@moyarich/console";
-import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state";
+import { createConsoleProcessStateAddon } from "@moyarich/console-addon-process-state/react";
 
 function LocalizedProcessState({
   args,

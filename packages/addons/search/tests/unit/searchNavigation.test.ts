@@ -9,7 +9,7 @@ import {
 import {
   createConsoleSearchAddon,
   consoleSearchService,
-} from "@moyarich/console-addon-search";
+} from "@moyarich/console-addon-search/react";
 
 describe("search navigation and filtering", () => {
   it("navigates repeated occurrences and keeps the selected occurrence after refresh", () => {

@@ -9,7 +9,7 @@ import {
   RESIZABLE_CONSOLE_ADDON_ID,
   createResizableConsoleAddon,
   resolveConsoleResizeAxes,
-} from "@moyarich/console-addon-resizable";
+} from "@moyarich/console-addon-resizable/react";
 
 describe("@moyarich/console-addon-resizable", () => {
   it("uses the package-qualified addon id", () => {

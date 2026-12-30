@@ -12,7 +12,7 @@ import {
   consoleSelectionService,
   createConsoleSelectionAddon,
   createConsoleSelectionController,
-} from "@moyarich/console-addon-selection";
+} from "@moyarich/console-addon-selection/react";
 
 const messages: ConsoleMessageData[] = [
   { id: "a", method: "log", data: ["a"], depth: 0 },

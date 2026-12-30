@@ -3,18 +3,37 @@
   "compilerOptions": {
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": ["node", "vitest/globals", "vite/client"],
+    "types": [
+      "node",
+      "vitest/globals",
+      "vite/client"
+    ],
     "paths": {
       "@moyarich/console-addon-*/headless": [
         "./packages/addons/*/src/headless.ts"
       ],
-      "@moyarich/console-addon-*": ["./packages/addons/*/src"],
-      "@moyarich/console": ["./packages/console/src/index.ts"],
-      "@moyarich/console-core": ["./packages/console-core/src/index.ts"],
-      "@moyarich/console/*": ["./packages/console/src/*"],
-      "@src/*": ["./apps/playground/src/*"]
+      "@moyarich/console-addon-*": [
+        "./packages/addons/*/src"
+      ],
+      "@moyarich/console": [
+        "./packages/console/src/index.ts"
+      ],
+      "@moyarich/console-core": [
+        "./packages/console-core/src/index.ts"
+      ],
+      "@moyarich/console/*": [
+        "./packages/console/src/*"
+      ],
+      "@src/*": [
+        "./apps/playground/src/*"
+      ],
+      "@moyarich/console-addon-*/react": [
+        "./packages/addons/*/src/react"
+      ]
     },
-    "customConditions": ["development"]
+    "customConditions": [
+      "development"
+    ]
   },
   "include": [
     "tests",

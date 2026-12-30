@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Console } from "@moyarich/console";
-import { createConsoleMetadataAddon } from "@moyarich/console-addon-metadata";
+import { createConsoleMetadataAddon } from "@moyarich/console-addon-metadata/react";
 
 export default function Example() {
   const addons = useMemo(
