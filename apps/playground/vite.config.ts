@@ -214,6 +214,14 @@ export default defineConfig({
         replacement: workspaceSource("addons/session/src/index.ts"),
       },
       {
+        find: /^@moyarich\/console-addon-test-results\/headless$/,
+        replacement: workspaceSource("addons/test-results/src/headless.ts"),
+      },
+      {
+        find: /^@moyarich\/console-addon-test-results$/,
+        replacement: workspaceSource("addons/test-results/src/index.ts"),
+      },
+      {
         find: /^@moyarich\/console-addon-xterm$/,
         replacement: workspaceSource("addons/xterm/src/index.tsx"),
       },

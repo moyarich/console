@@ -1,3 +1,5 @@
+import * as TestResultsHeadless from "@moyarich/console-addon-test-results/headless";
+import * as TestResultsAddonPackage from "@moyarich/console-addon-test-results";
 import * as AnimationHeadless from "@moyarich/console-addon-animation/headless";
 import * as CommandInputHeadless from "@moyarich/console-addon-command-input/headless";
 import * as AnnotationsHeadless from "@moyarich/console-addon-annotations/headless";
@@ -45,6 +47,8 @@ export const DEFAULT_RUNTIME_MODULES: Readonly<Record<string, unknown>> = {
   "@moyarich/console-addon-search/headless": SearchHeadless,
   "@moyarich/console-addon-selection/headless": SelectionHeadless,
   "@moyarich/console-addon-metadata": MetadataAddonPackage,
+  "@moyarich/console-addon-test-results/headless": TestResultsHeadless,
+  "@moyarich/console-addon-test-results": TestResultsAddonPackage,
   "@moyarich/console-addon-process-state": ProcessStateAddonPackage,
   "@moyarich/console-addon-annotations": AnnotationsAddonPackage,
   "@moyarich/console-addon-animation": AnimationAddonPackage,

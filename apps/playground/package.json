@@ -37,6 +37,7 @@
     "@moyarich/console-addon-search": "*",
     "@moyarich/console-addon-selection": "*",
     "@moyarich/console-addon-session": "*",
+    "@moyarich/console-addon-test-results": "*",
     "@moyarich/console-addon-xterm": "*",
     "@moyarich/console-core": "*",
     "@typefox/monaco-editor-react": "^8.0.2",

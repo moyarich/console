@@ -1,0 +1,20 @@
+---
+label: "Test results"
+description: "Display structured results from an application-owned test runner."
+---
+
+# Test results
+
+The addon displays results from any language or test runner. It does not execute code or determine whether assertions pass.
+
+Click **Run tests** to watch cases move from pending to running and then passed or failed. The empty-array case intentionally fails because the example's reducer has no initial value. Expand a case to inspect its input, expected output, actual output or error. Click **Clear results** to reset the panel.
+
+import source from "./example.tsx?raw";
+
+<RunnableExample source={source} sourcePath="example.tsx" />
+
+## Controller usage
+
+Use `setResults` to replace the current batch, `upsert` to replace an individual result by ID, and `clear` to reset the panel. Supply the full result when calling `upsert`; it does not merge fields.
+
+For non-React applications, import `createTestResultsController` from `@moyarich/console-addon-test-results/headless`. Your application can subscribe to changes and render its own results.

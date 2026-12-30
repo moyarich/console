@@ -248,6 +248,14 @@ const config: StorybookConfig = {
             ),
           },
           {
+            find: "@moyarich/console-addon-test-results/headless",
+            replacement: fileURLToPath(new URL("../packages/addons/test-results/src/headless.ts", import.meta.url)),
+          },
+          {
+            find: "@moyarich/console-addon-test-results",
+            replacement: fileURLToPath(new URL("../packages/addons/test-results/src/index.ts", import.meta.url)),
+          },
+          {
             find: "@moyarich/console-addon-xterm",
             replacement: fileURLToPath(
               new URL(
