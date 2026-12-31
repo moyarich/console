@@ -1,24 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 ### Added
 
 - Customize progress label and fill rendering, visibility and indeterminate width.
-
-## 0.4.0
-
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
-
-### Added
-
 - Expose a React-free `/headless` entry point for state controllers and process-control parsing. Support custom indicators and placement.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - The root entry preserves the existing optional React progress indicator.
 
 ## 0.3.0

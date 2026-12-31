@@ -1,28 +1,17 @@
 # Changelog
 
-## Unreleased
-
-- Expose terminal synchronization and sizing utilities through the headless package entrypoint.
-
-### Added
-
-- Configure terminal creation options, container styling, automatic resizing and terminal readiness.
-- Reuse terminal sizing and output synchronization independently of React rendering.
-
-
 ## 0.4.0
 
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
-
 ### Added
 
+- Expose terminal synchronization and sizing utilities through the React-free `/headless` entry point. The package still declares React as a required peer dependency for its default UI.
+- Configure terminal creation options, container styling, automatic resizing and terminal readiness.
+- Reuse terminal sizing and output synchronization independently of React rendering.
 - Allow an application-provided output renderer instead of the built-in React xterm wrapper.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - The default terminal output renderer remains available.
 
 ## 0.3.0

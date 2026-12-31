@@ -1,24 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 ### Added
 
 - Customize Markdown component mappings, container styling and code highlighting.
-
-## 0.4.0
-
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
-
-### Added
-
 - Expose Markdown detection and a custom-renderer addon through `/headless`, without importing React or MDX UI.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - **Breaking:** `@mdx-js/react` is now an optional peer dependency. Install it alongside React when using the default React Markdown renderer. Custom headless renderers need neither.
 
 ## 0.3.0

@@ -2,19 +2,13 @@
 
 ## 0.4.0
 
-### Changed
-
-- **Breaking:** Requires Console Core 0.4.x.
-
-## Unreleased
-
 ### Added
 
 - Customize or hide built-in frame icons and compose header controls using clear and copy-output callbacks.
 
 ### Changed
 
-- Accept compatible Console Core 0.3.x releases rather than pinning one patch version.
+- **Breaking:** Requires Console Core 0.4.x.
 
 ## 0.3.1
 

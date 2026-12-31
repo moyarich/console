@@ -1,24 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 ### Added
 
 - Expose a reusable metadata entry with custom source and timestamp renderers and styling.
-
-## 0.4.0
-
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
-
-### Added
-
 - Expose metadata formatting and a renderer-injected addon through `/headless`, independently of the default React entry wrapper.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - Pass a `render(labels, context)` callback to use a custom wrapper while keeping the existing formatting logic.
 
 ## 0.3.0

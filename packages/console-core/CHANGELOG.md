@@ -10,7 +10,6 @@
 
 ### Fixed
 
-
 - Honor explicit null postMessage sources and avoid stateful origin regex matching.
 - Complete addon and resource cleanup even when a disposal callback throws.
 - Prevent stale activation handles from unloading a newer activation.
