@@ -97,7 +97,7 @@ Console is a family of independently installable packages. Start with `@moyarich
 | `@moyarich/console-addon-session`              | Serialize console sessions                                  |
 | `@moyarich/console-addon-xterm`                | Render output with xterm.js                                 |
 
-For custom application interfaces, controller-based addons provide a `/headless` entry point that does not import React or styles. Use the package root for the default React UI or supply your own renderer through the addon options.
+For custom application interfaces, controller-based addons provide a `/headless` entry point that does not import React or styles. Use the package root for the default React UI or supply your own renderer through the addon options. A headless import does not necessarily make React an optional package dependency: check each addon's `peerDependencies` and `peerDependenciesMeta` before installing it in a React-free host. For example, the xterm addon exposes React-free terminal utilities from `/headless`, but its current package manifest still declares React as a required peer.
 
 ```ts
 import { createConsoleSearchAddon } from "@moyarich/console-addon-search/headless";
