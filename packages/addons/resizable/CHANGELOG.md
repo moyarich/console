@@ -1,17 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Added
-
-- Customize individual resize handle classes and inline styles.
-
 ## 0.4.0
-
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
 
 ### Breaking changes
 
@@ -21,19 +10,20 @@
 
 ### Added
 
+- Customize individual resize handle classes and inline styles.
 - Framework-independent resize controller for custom interfaces.
 - Custom resize handles, accessible labels, and configurable keyboard increments.
 - Customizable frame borders, grip appearance, and interaction targets.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
 - Resize handles align with the frame border without covering console content.
 - Custom handles no longer inherit the default grip geometry or background.
 
 ### Fixed
 
 - Respect available parent width even when it is smaller than the configured minimum.
-
 
 ## 0.3.0
 
