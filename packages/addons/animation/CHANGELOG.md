@@ -9,7 +9,7 @@
 
 ### Changed
 
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - React and Motion are optional peers for the headless entry; install both when using the default animation wrapper.
 
 ## 0.3.0

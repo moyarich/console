@@ -9,7 +9,7 @@
 
 ### Changed
 
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - **Breaking:** `@mdx-js/react` is now an optional peer dependency. Install it alongside React when using the default React Markdown renderer. Custom headless renderers need neither.
 
 ## 0.3.0
