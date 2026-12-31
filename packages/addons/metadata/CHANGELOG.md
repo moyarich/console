@@ -9,7 +9,7 @@
 
 ### Changed
 
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - Pass a `render(labels, context)` callback to use a custom wrapper while keeping the existing formatting logic.
 
 ## 0.3.0

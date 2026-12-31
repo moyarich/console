@@ -9,7 +9,7 @@
 
 ### Changed
 
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - The root entry preserves the existing optional React progress indicator.
 
 ## 0.3.0

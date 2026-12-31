@@ -9,7 +9,7 @@
 
 ### Changed
 
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - The package root still supplies the default controls and badges; use `controls: false` and `decoration: false` to disable them, or import `@moyarich/console-addon-search/headless` to avoid React and CSS entirely.
 
 ### Fixed

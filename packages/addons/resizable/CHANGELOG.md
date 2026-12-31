@@ -17,7 +17,7 @@
 
 ### Changed
 
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x.
 - Resize handles align with the frame border without covering console content.
 - Custom handles no longer inherit the default grip geometry or background.
 
