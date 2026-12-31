@@ -4,7 +4,7 @@
 
 ### Added
 
-- Expose terminal synchronization and sizing utilities through the headless package entrypoint.
+- Expose terminal synchronization and sizing utilities through the React-free `/headless` entry point. The package still declares React as a required peer dependency for its default UI.
 - Configure terminal creation options, container styling, automatic resizing and terminal readiness.
 - Reuse terminal sizing and output synchronization independently of React rendering.
 - Allow an application-provided output renderer instead of the built-in React xterm wrapper.
