@@ -1,25 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 ### Added
 
 - Customize animated and typewriter entry wrapper classes and styles.
-
-
-## 0.4.0
-
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
-
-### Added
-
 - Expose sequencing and timing helpers through `/headless`, and allow a custom entry wrapper with access to the addon-owned completion and sequence state.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
 - React and Motion are optional peers for the headless entry; install both when using the default animation wrapper.
 
 ## 0.3.0

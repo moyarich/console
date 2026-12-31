@@ -1,26 +1,16 @@
 # Changelog
 
-## Unreleased
-
-- Expose a React-free formatter through the headless package entrypoint.
-
-### Added
-
-- Customize feed entries, severity labels, values, styling and indentation.
-
 ## 0.4.0
 
-### Changed
-
-- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
-
-
 ### Added
 
+- Expose a React-free formatter through the headless package entrypoint.
+- Customize feed entries, severity labels, values, styling and indentation.
 - Allow an application-provided output renderer instead of the built-in React feed.
 
 ### Changed
 
+- **Breaking:** Requires `@moyarich/console-core` 0.4.x; Core 0.3.x is no longer supported.
 - The default structured feed renderer remains available.
 
 ## 0.3.0
